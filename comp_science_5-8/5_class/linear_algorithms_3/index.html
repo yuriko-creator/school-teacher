@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 5 класс: линейные алгоритмы в Scratch, часть 3 из 4. Ступеньки, квадрат, поиск ошибок, тренажёр координат и 12 вопросов.">
+  <title>Маршрутная мастерская — Scratch · 5 класс · Часть 3/4</title>
+  <style>
+    /* Сайт полностью автономен: HTML + CSS + JavaScript + SVG. */
+    :root {
+      --bg:#f3f6fc;--paper:#fff;--ink:#1f3150;--muted:#62758f;
+      --navy:#172c52;--blue:#397bdb;--sky:#edf5ff;--purple:#7960cb;
+      --yellow:#f8bb47;--orange:#f39743;--green:#228874;--mint:#e5f7ee;
+      --line:#dce6f4;--shadow:0 13px 30px rgba(35,58,110,.07);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.18}p{margin-bottom:13px}
+    a{color:#2863ac}button,input{font:inherit}button{cursor:pointer}
+    a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f7ad4a;outline-offset:3px}
+    .shell{width:min(1140px,calc(100% - 28px));margin:auto;padding:18px 0 45px}
+    .skip{position:absolute;top:-100px;left:10px;background:white;padding:10px;z-index:9}.skip:focus{top:10px}
+
+    /* Герой: пульт навигатора и маршрут по координатной сетке */
+    .hero{overflow:hidden;border-radius:27px;color:white;background:radial-gradient(circle at 100% 0%,#4081ca55,transparent 43%),linear-gradient(115deg,#15284d,#2e4275);box-shadow:0 19px 40px #1a335734}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:34px;padding:41px}
+    .eyebrow{display:inline-block;border:1px solid #a7c6ed77;border-radius:30px;padding:6px 12px;margin-bottom:16px;background:#ffffff12;color:#dce9ff;font-size:12px;font-weight:850;letter-spacing:.07em}
+    .hero h1{font-size:clamp(38px,5vw,61px);letter-spacing:-.045em;margin:0 0 17px}
+    .hero h1 em{color:#ffd486;font-style:normal}
+    .hero p{color:#e0eafb;font-size:16px;max-width:520px}
+    .steps-pill{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+    .steps-pill span{font-size:12px;font-weight:800;border-radius:9px;border:1px solid #ffffff47;padding:7px 10px;color:#dfecff}
+    .steps-pill .done{background:#c9f1dd;border-color:#c9f1dd;color:#186753}.steps-pill .active{background:#fff;border-color:#fff;color:#334c91}
+    .hero-screen{background:#e6f4ff;border:7px solid #fff;border-radius:20px;overflow:hidden;box-shadow:0 15px 25px #0c1b3957}
+    .screen-bar{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:#f9fcff;color:#426288;font-size:11px;font-weight:900;letter-spacing:.05em}
+    .hero-screen svg{width:100%;display:block;background:#eaf5ff}
+    .screen-footer{padding:8px 13px;background:#fff;color:#456787;font-size:12px;font-weight:800;text-align:center}
+    .nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}.nav a{background:white;border:1px solid var(--line);border-radius:50px;padding:8px 12px;text-decoration:none;color:#4d6286;font-size:13px;font-weight:800}.nav a:hover{background:var(--sky)}
+
+    /* Основные блоки */
+    .section{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:31px 35px;margin-top:19px;box-shadow:var(--shadow)}
+    .head{display:flex;align-items:start;gap:13px;margin-bottom:18px}.num{flex:0 0 41px;height:41px;display:grid;place-items:center;border-radius:13px;background:#e8f0ff;color:#3568b3;font-size:14px;font-weight:950}.section h2{margin:3px 0 4px;font-size:clamp(24px,3.3vw,31px)}.sub{margin:0;color:var(--muted);font-size:14px}.lead{font-size:17px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#f8fbff;min-width:0}.card:nth-child(2){background:#fffaee}.card:nth-child(3){background:#f1f9f4}.card h3{font-size:17px;margin:0 0 8px}.card p{font-size:14px;color:#566c85;margin:0}.card .symbol{display:block;font-size:29px;margin-bottom:10px}
+    .note{padding:15px 18px;margin:17px 0;border-left:5px solid var(--blue);background:var(--sky);border-radius:0 11px 11px 0}.note.warn{background:#fff5e4;border-color:var(--orange)}.note.green{background:var(--mint);border-color:var(--green)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:19px 0}
+    .section h3{margin:21px 0 10px;font-size:19px}
+    .block-stack{padding:14px;background:#f6f8fe;border:1px solid var(--line);border-radius:15px}.block-stack h3{margin:0 0 13px}.sb{width:fit-content;max-width:100%;padding:9px 13px;color:white;font-size:14px;font-weight:750;line-height:1.5;border-radius:8px;box-shadow:inset 0 -3px #0002}.sb+.sb{margin-top:3px}.sb.event{background:#dba434}.sb.motion{background:#447dc9}.sb.looks{background:#8b65c6}.sb.control{background:#e39b41}.sb b{display:inline-block;color:#445273;background:#fff;border-radius:5px;padding:1px 7px;font-weight:850}
+    .step-list{list-style:none;padding:0;margin:16px 0;counter-reset:step;display:grid;gap:8px}.step-list li{position:relative;counter-increment:step;background:#f9fbff;border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 47px;font-size:15px}.step-list li::before{content:counter(step);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:7px;background:#e5efff;color:#376dbb;font-size:13px;font-weight:900;display:grid;place-items:center}
+    .route-map{border:1px solid #d6e6f5;background:#eaf5ff;border-radius:14px;overflow:hidden;padding:9px}.route-map svg{width:100%;height:auto;display:block;border:1px solid #d0e2f2;border-radius:9px;background:#fff}.route-map figcaption{text-align:center;font-size:12px;color:#536d8b;margin-top:9px}
+    .route-details{border:1px solid #c9e6d4;background:#eef9f1;border-radius:14px;padding:15px}.route-details h3{margin:0 0 10px;color:#146b56}.route-details p{font-size:14px;margin-bottom:9px}.coords{font-weight:900;color:#265f8e;white-space:nowrap}.coord-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}.coord-table th,.coord-table td{border-bottom:1px solid #cbe0d7;text-align:left;padding:7px 5px}.coord-table th{color:#356d5e}
+    details{margin-top:13px;border:1px solid #dce6f3;border-radius:11px;background:#fbfdff;padding:11px 14px}summary{font-size:14px;color:#3766ad;font-weight:850;cursor:pointer}details p{font-size:14px;margin:10px 0 0}
+
+    /* Тренажёр со сценой Scratch 480 × 360 */
+    .sim{background:#17294d;color:white;border-radius:20px;padding:20px;margin-top:19px}.sim h3{margin:0 0 8px;color:white}.sim p{color:#cbdcf7;font-size:14px}
+    .route-options{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.route-options button,.sim-actions button{color:#eaf1ff;background:#334771;border:1px solid #7186b2;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:850}.route-options button[aria-pressed="true"]{background:#ffd58c;color:#514019;border-color:#ffd58c}.sim-actions button.primary{background:#9fe8cd;color:#19463e;border-color:#9fe8cd}.sim-actions button:disabled{opacity:.4;cursor:not-allowed}
+    .sim-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(240px,.92fr);gap:16px;align-items:start}.sim-map{width:100%;border:6px solid white;border-radius:12px;background:#eef8ff;display:block;aspect-ratio:4/3}.sim-panel{background:#263b63;border-radius:12px;padding:13px;min-width:0}.sim-panel h4{margin:0 0 10px;font-size:14px}.live{font-size:12px;font-weight:750;line-height:1.5;margin:5px 0;padding:8px 9px;border-left:4px solid #80b8f6;border-radius:5px;background:#385078;color:#e8f2ff}.live.event{border-color:#fbd47f}.live.looks{border-color:#ceacfb}.live.done{opacity:.5}.live.current{outline:2px solid #fee09d;opacity:1;background:#4e5f8a}
+    .sim-actions,.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.stats span{display:block;color:#e0f1ff;background:#2f446d;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:850}.sim-message{margin-top:11px;min-height:36px;font-size:14px;color:#ffe7a5;font-weight:750}.sim-foot{font-size:12px!important;color:#b7c9e7!important;margin-top:10px}
+
+    /* Проверка и вопросы */
+    .check-wrap{border:1px solid #cfe6dc;border-radius:15px;background:#eef9f3;padding:18px;margin:18px 0}.check-header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:850}.check-header span{color:#16866a}progress{width:100%;height:14px;accent-color:#178d74;margin:12px 0 14px}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;gap:10px;align-items:flex-start;border-radius:10px;border:1px solid #d4e8df;background:white;padding:11px;font-size:14px;cursor:pointer}.check input{flex:0 0 auto;margin:4px 0 0;width:17px;height:17px;accent-color:#168873}.check:has(input:checked){background:#dcf5e9}.small-button{margin-top:12px;border:1px solid #a8d0be;border-radius:8px;color:#20765e;font-size:13px;font-weight:850;padding:7px 11px;background:white}.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none;counter-reset:q;margin:19px 0 0}.questions li{position:relative;counter-increment:q;padding:13px 12px 13px 54px;border:1px solid #dee7f3;border-radius:11px;background:#f9fbff;font-size:14px;min-height:75px}.questions li::before{content:counter(q,decimal-leading-zero);position:absolute;left:11px;top:12px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#e4edff;color:#3969b2;font-size:12px;font-weight:950}
+    footer{padding:25px 7px 0;text-align:center;color:#73839d;font-size:12px}
+
+    @media(max-width:920px){.hero-grid{grid-template-columns:1fr;padding:32px}.hero-screen{max-width:570px}.sim-grid{grid-template-columns:1fr}.sim-map{max-width:590px}}
+    @media(max-width:670px){.shell{width:calc(100% - 20px);padding-top:10px}.hero{border-radius:20px}.hero-grid{padding:26px 19px;gap:22px}.hero h1{font-size:clamp(35px,9vw,49px)}.section{padding:22px 17px;border-radius:19px;margin-top:14px}.head{gap:9px}.num{flex-basis:35px;height:35px}.section h2{font-size:23px}.cards,.two,.checks,.questions{grid-template-columns:1fr}.sim{padding:13px}.sim-panel{padding:10px}.route-options button{padding:8px 9px}}
+    @media(max-width:355px){.hero-grid{padding:22px 14px}.section{padding:19px 12px}.sb{font-size:12px;padding:8px 9px}.sim-actions button{padding:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.shell{width:100%}.hero,.section{box-shadow:none}.nav,.sim-actions,.route-options,.small-button{display:none}.section{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию урока</a>
+<div class="shell">
+
+  <!-- ОБЛОЖКА -->
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">ИНФОРМАТИКА · 5 КЛАСС · ЧАСТЬ 3 ИЗ 4 · ПЗ</span>
+        <h1>Маршрутная <em>мастерская Scratch</em></h1>
+        <p>Кот уже научился двигаться и поворачивать. Теперь мы будем составлять маршруты из нескольких команд, предсказывать координаты финиша и исправлять ошибки в программах.</p>
+        <div class="steps-pill" aria-label="Этапы изучения темы"><span class="done">✓ 1. Линейный алгоритм</span><span class="done">✓ 2. Первые программы</span><span class="active">▶ 3. Маршруты</span><span>4. Итоговая работа</span></div>
+      </div>
+      <div class="hero-screen">
+        <div class="screen-bar"><span>SCRATCH · НАВИГАТОР</span><span>Координаты x / y</span></div>
+        <svg viewBox="0 0 480 360" role="img" aria-label="Схематичный маршрут: вправо, вверх, вправо, из точки минус 160 минус 80 в точку 20 минус 20">
+          <defs><pattern id="hero-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#bed6ef" stroke-width="1"/></pattern></defs>
+          <rect width="480" height="360" fill="#ebf7ff"/><rect width="480" height="360" fill="url(#hero-grid)"/>
+          <path d="M240 0V360 M0 180H480" stroke="#8ba9c8" stroke-width="2" stroke-dasharray="5 5"/>
+          <polyline points="80,260 180,260 180,200 260,200" fill="none" stroke="#ed9450" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="80" cy="260" r="10" fill="#377fc7"/><circle cx="260" cy="200" r="11" fill="#168a6c" stroke="white" stroke-width="3"/>
+          <text x="80" y="238" text-anchor="middle" font-size="13" fill="#315c81" font-weight="800">Старт</text><text x="260" y="178" text-anchor="middle" font-size="13" fill="#186f58" font-weight="800">Финиш</text>
+          <text x="149" y="250" font-size="23" text-anchor="middle">🐱</text><text x="294" y="207" font-size="22">🏁</text>
+          <g fill="#486f9b" font-size="12" font-weight="800"><text x="459" y="173">x →</text><text x="247" y="16">y ↑</text></g>
+        </svg>
+        <div class="screen-footer">Три перемещения · два поворота · один маршрут</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы урока">
+    <a href="#repeat">🧠 Вспомним</a><a href="#coordinates">🧭 Координаты</a><a href="#stairs">🐱 Ступеньки</a><a href="#square">⬜ Квадрат</a><a href="#debug">🔧 Исправь ошибку</a><a href="#trainer">🎮 Тренажёр</a><a href="#check">✅ Проверка</a><a href="#questions">❓ 12 вопросов</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ПОВТОРЕНИЕ -->
+    <section class="section" id="repeat">
+      <div class="head"><span class="num">01</span><div><h2>Что уже умеет Кот?</h2><p class="sub">Вспоминаем уроки 1/4 и 2/4.</p></div></div>
+      <div class="cards">
+        <article class="card"><span class="symbol">🔢</span><h3>Выполнять по порядку</h3><p>Линейный алгоритм — последовательность команд без ветвлений и циклов.</p></article>
+        <article class="card"><span class="symbol">🚩</span><h3>Запускать программу</h3><p>Блок «когда флажок нажат» начинает выполнение сценария в Scratch.</p></article>
+        <article class="card"><span class="symbol">↗️</span><h3>Двигаться и говорить</h3><p>Кот может идти, поворачиваться, переходить в точку и показывать сообщение.</p></article>
+      </div>
+      <div class="note"><strong>Сегодня работаем без блока «повторить».</strong> Даже если команды повторяются, мы записываем их одну за другой, чтобы понять работу линейной программы.</div>
+    </section>
+
+    <!-- ПОВТОРЕНИЕ КООРДИНАТ -->
+    <section class="section" id="coordinates">
+      <div class="head"><span class="num">02</span><div><h2>Координаты и направления</h2><p class="sub">Сцена Scratch: x от −240 до 240, y от −180 до 180.</p></div></div>
+      <div class="cards">
+        <article class="card"><span class="symbol">→</span><h3>90° — вправо</h3><p>Растёт координата x, координата y не меняется.</p></article>
+        <article class="card"><span class="symbol">↑</span><h3>0° — вверх</h3><p>Растёт координата y, координата x не меняется.</p></article>
+        <article class="card"><span class="symbol">← / ↓</span><h3>−90° / 180°</h3><p>Влево уменьшается x, вниз уменьшается y.</p></article>
+      </div>
+      <div class="note warn"><strong>Поворот — не перемещение.</strong> Он изменяет направление Кота. Чтобы Кот действительно сдвинулся, после поворота необходим блок «идти … шагов».</div>
+      <p>Перед запуском всегда устанавливай <strong>начальную точку</strong> и <strong>направление</strong>. Тогда при каждом нажатии на зелёный флажок результат будет одинаковым.</p>
+    </section>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <section class="section" id="stairs">
+      <div class="head"><span class="num">03</span><div><h2>Задание 1. «Путешествие по ступенькам»</h2><p class="sub">Двигаемся вправо, вверх и снова вправо.</p></div></div>
+      <div class="two">
+        <div class="block-stack">
+          <h3>Собери программу в Scratch</h3>
+          <div class="sb event">🚩 когда флажок нажат</div>
+          <div class="sb motion">перейти в x: <b>−160</b> y: <b>−80</b></div>
+          <div class="sb motion">повернуться в направлении <b>90</b></div>
+          <div class="sb motion">идти <b>100</b> шагов</div>
+          <div class="sb motion">повернуть ↶ на <b>90</b> градусов</div>
+          <div class="sb motion">идти <b>60</b> шагов</div>
+          <div class="sb motion">повернуть ↷ на <b>90</b> градусов</div>
+          <div class="sb motion">идти <b>80</b> шагов</div>
+          <div class="sb looks">говорить <b>Маршрут пройден!</b> <b>2</b> сек.</div>
+        </div>
+        <div>
+          <figure class="route-map">
+            <svg viewBox="0 0 480 360" role="img" aria-label="Маршрут ступеньки от минус 160 минус 80 до 20 минус 20">
+              <defs><pattern id="gr-stairs" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dcebf8"/></pattern></defs><rect width="480" height="360" fill="#fafdff"/><rect width="480" height="360" fill="url(#gr-stairs)"/><path d="M0 180H480M240 0V360" stroke="#abc2db" stroke-width="2"/>
+              <polyline points="80,260 180,260 180,200 260,200" stroke="#e48b4f" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g fill="#2f73b7" stroke="white" stroke-width="3"><circle cx="80" cy="260" r="9"/><circle cx="180" cy="260" r="7"/><circle cx="180" cy="200" r="7"/></g><circle cx="260" cy="200" r="10" fill="#209074" stroke="white" stroke-width="3"/>
+              <g font-size="13" font-weight="800" fill="#41627e"><text x="35" y="282">(−160, −80)</text><text x="188" y="276">(−60, −80)</text><text x="90" y="191">(−60, −20)</text><text x="270" y="189">(20, −20)</text></g>
+            </svg>
+            <figcaption>Образец маршрута. Каждая точка — положение после перемещения.</figcaption>
+          </figure>
+          <div class="route-details"><h3>Результат</h3><p>Старт: <span class="coords">(−160, −80)</span></p><p>Финиш: <span class="coords">(20, −20)</span></p><p>После завершения Кот произносит: «Маршрут пройден!»</p></div>
+        </div>
+      </div>
+      <ol class="step-list"><li>Открой новый проект Scratch и оставь спрайт Кота.</li><li>Собери блоки в указанном порядке.</li><li>Запусти программу и проверь каждое перемещение.</li><li>Укажи координаты после 100, 60 и 80 шагов.</li></ol>
+    </section>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <section class="section" id="square">
+      <div class="head"><span class="num">04</span><div><h2>Задание 2. «Движение по квадрату»</h2><p class="sub">Четыре стороны по 100 шагов — без циклов.</p></div></div>
+      <div class="two">
+        <div class="block-stack">
+          <h3>Построй сценарий самостоятельно</h3>
+          <div class="sb event">🚩 когда флажок нажат</div>
+          <div class="sb motion">перейти в x: <b>−80</b> y: <b>60</b></div>
+          <div class="sb motion">повернуться в направлении <b>90</b></div>
+          <div class="sb motion">идти <b>100</b> шагов</div>
+          <div class="sb motion">повернуть ↷ на <b>90</b> градусов</div>
+          <div class="sb motion">идти <b>100</b> шагов</div>
+          <div class="sb motion">повернуть ↷ на <b>90</b> градусов</div>
+          <div class="sb motion">идти <b>100</b> шагов</div>
+          <div class="sb motion">повернуть ↷ на <b>90</b> градусов</div>
+          <div class="sb motion">идти <b>100</b> шагов</div>
+        </div>
+        <div>
+          <figure class="route-map"><svg viewBox="0 0 480 360" role="img" aria-label="Замкнутый квадрат со стартом и финишем в минус 80, 60">
+            <defs><pattern id="gr-square" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dcebf8"/></pattern></defs><rect width="480" height="360" fill="#fafdff"/><rect width="480" height="360" fill="url(#gr-square)"/><path d="M0 180H480M240 0V360" stroke="#abc2db" stroke-width="2"/>
+            <polyline points="160,120 260,120 260,220 160,220 160,120" stroke="#e48b4f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#467fbd" stroke="white" stroke-width="3"><circle cx="260" cy="120" r="8"/><circle cx="260" cy="220" r="8"/><circle cx="160" cy="220" r="8"/></g><circle cx="160" cy="120" r="11" fill="#209074" stroke="white" stroke-width="3"/>
+            <g fill="#415e7a" font-weight="800" font-size="13"><text x="45" y="108">(−80, 60)</text><text x="273" y="111">(20, 60)</text><text x="273" y="239">(20, −40)</text><text x="72" y="237">(−80, −40)</text></g>
+          </svg><figcaption>Квадратный маршрут: старт и финиш совпадают.</figcaption></figure>
+          <div class="route-details"><h3>Проверь координаты</h3><table class="coord-table"><thead><tr><th>Этап</th><th>Координаты</th></tr></thead><tbody><tr><td>Старт</td><td>(−80, 60)</td></tr><tr><td>После стороны 1</td><td>(20, 60)</td></tr><tr><td>После стороны 2</td><td>(20, −40)</td></tr><tr><td>После стороны 3</td><td>(−80, −40)</td></tr><tr><td>Финиш</td><td>(−80, 60)</td></tr></tbody></table></div>
+        </div>
+      </div>
+      <p>Собери программу в Scratch. Запусти её и проверь, вернулся ли Кот в исходную точку. Для более наглядного просмотра <strong>можно</strong> добавить короткие блоки «ждать … секунд» между перемещениями. Цикл «повторить» пока не используется.</p>
+    </section>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <section class="section" id="debug">
+      <div class="head"><span class="num">05</span><div><h2>Задание 3. «Найди ошибку в маршруте»</h2><p class="sub">Изменение одной команды приводит к другому финишу.</p></div></div>
+      <ol class="step-list"><li>Открой сценарий квадрата из задания 2.</li><li>Найди <strong>последний</strong> поворот по часовой стрелке на 90° — он стоит перед последними 100 шагами.</li><li>Замени его поворотом <strong>против</strong> часовой стрелки на 90°.</li><li>Запусти программу, сравни новый маршрут с исходным и объясни ошибку.</li><li>Верни правильный поворот, проверь исходный маршрут и сохрани проект как <strong>«Линейные алгоритмы — часть 3»</strong>.</li></ol>
+      <div class="two"><div class="route-details"><h3>✅ Правильная программа</h3><p>Перед четвёртой стороной Кот смотрит <strong>вверх</strong> и идёт на 100 шагов к старту.</p><p>Финиш: <span class="coords">(−80, 60)</span>.</p></div><div class="route-details" style="background:#fff4e6;border-color:#efdab5"><h3 style="color:#ad662c">⚠️ Ошибка в последнем повороте</h3><p>Кот смотрит <strong>вниз</strong>, проходит 100 шагов и уходит от старта.</p><p>Неверный финиш: <span class="coords">(−80, −140)</span>.</p></div></div>
+      <div class="note warn"><strong>Вывод:</strong> в линейном алгоритме важна каждая команда и её место. Ошибка в направлении поворота изменяет все последующие перемещения.</div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНАЯ МОДЕЛЬ -->
+    <section class="section" id="trainer">
+      <div class="head"><span class="num">06</span><div><h2>Тренажёр координат</h2><p class="sub">Посмотри, как Scratch выполняет команды шаг за шагом.</p></div></div>
+      <p>Выбери маршрут, нажимай «Следующая команда» и сравнивай положение Кота с ожидаемым. По желанию запусти весь маршрут автоматически. Это <strong>учебная модель</strong>; практические задания нужно собрать в настоящем Scratch.</p>
+      <div class="sim">
+        <div class="route-options" role="group" aria-label="Выбор сценария">
+          <button type="button" data-route="stairs" aria-pressed="true">🪜 Ступеньки</button><button type="button" data-route="square" aria-pressed="false">⬜ Квадрат</button><button type="button" data-route="error" aria-pressed="false">⚠️ Ошибка</button>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <svg class="sim-map" viewBox="0 0 480 360" role="img" aria-label="Координатная сцена и путь Кота">
+              <defs><pattern id="sim-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d0e4f3" stroke-width="1"/></pattern></defs>
+              <rect width="480" height="360" fill="#f5fbff"/><rect width="480" height="360" fill="url(#sim-grid)"/>
+              <path d="M0 180H480M240 0V360" stroke="#99b4d1" stroke-width="2"/>
+              <g fill="#6184a6" font-size="12" font-weight="800"><text x="450" y="170">x →</text><text x="248" y="16">y ↑</text><text x="246" y="195">0</text></g>
+              <polyline id="sim-path" points="" fill="none" stroke="#ec9051" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="sim-cat" transform="translate(240 180)"><circle cx="0" cy="0" r="24" fill="#fff" stroke="#678ac1" stroke-width="2"/><text x="0" y="10" font-size="29" text-anchor="middle">🐱</text><path d="M24 -9 L38 0 L24 9" fill="none" stroke="#dc7735" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+            </svg>
+            <div class="sim-actions"><button type="button" class="primary" id="next">Следующая команда →</button><button type="button" id="all">▶ Выполнить всё</button><button type="button" id="reset">↺ Сначала</button></div>
+            <div class="stats" aria-live="polite"><span id="sim-pos">x: 0, y: 0</span><span id="sim-dir">направление: 90°</span><span id="sim-count">команда: 0</span></div>
+            <div class="sim-message" id="sim-message" role="status">Нажми «Следующая команда», чтобы начать.</div>
+          </div>
+          <div class="sim-panel"><h4>📋 Выполняемая программа</h4><div id="program-list"></div></div>
+        </div>
+        <p class="sim-foot">На сцене используются координаты Scratch: x от −240 до 240, y от −180 до 180. Вращение Кота показано стрелкой; команда «говорить» отображается сообщением без ожидания двух секунд.</p>
+      </div>
+    </section>
+
+    <!-- ПРОВЕРКА -->
+    <section class="section" id="check">
+      <div class="head"><span class="num">07</span><div><h2>Проверим практическую работу</h2><p class="sub">Отмечай пункты только после выполнения в Scratch.</p></div></div>
+      <div class="check-wrap"><div class="check-header"><strong>Готовность проекта</strong><span id="check-value" aria-live="polite">0 из 5</span></div><progress id="check-progress" value="0" max="5">0 из 5</progress><div class="checks">
+        <label class="check"><input type="checkbox" class="done">Создан маршрут «Ступеньки»</label><label class="check"><input type="checkbox" class="done">Кот дошёл до точки (20, −20)</label><label class="check"><input type="checkbox" class="done">Собрана программа квадратного маршрута</label><label class="check"><input type="checkbox" class="done">Найдена и исправлена ошибка поворота</label><label class="check"><input type="checkbox" class="done">Проект сохранён в Scratch</label>
+      </div><button class="small-button" id="clear-checks" type="button">Сбросить отметки</button></div>
+      <div class="cards"><article class="card"><h3>🔎 Начало</h3><p>Есть ли блок флажка, начальные координаты и направление?</p></article><article class="card"><h3>↷ Маршрут</h3><p>Верны ли количества шагов и стороны поворотов?</p></article><article class="card"><h3>💾 Сохранение</h3><p>Сохрани проект под именем «Линейные алгоритмы — часть 3». При сохранении на компьютер Scratch использует формат .sb3.</p></article></div>
+      <div class="note green"><strong>Вывод урока:</strong> сначала задаём маршрут, затем записываем команды и проверяем, куда попал исполнитель. Если финиш неверный, ищем команду, после которой движение изменилось.</div>
+      <div class="note warn"><strong>Если нет компьютера:</strong> нарисуй квадратный маршрут в тетради, подпиши все координаты, запиши его команды по порядку и ответь на 12 вопросов ниже.</div>
+      <p><strong>Домашнее задание:</strong> придумай маршрут из 6–8 команд движения и поворота, запиши его в тетради и укажи ожидаемые конечные координаты.</p>
+    </section>
+
+    <!-- В КОНЦЕ САЙТА — РОВНО 12 ВОПРОСОВ -->
+    <section class="section" id="questions">
+      <div class="head"><span class="num">08</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Для устного обсуждения или письменной работы без компьютера.</p></div></div>
+      <ol class="questions"><li>Что называют линейным алгоритмом?</li><li>В каком порядке выполняются команды линейной программы?</li><li>Для чего перед запуском задают начальные координаты спрайта?</li><li>Каким блоком Scratch запускают программу по зелёному флажку?</li><li>Как установить направление движения Кота вправо или вверх?</li><li>Как определить новые координаты после движения на заданное число шагов?</li><li>Чем поворот исполнителя отличается от перемещения?</li><li>Почему порядок команд влияет на результат программы?</li><li>Как построить квадратный маршрут из четырёх сторон без цикла?</li><li>В какую точку вернётся Кот после правильного квадратного маршрута?</li><li>Как изменится финиш, если в квадратном маршруте поменять последний поворот на противоположный?</li><li>Как проверить, исправить и сохранить готовую программу Scratch?</li></ol>
+    </section>
+
+  </main>
+  <footer>Информатика · 5 класс · Линейные алгоритмы в Scratch · Часть 3/4 · Практическая работа</footer>
+</div>
+
+<script>
+/* Тренажёр: каждый пункт — отдельный блок, порядок совпадает с практикой. */
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const E = (label, op, extra = {}) => ({label, op, ...extra});
+
+  const startSquare = [
+    E("🚩 когда флажок нажат","start"),
+    E("перейти в x: −80 y: 60","goto",{x:-80,y:60}),
+    E("повернуться в направлении 90°","point",{angle:90}),
+    E("идти 100 шагов","move",{steps:100}),
+    E("повернуть ↷ на 90°","turn",{degrees:90}),
+    E("идти 100 шагов","move",{steps:100}),
+    E("повернуть ↷ на 90°","turn",{degrees:90}),
+    E("идти 100 шагов","move",{steps:100})
+  ];
+
+  const routes = {
+    stairs:[
+      E("🚩 когда флажок нажат","start"),
+      E("перейти в x: −160 y: −80","goto",{x:-160,y:-80}),
+      E("повернуться в направлении 90°","point",{angle:90}),
+      E("идти 100 шагов","move",{steps:100}),
+      E("повернуть ↶ на 90°","turn",{degrees:-90}),
+      E("идти 60 шагов","move",{steps:60}),
+      E("повернуть ↷ на 90°","turn",{degrees:90}),
+      E("идти 80 шагов","move",{steps:80}),
+      E("говорить «Маршрут пройден!»","say",{message:"Маршрут пройден!"})
+    ],
+    square:[
+      ...startSquare,
+      E("повернуть ↷ на 90°","turn",{degrees:90}),
+      E("идти 100 шагов","move",{steps:100})
+    ],
+    error:[
+      ...startSquare,
+      E("повернуть ↶ на 90°","turn",{degrees:-90}),
+      E("идти 100 шагов","move",{steps:100})
+    ]
+  };
+
+  const tabs = [...document.querySelectorAll("[data-route]")];
+
+  let route="stairs",index=0,timer=null;
+  let cat={x:0,y:0,dir:90,trail:[],message:""};
+
+  function stop(){
+    if(timer!==null){
+      clearInterval(timer);
+      timer=null;
+    }
+  }
+
+  function heading(angle){
+    let x=((angle+180)%360+360)%360-180;
+    return x===-180?180:x;
+  }
+
+  function draw(){
+    const X=240+cat.x,Y=180-cat.y;
+
+    $("sim-cat").setAttribute(
+      "transform",
+      `translate(${X} ${Y}) rotate(${cat.dir-90})`
+    );
+
+    $("sim-path").setAttribute(
+      "points",
+      cat.trail.map(p=>`${240+p.x},${180-p.y}`).join(" ")
+    );
+
+    $("sim-pos").textContent=`x: ${cat.x}, y: ${cat.y}`;
+    $("sim-dir").textContent=`направление: ${heading(cat.dir)}°`;
+    $("sim-count").textContent=`команда: ${index} из ${routes[route].length}`;
+
+    $("sim-message").textContent=
+      cat.message ||
+      (index===0
+        ?"Нажми «Следующая команда», чтобы начать."
+        :index===routes[route].length
+          ?"Маршрут завершён. Сравни финиш с образцом."
+          :"Выполнено: "+routes[route][index-1].label);
+
+    [...$("program-list").children].forEach((div,i)=>{
+      div.classList.toggle("done",i<index);
+      div.classList.toggle("current",i===index-1);
+    });
+
+    $("next").disabled=index>=routes[route].length;
+    $("all").disabled=index>=routes[route].length;
+  }
+
+  function step(){
+    if(index>=routes[route].length){
+      stop();
+      return;
+    }
+
+    const cmd=routes[route][index];
+    cat.message="";
+
+    if(cmd.op==="goto"){
+      cat.x=cmd.x;
+      cat.y=cmd.y;
+      cat.trail=[{x:cat.x,y:cat.y}];
+    }
+
+    if(cmd.op==="point")cat.dir=cmd.angle;
+
+    if(cmd.op==="turn"){
+      cat.dir=heading(cat.dir+cmd.degrees);
+    }
+
+    if(cmd.op==="move"){
+      const radians=cat.dir*Math.PI/180;
+      cat.x=Math.round(cat.x+cmd.steps*Math.sin(radians));
+      cat.y=Math.round(cat.y+cmd.steps*Math.cos(radians));
+      cat.trail.push({x:cat.x,y:cat.y});
+    }
+
+    if(cmd.op==="say")cat.message=cmd.message;
+
+    index++;
+    draw();
+
+    if(index===routes[route].length)stop();
+  }
+
+  function reset(){
+    stop();
+    index=0;
+    cat={x:0,y:0,dir:90,trail:[],message:""};
+    draw();
+  }
+
+  function select(name){
+    route=name;
+
+    tabs.forEach(b=>{
+      b.setAttribute(
+        "aria-pressed",
+        String(b.dataset.route===name)
+      );
+    });
+
+    $("program-list").replaceChildren();
+
+    routes[name].forEach(c=>{
+      const d=document.createElement("div");
+
+      d.className="live "+(
+        c.op==="start"
+          ?"event"
+          :c.op==="say"
+            ?"looks"
+            :"motion"
+      );
+
+      d.textContent=c.label;
+      $("program-list").appendChild(d);
+    });
+
+    reset();
+  }
+
+  tabs.forEach(b=>{
+    b.addEventListener("click",()=>select(b.dataset.route));
+  });
+
+  $("next").addEventListener("click",()=>{
+    stop();
+    step();
+  });
+
+  $("all").addEventListener("click",()=>{
+    if(timer!==null)return;
+    step();
+
+    if(index<routes[route].length){
+      timer=setInterval(step,650);
+    }
+  });
+
+  $("reset").addEventListener("click",reset);
+
+  select("stairs");
+
+  const checks=[
+    ...document.querySelectorAll(".done[type='checkbox']")
+  ];
+
+  function updateChecks(){
+    const n=checks.filter(c=>c.checked).length;
+    $("check-progress").value=n;
+    $("check-value").textContent=`${n} из ${checks.length}`;
+  }
+
+  checks.forEach(c=>{
+    c.addEventListener("change",updateChecks);
+  });
+
+  $("clear-checks").addEventListener("click",()=>{
+    checks.forEach(c=>{
+      c.checked=false;
+    });
+
+    updateChecks();
+  });
+
+  updateChecks();
+})();
+</script>
+</body>
+</html>
