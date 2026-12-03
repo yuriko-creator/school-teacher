@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Компьютерная графика, 10–11 класс. Практическая работа по диалогам GIMP: навигация, история действий, цвета, кисти, текстуры, градиенты, палитры и шрифты. Проект «Мастерская цвета».">
+  <title>Студия диалогов — GIMP · 10–11 класс · ПЗ</title>
+  <style>
+    /* =========================================================
+       СТУДИЯ ДИАЛОГОВ / GIMP. HTML + CSS, без JavaScript.
+       Учебная иллюстрация выполнена на CSS; скриншот — Commons.
+       ========================================================= */
+    :root {
+      --bg:#f4f3ee;--paper:#fffefa;--ink:#252c33;--muted:#69737a;
+      --night:#1d252c;--navy:#303941;--accent:#deef50;--blue:#8bbaff;
+      --peach:#ffb48e;--lilac:#bfa5ed;--line:#dde0dc;
+      --shade:0 12px 32px rgba(29,37,44,.075);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.18}p{margin-bottom:13px}
+    a{color:#315c89}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #df934f;outline-offset:3px}
+    code{background:#e8f0e2;padding:2px 6px;border-radius:5px;font:700 .93em Consolas,"Liberation Mono",monospace;color:#364f20}
+    .skip{position:absolute;top:-100px;left:8px;z-index:10;padding:10px 13px;background:#fff}.skip:focus{top:8px}
+    .page{width:min(1140px,calc(100% - 28px));margin:auto;padding:17px 0 42px}
+    .tiny{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:950}
+    /* ——— Hero ——— */
+    .hero{position:relative;overflow:hidden;isolation:isolate;color:#f8f8f0;background:var(--night);border-radius:25px;box-shadow:0 22px 40px #1e282c30}
+    .hero::after{content:"";position:absolute;z-index:-1;inset:0;opacity:.13;background-image:linear-gradient(90deg,transparent 97%,#fff 98%),linear-gradient(transparent 97%,#fff 98%);background-size:27px 27px}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;padding:47px 43px 43px}
+    .eyebrow{display:inline-block;border:1px solid #aeb8a555;color:var(--accent);border-radius:30px;padding:7px 12px;font-size:12px;letter-spacing:.08em;font-weight:900;margin-bottom:19px}
+    .hero h1{font-size:clamp(43px,5.6vw,75px);letter-spacing:-.052em;line-height:1.04;margin-bottom:18px}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .hero p{max-width:510px;color:#d4dee0;font-size:17px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .tags span{padding:7px 10px;border:1px solid #ffffff3d;border-radius:7px;font-size:12px;font-weight:840;color:#e5e9e9;background:#ffffff0b}
+    .hero-visual{min-width:0;position:relative;padding:13px;border:1px solid #63727e;border-radius:14px;background:#39444f;transform:rotate(2deg);box-shadow:12px 15px 0 #0004}
+    .hero-top{font-size:11px;letter-spacing:.09em;font-weight:850;display:flex;justify-content:space-between;color:#c9d6d5;padding:0 2px 10px}
+    .poster{position:relative;overflow:hidden;aspect-ratio:5/3;border-radius:7px;background:linear-gradient(145deg,#41276d 5%,#8c5bae 36%,#ffa582 72%,#ffdc96 100%);isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+    .poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 74% 21%,#ffe8a6c4 0 8%,transparent 23%),repeating-linear-gradient(45deg,transparent 0 9px,#ffffff15 10px 11px);z-index:-1}
+    .poster::after{content:"";position:absolute;inset:auto -12% -40% -9%;height:66%;background:#342d64a0;border-radius:50% 49% 0 0;transform:rotate(-8deg);z-index:-1}
+    .poster strong{font:900 clamp(24px,3vw,40px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:.02em;color:white;text-shadow:0 3px 14px #2c235a6b}
+    .poster small{display:block;color:white;text-shadow:0 1px 5px #312f70;font-weight:840;letter-spacing:.12em;font-size:clamp(10px,1vw,13px);margin-top:12px}
+    .poster .spark{position:absolute;inset:auto 10% 12% auto;color:#fff4ab;font-size:32px;transform:rotate(19deg)}
+    .hero-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+    .hero-tabs b{font-size:11px;background:#29353c;padding:5px 9px;border-radius:6px;color:#dbe5e3}
+    /* ——— Navigation & sections ——— */
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+    .nav a{border:1px solid var(--line);border-radius:24px;padding:8px 12px;background:var(--paper);text-decoration:none;font-size:13px;font-weight:850;color:#414c4b}
+    .nav a:hover{background:#e9f2d5}
+    .section{margin-top:20px;padding:31px 35px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shade);border-radius:19px;scroll-margin-top:12px}
+    .head{display:flex;gap:13px;align-items:flex-start;margin-bottom:20px}
+    .num{flex:0 0 42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:#293227;font-size:14px;font-weight:950}
+    .section h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.025em;margin:2px 0 5px}
+    .sub{font-size:14px;color:var(--muted);margin:0}
+    .lead{font-size:17px}
+    .grid2,.grid3,.grid4{display:grid;gap:13px;margin:17px 0}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .tile{min-width:0;border:1px solid #e0e3db;border-radius:13px;padding:17px;background:#f8f9f4}
+    .tile:nth-child(3n+2){background:#f0f5ff}.tile:nth-child(3n+3){background:#fcf1ec}
+    .tile .symbol{font-size:26px;display:block;margin-bottom:7px}.tile b{display:block;margin-bottom:5px;font-size:16px}.tile p{font-size:14px;color:#596970;margin:0}
+    .note{border-left:5px solid #9bae3d;background:#f1f7dc;padding:15px 18px;margin:17px 0;border-radius:0 11px 11px 0}
+    .note.blue{border-color:#639bd4;background:#eaf3ff}.note.warm{border-color:#e8a076;background:#fff1e8}
+    .steps{counter-reset:step;list-style:none;padding:0;margin:16px 0;display:grid;gap:9px}
+    .steps li{counter-increment:step;position:relative;padding:11px 12px 11px 48px;background:#f9faf7;border:1px solid #e1e6df;border-radius:10px;font-size:15px}
+    .steps li::before{content:counter(step);position:absolute;top:11px;left:12px;display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#e5ecb0;color:#3e4930;font-size:12px;font-weight:950}
+    .phase{display:inline-block;margin-bottom:12px;border-radius:6px;padding:6px 10px;background:#28333a;color:#e8f4b0;letter-spacing:.07em;font-size:11px;font-weight:950}
+    /* ——— Real screenshot and labelled zones ——— */
+    .screenshot{border:1px solid #cfd7d3;border-radius:13px;overflow:hidden;background:#e9efed;margin:18px 0}
+    .screenshot img{display:block;width:100%;max-height:520px;object-fit:contain;background:#283039;color:#37484d;text-align:center}
+    .screenshot figcaption{font-size:13px;color:#607075;padding:12px 15px;background:#fff}
+    .screenshot figcaption a{font-weight:770}
+    .zones{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin:14px 0}
+    .zone{padding:14px;border:1px solid #dfe4da;background:#f7faf4;border-radius:11px;font-size:13px}
+    .zone b{display:block;font-size:15px;margin-bottom:4px}
+    /* ——— Dialog cards with color pictograms ——— */
+    .dialogs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}
+    .dialog{padding:16px;border:1px solid #dfe2e0;border-radius:13px;min-width:0;background:#f9faf8}
+    .dialog .d-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:11px;background:var(--d-bg,#e6effc);font-size:24px;margin-bottom:11px}
+    .dialog b{display:block;margin-bottom:6px;font-size:15px}.dialog p{color:#606f74;font-size:13px;margin:0}
+    .dialog .hint{display:block;margin-top:8px;font-size:12px;color:#465b62;font-weight:850}
+    /* ——— Palette & poster example ——— */
+    .swatch-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 19px}
+    .swatch{flex:1;min-width:70px;max-width:120px}.swatch i{display:block;height:50px;border-radius:10px;background:var(--color);border:1px solid #3332}
+    .swatch span{display:block;font-size:12px;font-weight:800;margin-top:5px;color:#617078;text-align:center}
+    .gradient-preview{min-height:110px;border-radius:14px;background:linear-gradient(125deg,#4d337d,#895caa 38%,#ee967a 76%,#f8ce81);border:1px solid #dfd6d9;margin:13px 0}
+    .pattern-preview{height:85px;border-radius:12px;background-color:#f6e5bb;background-image:repeating-linear-gradient(40deg,#85639c23 0px,#85639c23 3px,transparent 3px,transparent 15px),repeating-linear-gradient(130deg,#bf6e5130 0px,#bf6e5130 2px,transparent 2px,transparent 18px);border:1px solid #e0cdbe;margin:13px 0}
+    .example-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:19px;align-items:start;margin:17px 0}
+    .poster-card{border:7px solid #28333c;box-shadow:0 11px 25px #28333c22;border-radius:13px;overflow:hidden;background:#28333c}
+    .poster-large{aspect-ratio:5/3;min-height:200px}
+    .poster-large strong{font-size:clamp(23px,3.1vw,43px)}
+    .poster-caption{color:#dbe7db;font-size:12px;font-weight:850;padding:7px 3px 2px;text-align:center}
+    /* ——— Files, checklist, help & questions ——— */
+    .filelist{display:grid;gap:10px;margin:16px 0}
+    .file{border:1px solid #dfe5dc;padding:13px;border-radius:11px;background:#f6f9f4;display:flex;gap:12px;align-items:center}
+    .file i{font-style:normal;font-size:26px}.file strong{display:block;font-size:15px}.file small{color:#68777c;font-size:12px}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+    .check{display:flex;align-items:flex-start;gap:9px;padding:11px;background:#f7faf4;border:1px solid #e0e5da;border-radius:10px;cursor:pointer;font-size:14px}
+    .check input{width:18px;height:18px;flex-shrink:0;margin:3px 0 0;accent-color:#688033}
+    .check:has(input:checked){background:#e8f3d9;border-color:#acc58e}
+    details{padding:12px 15px;border:1px solid #dfe4dc;background:#f9fbf5;border-radius:11px;margin:11px 0}
+    summary{cursor:pointer;font-weight:850;color:#435b3f}details p{font-size:14px;margin:10px 0 0}
+    .questions{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0 0}
+    .questions li{counter-increment:q;min-height:72px;position:relative;padding:12px 13px 12px 54px;border:1px solid #dce2da;border-radius:11px;background:#f8faf5;font-size:14px}
+    .questions li::before{content:counter(q,decimal-leading-zero);position:absolute;left:11px;top:12px;width:32px;height:32px;border-radius:9px;background:#dfecb3;color:#4b5b2b;display:grid;place-items:center;font-size:12px;font-weight:950}
+    footer{padding:24px 6px 3px;text-align:center;color:#718081;font-size:12px}
+    /* ——— Responsive ——— */
+    @media(max-width:970px){.hero-grid{grid-template-columns:1fr;padding:36px 29px}.hero-visual{max-width:560px;transform:none}.dialogs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:675px){.page{width:calc(100% - 20px);padding-top:10px}.hero{border-radius:19px}.hero-grid{padding:27px 19px}.hero h1{font-size:clamp(39px,9vw,54px)}.hero p{font-size:15px}.section{padding:22px 17px;border-radius:17px;margin-top:15px}.head{gap:9px}.num{flex-basis:36px;height:36px}.section h2{font-size:24px}.grid2,.grid3,.example-wrap,.checks,.questions{grid-template-columns:1fr}.zones{grid-template-columns:1fr}.poster-large strong{font-size:clamp(25px,6vw,42px)}}
+    @media(max-width:420px){.section{padding:20px 13px}.hero-grid{padding:24px 14px}.dialogs,.grid4{grid-template-columns:1fr}.swatch{min-width:53px}.poster-large{min-height:170px}.hero-tabs b{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.page{width:100%}.hero,.section{box-shadow:none}.nav{display:none}.section{break-inside:avoid}.screenshot img{max-height:260px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="page">
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">КОМПЬЮТЕРНАЯ ГРАФИКА · 10–11 КЛАСС · ПЗ</span>
+          <h1>Студия <em>диалогов</em> GIMP</h1>
+          <p>Один проект, восемь диалогов и десятки творческих решений. Научимся управлять рабочими панелями и создадим открытку «Мастерская цвета».</p>
+          <div class="tags"><span>Навигация</span><span>Цвет и палитры</span><span>Кисти и текстуры</span><span>Шрифты</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Учебный пример графической открытки">
+          <div class="hero-top"><span>PROJECT / MASTER COLOR</span><span>1000 × 600 PX</span></div>
+          <div class="poster"><div><strong>МАСТЕРСКАЯ
+ЦВЕТА</strong><small>ПАЛИТРЫ · КИСТИ · ГРАДИЕНТЫ</small></div><span class="spark" aria-hidden="true">✳</span></div>
+          <div class="hero-tabs"><b>◩ Фон</b><b>▦ Текстура</b><b>✳ Декор</b><b>Т Текст</b></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Содержание урока">
+      <a href="#goal">Цель</a><a href="#workspace">Интерфейс</a>
+      <a href="#dialogs">8 диалогов</a><a href="#practice1">ПЗ 1</a>
+      <a href="#practice2">ПЗ 2</a><a href="#practice3">ПЗ 3</a>
+      <a href="#review">Проверка</a><a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main id="lesson">
+      <section class="section" id="goal">
+        <div class="head"><span class="num">01</span><div><h2>Что будем делать сегодня?</h2><p class="sub">Продолжаем изучать GIMP: после инструментов рисования и заливки учимся управлять их настройками.</p></div></div>
+        <p class="lead">Диалоги GIMP — это панели и окна, с помощью которых удобно выбирать кисти, цвета, текстуры и шрифты, просматривать изображение и возвращаться к предыдущим действиям.</p>
+        <div class="grid3">
+          <div class="tile"><span class="symbol">🧭</span><b>Настроим рабочее пространство</b><p>Откроем навигацию и историю действий, проверим масштаб и отмену.</p></div>
+          <div class="tile"><span class="symbol">🎨</span><b>Создадим открытку</b><p>Объединим градиент, текстуру, декоративные кисти и заголовок.</p></div>
+          <div class="tile"><span class="symbol">💾</span><b>Сохраним результат</b><p>Подготовим редактируемый проект XCF и отдельное изображение PNG.</p></div>
+        </div>
+        <div class="note"><strong>Практическая работа «Мастерская цвета».</strong> Изображение: 1000 × 600 пикселей. Выполняем три задания в одном проекте GIMP.</div>
+      </section>
+
+      <section class="section" id="workspace">
+        <div class="head"><span class="num">02</span><div><h2>Где искать диалоги GIMP?</h2><p class="sub">Разбираемся в интерфейсе перед практической работой.</p></div></div>
+        <p>В однооконном режиме слева обычно находятся инструменты и их параметры, в центре — изображение, справа — вкладки диалогов, например «Кисти» и «Слои». Вызывать диалоги можно через меню <strong>«Окна → Стыкуемые диалоги»</strong>.</p>
+        <figure class="screenshot">
+          <img src="img-1.png" loading="lazy" alt="Подлинный скриншот GIMP 2.10.34 с рабочим изображением, панелью инструментов слева и вкладками кистей и слоёв справа">
+          <figcaption><strong>Настоящий интерфейс GIMP 2.10.34.</strong> Слева — инструменты, в центре — холст, справа — стыкуемые диалоги. Источник: <a href="https://commons.wikimedia.org/wiki/File:GIMP_-_2.10.34.png" target="_blank" rel="noopener noreferrer">GatoVerde95 / Wikimedia Commons</a>, CC0 1.0. Для показа скриншота требуется Интернет.</figcaption>
+        </figure>
+        <div class="zones">
+          <div class="zone"><b>01 · Слева</b>Панель инструментов и параметры текущего инструмента.</div>
+          <div class="zone"><b>02 · В центре</b>Холст, масштаб просмотра и область изображения.</div>
+          <div class="zone"><b>03 · Справа</b>Вкладки кистей, текстур, шрифтов, слоёв и других диалогов.</div>
+        </div>
+        <div class="note blue"><strong>Важно:</strong> расположение вкладок и названия отдельных пунктов могут различаться в GIMP 2.10 и 3.0. При необходимости добавляй вкладку через меню диалога. Если панель пропала, проверь клавишу <code>Tab</code>: она может скрывать стыкуемые панели.</div>
+      </section>
+
+      <section class="section" id="dialogs">
+        <div class="head"><span class="num">03</span><div><h2>Паспорт восьми диалогов</h2><p class="sub">Что выбрать, где открыть и зачем это понадобится в проекте.</p></div></div>
+        <div class="dialogs">
+          <article class="dialog" style="--d-bg:#e1edf9"><span class="d-icon">🧭</span><b>1. Навигация</b><p>Перемещение по увеличенному изображению и управление масштабом просмотра.</p><span class="hint">Проверь масштаб 200 %.</span></article>
+          <article class="dialog" style="--d-bg:#f8e6d9"><span class="d-icon">↶</span><b>2. История действий</b><p>Просмотр выполненных операций и переход к предыдущему состоянию.</p><span class="hint">Удали пробный штрих.</span></article>
+          <article class="dialog" style="--d-bg:#ffe8ce"><span class="d-icon">🎨</span><b>3. Выбор цвета</b><p>Задание цветов переднего плана и фона, в том числе через образец цвета на панели инструментов.</p><span class="hint">Выбери два оттенка.</span></article>
+          <article class="dialog" style="--d-bg:#e8e6fa"><span class="d-icon">🖌️</span><b>4. Кисти</b><p>Выбор формы кисти. Размер и другие параметры настраиваются инструментом рисования.</p><span class="hint">Добавь декор.</span></article>
+          <article class="dialog" style="--d-bg:#f8e3d6"><span class="d-icon">▦</span><b>5. Текстуры</b><p>Выбор повторяющегося узора для заливки области изображения.</p><span class="hint">Заполни нижнюю полосу.</span></article>
+          <article class="dialog" style="--d-bg:#ecedce"><span class="d-icon">▰</span><b>6. Градиенты</b><p>Выбор плавного цветового перехода для инструмента «Градиент».</p><span class="hint">Оформи фон.</span></article>
+          <article class="dialog" style="--d-bg:#e1f1ed"><span class="d-icon">◉</span><b>7. Палитры</b><p>Просмотр готовых цветовых наборов и выбор сочетаний для композиции.</p><span class="hint">Найди цветовую пару.</span></article>
+          <article class="dialog" style="--d-bg:#f0e4f8"><span class="d-icon">Aa</span><b>8. Шрифты</b><p>Просмотр доступных гарнитур для надписей и заголовков.</p><span class="hint">Сделай текст читаемым.</span></article>
+        </div>
+        <div class="note warm"><strong>Цвет и палитра — не одно и то же.</strong> Палитра помогает подобрать сочетание цветов; нужный цвет переднего плана или фона затем устанавливают отдельно. Выбранная текстура тоже не заполняет слой автоматически — необходимо использовать заливку текстурой.</div>
+      </section>
+
+      <section class="section" id="practice1">
+        <div class="head"><span class="num">04</span><div><h2>Практика № 1 · Панель управления</h2><p class="sub">Создаём изображение и учимся ориентироваться в диалогах.</p></div></div>
+        <span class="phase">ЭТАП 1 · ПОДГОТОВКА</span>
+        <ol class="steps">
+          <li>Запусти GIMP. Создай изображение размером <strong>1000 × 600 px</strong>.</li>
+          <li>Через меню «Окна → Стыкуемые диалоги» открой <strong>«Навигация»</strong>.</li>
+          <li>Установи масштаб просмотра <strong>200 %</strong>. Перемести область просмотра по изображению.</li>
+          <li>Верни масштаб, при котором изображение целиком видно в окне.</li>
+          <li>Открой <strong>«Историю действий»</strong> (или «Историю отмен»).</li>
+          <li>Кистью нарисуй 2–3 пробные линии, затем вернись к состоянию без этих линий через историю.</li>
+          <li>Найди вкладки <strong>«Кисти», «Текстуры», «Градиенты», «Палитры» и «Шрифты»</strong>. Последовательно открой каждую.</li>
+        </ol>
+        <div class="grid2">
+          <div class="tile"><b>Навигация ≠ изменение изображения</b><p>Масштаб 200 % означает увеличение только на экране. Размер файла 1000 × 600 пикселей при этом не меняется.</p></div>
+          <div class="tile"><b>История действий ≠ сохранение</b><p>История помогает отменить ошибки во время работы. Отдельно сохрани проект, чтобы не потерять результат.</p></div>
+        </div>
+        <div class="note"><strong>Контрольная точка:</strong> холст чистый, размер 1000 × 600 px; ты умеешь открыть диалог и переключиться между его вкладками.</div>
+      </section>
+
+      <section class="section" id="practice2">
+        <div class="head"><span class="num">05</span><div><h2>Практика № 2 · «Мастерская цвета»</h2><p class="sub">Создаём открытку: сначала цвет и фактура, затем декор и типографика.</p></div></div>
+        <span class="phase">ЭТАП 2 · ЦВЕТ И ГРАДИЕНТ</span>
+        <ol class="steps">
+          <li>Открой диалог <strong>«Палитры»</strong> и подбери сочетание из двух или более гармонирующих цветов.</li>
+          <li>Нажми образцы переднего плана и фона на панели инструментов и задай <strong>два цвета</strong> по выбранной палитре.</li>
+          <li>Открой диалог <strong>«Градиенты»</strong>, выбери переход «цвет переднего плана → цвет фона» (или аналогичный).</li>
+          <li>Выбери инструмент «Градиент» и протяни линию по фоновому слою. Подтверди применение градиента, если программа этого требует.</li>
+        </ol>
+        <div class="grid2">
+          <div>
+            <h3>Пример гармоничной палитры</h3>
+            <div class="swatch-row" aria-label="Пять образцов цветовой палитры">
+              <div class="swatch"><i style="--color:#4d337d"></i><span>Фиолетовый</span></div>
+              <div class="swatch"><i style="--color:#895caa"></i><span>Сиреневый</span></div>
+              <div class="swatch"><i style="--color:#ee967a"></i><span>Коралловый</span></div>
+              <div class="swatch"><i style="--color:#f8ce81"></i><span>Золотистый</span></div>
+            </div>
+          </div>
+          <div><h3>Как выглядит плавный переход</h3><div class="gradient-preview" role="img" aria-label="Пример плавного градиента от фиолетового через сиреневый и коралловый к золотистому"></div><p class="sub">Наглядный образец, созданный средствами CSS. В GIMP переход нужно построить самостоятельно.</p></div>
+        </div>
+        <span class="phase">ЭТАП 3 · ТЕКСТУРА И ДЕКОР</span>
+        <ol class="steps">
+          <li>Создай новый <strong>прозрачный слой «Текстура»</strong> над фоновым слоем.</li>
+          <li>Прямоугольным выделением отметь полосу в нижней части изображения.</li>
+          <li>В диалоге «Текстуры» выбери узор. В параметрах инструмента «Плоская заливка» укажи <strong>заливку текстурой</strong> и щёлкни внутри выделения.</li>
+          <li>Снизь непрозрачность слоя «Текстура», чтобы узор не отвлекал от текста. Сними выделение.</li>
+          <li>Создай новый <strong>прозрачный слой «Декор»</strong>, выбери в диалоге «Кисти» декоративную кисть.</li>
+          <li>Настрой размер кисти, нарисуй элементы по краям открытки; поменяй цвет кисти и добавь детали.</li>
+        </ol>
+        <div class="grid2">
+          <div><h3>Фактура для нижней полосы</h3><div class="pattern-preview" role="img" aria-label="Наглядный пример повторяющейся текстуры из диагональных линий"></div><p class="sub">Образец текстуры: в GIMP выбери любой подходящий узор из доступных.</p></div>
+          <div class="note warm"><strong>Проверка слоя:</strong> когда работаешь с текстурой, выбран слой «Текстура». Когда рисуешь декоративные детали, выбран слой «Декор». Если изображение не меняется, проверь активный слой и выделение.</div>
+        </div>
+        <span class="phase">ЭТАП 4 · ШРИФТЫ И ТЕКСТ</span>
+        <ol class="steps">
+          <li>Открой диалог <strong>«Шрифты»</strong>, выбери читаемую гарнитуру.</li>
+          <li>Инструментом «Текст» добавь заголовок <strong>«МАСТЕРСКАЯ ЦВЕТА»</strong>.</li>
+          <li>Добавь подзаголовок <strong>«Палитры • Кисти • Градиенты»</strong>.</li>
+          <li>Настрой размер, контрастность, цвет и расположение надписей. Проверь читаемость на градиенте.</li>
+        </ol>
+        <h3>Пример результата</h3>
+        <div class="example-wrap">
+          <figure class="poster-card"><div class="poster poster-large"><div><strong>МАСТЕРСКАЯ
+ЦВЕТА</strong><small>ПАЛИТРЫ · КИСТИ · ГРАДИЕНТЫ</small></div><span class="spark" aria-hidden="true">✳</span></div><figcaption class="poster-caption">Учебный макет открытки · HTML/CSS, не снимок GIMP</figcaption></figure>
+          <div>
+            <h3>Из каких частей состоит изображение?</h3>
+            <div class="filelist">
+              <div class="file"><i>🌈</i><div><strong>Фон</strong><small>Градиент между двумя выбранными цветами.</small></div></div>
+              <div class="file"><i>▦</i><div><strong>Текстура</strong><small>Заполненная узором полоса с умеренной непрозрачностью.</small></div></div>
+              <div class="file"><i>✳</i><div><strong>Декор</strong><small>Элементы, нарисованные выбранной кистью.</small></div></div>
+              <div class="file"><i>Т</i><div><strong>Текст</strong><small>Отдельные надписи с подходящими шрифтами.</small></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="note blue"><strong>Критерий успеха:</strong> градиент заметен, текстура не перекрывает композицию, декоративные элементы не мешают чтению, а заголовок хорошо различим на фоне.</div>
+      </section>
+
+      <section class="section" id="practice3">
+        <div class="head"><span class="num">06</span><div><h2>Практика № 3 · Финальная настройка</h2><p class="sub">Проверяем, исправляем и сохраняем работу.</p></div></div>
+        <span class="phase">ЭТАП 5 · КОНТРОЛЬ КАЧЕСТВА</span>
+        <ol class="steps">
+          <li>Установи просмотр изображения целиком или масштаб <strong>100 %</strong>.</li>
+          <li>Проверь расположение всех элементов открытки и читаемость текста.</li>
+          <li>Открой диалог «История действий» и добавь <strong>один лишний крупный штрих</strong> кистью.</li>
+          <li>Отмени этот штрих через историю. Убедись, что остальное изображение не изменилось.</li>
+          <li>При необходимости исправь цвет, кисть, фактуру или шрифт.</li>
+          <li>Сохрани редактируемый проект: <strong>«Мастерская цвета.xcf»</strong>.</li>
+          <li>Через команду экспорта создай файл <strong>«Мастерская цвета.png»</strong>.</li>
+          <li>Убедись, что оба файла существуют и готовая открытка открывается.</li>
+        </ol>
+        <div class="grid2">
+          <div class="file"><i>🗂️</i><div><strong>Мастерская цвета.xcf</strong><small>Рабочий проект GIMP: слои и возможность дальнейшего редактирования.</small></div></div>
+          <div class="file"><i>🖼️</i><div><strong>Мастерская цвета.png</strong><small>Готовое изображение для просмотра и передачи другим пользователям.</small></div></div>
+        </div>
+        <div class="note"><strong>Дополнительное задание:</strong> создай второй вариант открытки с другой палитрой, градиентом и шрифтом. Сохрани его под отдельным именем, не заменяя первый проект.</div>
+      </section>
+
+      <section class="section" id="review">
+        <div class="head"><span class="num">07</span><div><h2>Самопроверка и помощь</h2><p class="sub">Отметь выполненные пункты и исправь распространённые ошибки.</p></div></div>
+        <div class="checks">
+          <label class="check"><input type="checkbox">Открывал диалог «Навигация» и менял масштаб</label>
+          <label class="check"><input type="checkbox">Пользовался историей действий для отмены штриха</label>
+          <label class="check"><input type="checkbox">Выбрал палитру и два цвета</label>
+          <label class="check"><input type="checkbox">Создал градиентный фон</label>
+          <label class="check"><input type="checkbox">Добавил текстуру на отдельном слое</label>
+          <label class="check"><input type="checkbox">Создал декор кистью и оформил надписи</label>
+          <label class="check"><input type="checkbox">Проверил композицию и контраст текста</label>
+          <label class="check"><input type="checkbox">Сохранил XCF и экспортировал PNG</label>
+        </div>
+        <details><summary>Текстура не появляется. Что проверить?</summary><p>Убедись, что выбран слой «Текстура», прямоугольная область выделена, в инструменте «Плоская заливка» активен режим «Заливка текстурой», а непрозрачность слоя не равна нулю.</p></details>
+        <details><summary>Кисть не рисует. Почему?</summary><p>Проверь активный слой, размер и непрозрачность кисти, выбранный цвет и наличие выделения. На защищённом или невидимом слое рисовать не получится.</p></details>
+        <details><summary>Градиент выглядит слишком резко.</summary><p>Выбери подходящий плавный переход в диалоге градиентов, протяни линию на достаточное расстояние по фоновому слою. Убедись, что выбран правильный инструмент.</p></details>
+        <details><summary>Почему одного PNG недостаточно?</summary><p>PNG удобно показывать и передавать как готовое изображение. Для дальнейшей работы со слоями, надписями и настройками нужен исходный проект XCF.</p></details>
+        <div class="note warm"><strong>Если компьютера нет:</strong> составь в тетради таблицу «Диалог GIMP — назначение», нарисуй эскиз открытки с фоном, текстурой и надписями, затем письменно ответь на 12 вопросов ниже.</div>
+        <p><strong>Домашнее задание:</strong> перечисли восемь изученных диалогов, кратко укажи назначение каждого и предложи собственный вариант оформления открытки.</p>
+      </section>
+
+      <section class="section" id="questions">
+        <div class="head"><span class="num">08</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Для устного обсуждения или письменной работы без компьютера.</p></div></div>
+        <ol class="questions">
+          <li>Что называют диалоговыми окнами GIMP?</li>
+          <li>Что такое стыкуемые диалоги?</li>
+          <li>Для чего предназначен диалог «Навигация»?</li>
+          <li>Как изменить масштаб просмотра изображения?</li>
+          <li>Какие возможности предоставляет диалог «История действий»?</li>
+          <li>Чем выбор цвета переднего плана отличается от выбора фонового цвета?</li>
+          <li>Для чего используется диалог «Кисти»?</li>
+          <li>Что называют текстурой в GIMP?</li>
+          <li>Для чего предназначен диалог «Градиенты»?</li>
+          <li>Что такое цветовая палитра и для чего она применяется?</li>
+          <li>Какие возможности предоставляет диалог «Шрифты»?</li>
+          <li>Почему проект GIMP сохраняют в XCF, а готовое изображение экспортируют в PNG?</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>Компьютерная графика · 10–11 класс · Диалоги GIMP · Практическая работа · Без JavaScript · Изображение интерфейса: Wikimedia Commons (CC0 1.0)</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 6 класс. Разновидности объектов и их классификация. Практическая работа № 5: повторяем текстовый процессор Word или Writer, создаём списки и классифицируем объекты.">
+  <title>Лавандовая картотека — Классификация объектов · 6 класс</title>
+  <style>
+    /* Один автономный файл: CSS, графика и тренажёр встроены. */
+    :root {
+      --bg:#f7f3ff; --paper:#fffefa; --ink:#30213f; --muted:#6f6480;
+      --deep:#44275f; --violet:#7751bd; --lilac:#c9a9f1; --light:#f0e7ff;
+      --line:#e5d9ef; --pink:#f8dae9; --mint:#daf3eb; --green:#257765;
+      --yellow:#ffe6a8; --shadow:0 12px 26px rgba(67,36,108,.07);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.64 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}
+    h1,h2,h3{line-height:1.16} p{margin-bottom:13px} p:last-child{margin-bottom:0}
+    button,input{font:inherit}button{cursor:pointer}a{color:#6840ab}
+    a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #db9a4e;outline-offset:3px}
+    code{padding:2px 6px;border-radius:5px;background:#f1eaff;color:#5c3094;font:700 .92em Consolas,"Liberation Mono",monospace}
+    .skip{position:absolute;left:10px;top:-100px;z-index:9;background:#fff;padding:9px 13px}.skip:focus{top:8px}
+    .page{width:min(1120px,calc(100% - 30px));margin:auto;padding:18px 0 42px}
+    .mini-label{font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+
+    /* Обложка: бумажная картотека, стикеры и мягкий сиреневый градиент. */
+    .hero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(130deg,#3b2459,#69448c 65%,#9066b6);color:#fff;box-shadow:0 20px 40px #5d3d7533}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fff4 1.3px,transparent 1.3px);background-size:23px 23px;opacity:.35}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);align-items:center;gap:29px;padding:43px 42px 49px}
+    .hero .mini-label{display:inline-block;color:#ffe5af;border:1px solid #ffffff6c;border-radius:30px;padding:7px 11px;margin-bottom:18px;background:#ffffff15}
+    .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6vw,75px);letter-spacing:-.035em;line-height:1.04;margin:0 0 16px}
+    .hero h1 em{font-weight:400;color:#f6dfab;font-style:italic}
+    .hero p{max-width:520px;font-size:17px;color:#f0e7ff}
+    .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:21px}
+    .hero-pills span{padding:7px 11px;border:1px solid #ffffff4f;background:#ffffff15;border-radius:40px;font-size:12px;font-weight:850}
+    .folder-scene{position:relative;min-height:300px;isolation:isolate}
+    .folder{position:absolute;inset:28px 24px 6px 10px;border-radius:18px 18px 12px 12px;background:#e2c7ff;transform:rotate(-5deg);box-shadow:9px 13px 0 #2e174a4f}
+    .folder::before{content:"";position:absolute;top:-15px;left:15px;width:125px;height:26px;background:#e2c7ff;border-radius:12px 12px 0 0}
+    .paper{position:absolute;border:2px solid #eadcef;border-radius:9px;background:#fffefa;color:var(--deep);box-shadow:0 7px 15px #42275a2b;padding:17px}
+    .paper.back{top:2px;right:19px;width:64%;min-height:198px;transform:rotate(9deg)}
+    .paper.front{top:48px;left:24px;width:65%;min-height:216px;transform:rotate(-4deg)}
+    .paper small{font-size:10px;font-weight:950;letter-spacing:.1em;color:#8964a6}
+    .paper strong{display:block;margin:8px 0 12px;font-size:17px}
+    .little-group{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+    .little-group span{border-radius:6px;padding:6px 7px;background:var(--light);font-size:12px;font-weight:800;color:#663c91}
+    .paper .line{height:7px;background:#e3d7ea;border-radius:5px;margin-top:9px}
+    .paper .line:nth-child(4){width:68%}.paper .line:nth-child(5){width:88%}
+    .seal{position:absolute;right:3px;bottom:12px;width:93px;height:93px;display:grid;place-items:center;transform:rotate(13deg);border-radius:50%;background:var(--yellow);border:5px solid #fffbdd;color:#68406c;text-align:center;font-size:13px;font-weight:950;line-height:1.25;box-shadow:0 6px 13px #3d205c48}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}
+    .nav a{padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:25px;text-decoration:none;font-size:13px;font-weight:800;color:#624782}
+    .nav a:hover{background:#eadbff}
+
+    /* Секции и типографика */
+    .section{margin-top:21px;padding:31px 35px;border:1px solid var(--line);border-radius:21px;background:var(--paper);box-shadow:var(--shadow);scroll-margin-top:15px}
+    .section-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:19px}
+    .section-no{flex:0 0 43px;height:43px;display:grid;place-items:center;border-radius:14px;background:var(--light);color:#6739a4;font-weight:950;font-size:14px}
+    .section h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(26px,3.25vw,35px);letter-spacing:-.02em;margin:1px 0 5px}
+    .section h3{font-size:19px;margin:21px 0 10px}
+    .subtitle{font-size:14px;color:var(--muted);margin:0}
+    .lead{font-size:17px}
+    .grid3,.grid2{display:grid;gap:13px;margin:18px 0}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile{padding:18px;border:1px solid var(--line);border-radius:15px;background:#f8f3ff;min-width:0}
+    .tile:nth-child(3n+2){background:#fff6e9}.tile:nth-child(3n+3){background:#f1f9f5}
+    .tile .symbol{display:block;font-size:27px;margin-bottom:6px}.tile h3{margin:0 0 7px;font-size:17px}.tile p{font-size:14px;color:#645d70}
+    .note{padding:15px 18px;background:#f1e9ff;border-left:5px solid #9160ce;border-radius:0 10px 10px 0;margin:18px 0}
+    .note.yellow{background:#fff5da;border-color:#e1ac48}.note.green{background:#e4f5ec;border-color:#2a9474}
+    .steps{counter-reset:s;list-style:none;padding:0;margin:16px 0;display:grid;gap:9px}
+    .steps li{counter-increment:s;position:relative;padding:11px 13px 11px 47px;border:1px solid #ebe1f1;background:#fcfaff;border-radius:11px;font-size:15px}
+    .steps li::before{content:counter(s);position:absolute;left:11px;top:11px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#e8d9ff;color:#67419a;font-size:12px;font-weight:950}
+    .ribbon{display:inline-block;background:var(--pink);padding:4px 9px;border-radius:7px;color:#7d396b;font-size:12px;font-weight:900;letter-spacing:.07em;margin-bottom:11px}
+
+    /* Наглядная схема, сделанная из текстовых блоков */
+    .scheme{padding:20px 17px;background:#faf7ff;border:1px dashed #bd9ce5;border-radius:16px;margin:18px 0}
+    .tree-root{width:fit-content;max-width:100%;margin:0 auto;padding:12px 17px;border-radius:13px;background:#563575;color:white;font-size:15px;font-weight:900;text-align:center}
+    .tree-stem{height:22px;width:2px;background:#b295d0;margin:auto}
+    .tree-leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;position:relative}
+    .tree-leaves::before{content:"";position:absolute;left:25%;right:25%;top:-1px;border-top:2px solid #b295d0}
+    .tree-leaf{position:relative;text-align:center;border-radius:13px;background:white;border:1px solid #ddc9ef;padding:14px}
+    .tree-leaf::before{content:"";position:absolute;top:-22px;left:50%;height:21px;border-left:2px solid #b295d0}
+    .tree-leaf b{display:block;color:#624087;font-size:15px}.tree-leaf p{font-size:14px;margin-top:7px;color:#645d72}
+    .example-strip{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+    .example-strip span{background:#fff;border:1px solid #ddc7f2;border-radius:9px;padding:7px 10px;font-size:13px;font-weight:770;color:#654587}
+
+    /* Фрагмент текстового редактора, псевдодокумент */
+    .document-frame{padding:15px;background:#ede5f4;border:1px solid #dbceed;border-radius:15px;margin:17px 0}
+    .document-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#684e80;font-size:12px;font-weight:850;padding:2px 3px 12px}
+    .document{max-width:780px;margin:auto;background:white;border:1px solid #d8cfdc;box-shadow:0 9px 20px #5032621b;padding:26px 31px;min-width:0}
+    .document h3{text-align:center;font-size:20px;margin:0 0 16px;font-family:Georgia,"Times New Roman",serif}
+    .document h4{margin:17px 0 7px;color:#553776;font-size:15px}.document p,.document li{font-size:14px}
+    .document ul{margin:6px 0 0;padding-left:22px}.document li{padding:1px 0}
+    .error-text{background:#fff7ed;border:1px solid #f0d6b1;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.85;margin:18px 0}
+    .error-text strong{color:#985b42}
+    details{margin:15px 0;border:1px solid #e6d9f0;background:#fbf8ff;border-radius:12px;padding:12px 15px}
+    summary{cursor:pointer;color:#653d94;font-weight:860;font-size:14px}
+    details p{margin:11px 0 0;font-size:14px}
+    .filename-list{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+    .filename-list code{padding:8px 12px;border-radius:9px;border:1px solid #dbc9ed;background:#fbf7ff;font-size:14px}
+
+    /* Мини-тренажёр без drag-and-drop: доступен мыши, клавиатуре и телефону */
+    .trainer{border:2px solid #b99bdc;border-radius:17px;overflow:hidden;margin:20px 0;background:#faf7ff}
+    .trainer-top{padding:15px 18px;background:#563578;color:white}
+    .trainer-top h3{margin:0 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:21px}.trainer-top p{font-size:13px;color:#f2e8ff}
+    .trainer-main{padding:17px}
+    .trainer h4{font-size:14px;margin:14px 0 7px}
+    .group-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 14px}
+    .group-buttons button{padding:8px 11px;border:1px solid #cdb8e1;border-radius:10px;background:white;color:#604480;font-weight:800;font-size:13px}
+    .group-buttons button[aria-pressed="true"]{background:#5e397f;color:white;border-color:#5e397f}
+    .objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+    .object{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;min-height:103px;padding:13px 7px;border:1px solid #dfccec;border-radius:13px;background:white;color:#49315f;text-align:center}
+    .object:hover{background:#f2e9fc}.object .glyph{font-size:27px;line-height:1.1}.object .name{font-size:13px;font-weight:850}
+    .object .choice{font-size:11px;color:#846e9d}
+    .object[data-choice]:not([data-choice=""]){border-color:#9871cc;background:#f1e7ff}
+    .object.correct{border-color:#35a277!important;background:#e4f8ee!important}
+    .object.wrong{border-color:#da877d!important;background:#fff0ef!important}
+    .trainer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+    .trainer-actions button{padding:9px 13px;border-radius:10px;background:#603a86;border:1px solid #603a86;color:white;font-size:13px;font-weight:850}
+    .trainer-actions button.secondary{background:white;color:#654884;border-color:#cdb6e0}
+    .trainer-result{min-height:22px;font-weight:750;color:#604085;font-size:14px;margin-top:11px}
+    .trainer-helper{color:var(--muted);font-size:13px;margin:7px 0 0}
+
+    /* Проверка и 12 вопросов */
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+    .check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:12px;border-radius:11px;background:#f9f5ff;border:1px solid #e2d7ee;font-size:14px}
+    .check input{flex:0 0 auto;margin:4px 0 0;width:17px;height:17px;accent-color:#7851b9}
+    .check:has(input:checked){background:#e8f6ef;border-color:#b3dec8}
+    .questions{list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:18px 0 0}
+    .questions li{counter-increment:q;min-height:70px;position:relative;border:1px solid #e5d8f0;background:#faf7ff;border-radius:12px;padding:13px 12px 13px 53px;font-size:14px}
+    .questions li::before{content:counter(q,decimal-leading-zero);position:absolute;top:12px;left:11px;width:31px;height:31px;display:grid;place-items:center;background:#e2d0f8;color:#5d388e;border-radius:9px;font-weight:900;font-size:12px}
+    footer{padding:25px 6px 4px;text-align:center;font-size:12px;color:#867592}
+
+    @media(max-width:920px){
+      .hero-inner{grid-template-columns:1fr;padding:34px 29px}
+      .folder-scene{max-width:550px;width:100%}
+    }
+    @media(max-width:700px){
+      .grid3,.grid2,.checks,.questions{grid-template-columns:1fr}
+      .objects{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .page{width:calc(100% - 20px);padding-top:10px}
+      .hero{border-radius:20px}.hero-inner{padding:28px 20px}
+      .section{padding:22px 17px;border-radius:17px;margin-top:15px}
+      .section-head{gap:9px}.section-no{flex-basis:36px;height:36px}
+      .section h2{font-size:27px}.document{padding:20px 17px}
+      .hero h1{font-size:clamp(42px,9vw,58px)}
+    }
+    @media(max-width:420px){
+      .folder-scene{min-height:260px}
+      .folder{inset:25px 17px 3px 3px}
+      .paper.back{width:66%;right:9px;padding:12px}
+      .paper.front{width:68%;left:9px;top:45px;padding:12px}
+      .seal{width:75px;height:75px;right:0;bottom:4px;font-size:11px}
+      .paper strong{font-size:14px}
+      .little-group span{font-size:10px;padding:5px}
+      .tree-leaves{gap:9px}.tree-leaf{padding:10px 7px}
+      .tree-leaf b{font-size:13px}.tree-leaf p{font-size:12px}
+      .section{padding:20px 13px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{
+      body{background:white}.page{width:100%;padding:0}
+      .hero,.section{box-shadow:none}
+      .nav,.trainer,.skip{display:none}
+      .section{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<a href="#content" class="skip">Перейти к уроку</a>
+<div class="page">
+
+  <!-- Обложка. -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="mini-label">Информатика · 6 класс · Практическая работа № 5</span>
+        <h1>Лавандовая <em>картотека</em></h1>
+        <p>Разновидности объектов и их классификация. Учимся находить общие признаки, распределять объекты по группам и оформлять результаты в текстовом процессоре.</p>
+        <div class="hero-pills">
+          <span>🔎 Находим признаки</span>
+          <span>🗂️ Создаём группы</span>
+          <span>📝 Работаем в Word / Writer</span>
+        </div>
+      </div>
+      <div class="folder-scene" aria-label="Декоративная картотека с карточками объектов">
+        <div class="folder"></div>
+        <div class="paper back">
+          <small>КАРТОЧКА № 02</small>
+          <strong>Типы файлов</strong>
+          <div class="little-group"><span>TXT</span><span>PNG</span><span>MP3</span></div>
+          <div class="line"></div><div class="line"></div>
+        </div>
+        <div class="paper front">
+          <small>КАРТОЧКА № 01</small>
+          <strong>Устройства</strong>
+          <div class="little-group"><span>⌨️ Ввод</span><span>🖥️ Вывод</span></div>
+          <div class="line"></div><div class="line"></div><div class="line"></div>
+        </div>
+        <div class="seal">КЛАССИ-<br>ФИКАЦИЯ<br>✦</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Содержание урока">
+    <a href="#recap">↶ Повторение</a>
+    <a href="#theory">◇ Понятия</a>
+    <a href="#task1">01 · Исправь текст</a>
+    <a href="#task2">02 · Устройства</a>
+    <a href="#task3">03 · Файлы</a>
+    <a href="#trainer">✦ Тренажёр</a>
+    <a href="#review">✓ Проверка</a>
+    <a href="#questions">? 12 вопросов</a>
+  </nav>
+
+  <main id="content">
+
+    <!-- Повторяем связи с предыдущим уроком. -->
+    <section class="section" id="recap">
+      <div class="section-head">
+        <span class="section-no">01</span>
+        <div>
+          <h2>Вспомним прошлый урок</h2>
+          <p class="subtitle">Мы изучали объекты, множества и отношения между ними.</p>
+        </div>
+      </div>
+      <div class="grid3">
+        <article class="tile">
+          <span class="symbol">🧱</span>
+          <h3>Объект</h3>
+          <p>Предмет, явление или процесс, который мы рассматриваем.</p>
+        </article>
+        <article class="tile">
+          <span class="symbol">🫧</span>
+          <h3>Множество</h3>
+          <p>Совокупность объектов, объединённых общим признаком.</p>
+        </article>
+        <article class="tile">
+          <span class="symbol">🔗</span>
+          <h3>Отношение</h3>
+          <p>Связь между объектами: например, «входит в состав» или «является разновидностью».</p>
+        </article>
+      </div>
+      <div class="note">
+        <strong>Сегодня идём дальше:</strong>
+        не просто находим общие свойства объектов,
+        а распределяем их по группам по выбранному признаку.
+      </div>
+    </section>
+
+    <!-- Мини-теория. -->
+    <section class="section" id="theory">
+      <div class="section-head">
+        <span class="section-no">02</span>
+        <div>
+          <h2>Наводим порядок среди объектов</h2>
+          <p class="subtitle">Три понятия, которые помогут выполнить практическую работу.</p>
+        </div>
+      </div>
+      <div class="grid3">
+        <article class="tile">
+          <span class="symbol">🌿</span>
+          <h3>Разновидность</h3>
+          <p>Более узкая группа объектов внутри широкой группы. Например, принтер — разновидность устройства вывода.</p>
+        </article>
+        <article class="tile">
+          <span class="symbol">🗃️</span>
+          <h3>Классификация</h3>
+          <p>Разделение множества объектов на группы по определённому признаку.</p>
+        </article>
+        <article class="tile">
+          <span class="symbol">🔍</span>
+          <h3>Основание</h3>
+          <p>Признак, по которому мы классифицируем объекты: назначение, форма, содержимое и др.</p>
+        </article>
+      </div>
+
+      <div class="scheme" role="img" aria-label="Схема: компьютерные устройства делятся на устройства ввода и устройства вывода">
+        <div class="tree-root">Компьютерные устройства</div>
+        <div class="tree-stem"></div>
+        <div class="tree-leaves">
+          <div class="tree-leaf">
+            <b>Устройства ввода</b>
+            <p>⌨️ Клавиатура · 🖱️ Мышь · 🎤 Микрофон · 📠 Сканер</p>
+          </div>
+          <div class="tree-leaf">
+            <b>Устройства вывода</b>
+            <p>🖥️ Монитор · 🖨️ Принтер · 🔊 Колонки · 📽️ Проектор</p>
+          </div>
+        </div>
+      </div>
+      <p>
+        <strong>Основание этой классификации — назначение устройства.</strong>
+        Сравни: по другому признаку можно получить совсем другие группы.
+      </p>
+
+      <div class="grid2">
+        <article class="tile">
+          <h3>Естественная классификация</h3>
+          <p>Опирается на существенные общие признаки и связи объектов. Пример: распределение растений по строению и родству.</p>
+        </article>
+        <article class="tile">
+          <h3>Искусственная классификация</h3>
+          <p>Создаётся для удобства по выбранному признаку. Пример: расположение книг на полке по цвету обложки.</p>
+        </article>
+      </div>
+      <div class="note yellow">
+        <strong>Главное правило:</strong>
+        в одной классификации придерживайся одного основания.
+        Не смешивай деление по назначению с делением по цвету или размеру.
+      </div>
+    </section>
+
+    <!-- Практика 1. -->
+    <section class="section" id="task1">
+      <div class="section-head">
+        <span class="section-no">03</span>
+        <div>
+          <h2>Практика 1. Исправь текст</h2>
+          <p class="subtitle">Текстовый процессор Word или Writer · Редактирование и форматирование.</p>
+        </div>
+      </div>
+      <span class="ribbon">ЗАДАНИЕ 1 / РЕДАКТОР</span>
+      <p>
+        Создай новый документ, введи заголовок
+        <strong>«Классификация объектов»</strong>,
+        а затем набери текст ниже. В нём намеренно допущены ошибки.
+      </p>
+      <div class="error-text">
+        <strong>ТЕКСТ ДЛЯ ИСПРАВЛЕНИЯ</strong>
+        <p>Классификацыя — это разделение объектов на групы по выбраному признаку. Признак, по которому распределяют объекты, называют основанием классификацыи. Мышь и клавиатура — устройства вывода, а монитор и принтер — устройства ввода.</p>
+      </div>
+      <ol class="steps">
+        <li>Найди и исправь орфографические ошибки.</li>
+        <li>Исправь ошибку в классификации устройств ввода и вывода.</li>
+        <li>Раздели исправленный текст на абзацы.</li>
+        <li>Оформи заголовок полужирным и выровняй по центру.</li>
+        <li>Выдели полужирным слова «классификация» и «основание классификации».</li>
+      </ol>
+      <details>
+        <summary>Показать правильный вариант после выполнения</summary>
+        <p><strong>Классификация</strong> — это разделение объектов на группы по выбранному признаку. Признак, по которому распределяют объекты, называют <strong>основанием классификации</strong>.</p>
+        <p>Мышь и клавиатура — устройства <strong>ввода</strong>, а монитор и принтер — устройства <strong>вывода</strong>.</p>
+      </details>
+    </section>
+
+    <!-- Практика 2. -->
+    <section class="section" id="task2">
+      <div class="section-head">
+        <span class="section-no">04</span>
+        <div>
+          <h2>Практика 2. Компьютерные устройства</h2>
+          <p class="subtitle">Оформляем классификацию с помощью маркированных списков.</p>
+        </div>
+      </div>
+      <span class="ribbon">ЗАДАНИЕ 2 / СПИСКИ</span>
+      <ol class="steps">
+        <li>Продолжи работу в том же документе.</li>
+        <li>Создай подзаголовок «Классификация компьютерных устройств».</li>
+        <li>Запиши основание классификации: <strong>назначение устройства</strong>.</li>
+        <li>Создай два маркированных списка с правильными устройствами.</li>
+        <li>Сделай названия групп полужирными, настрой отступы.</li>
+        <li>Проверь каждую группу и аккуратность оформления.</li>
+      </ol>
+      <div class="document-frame">
+        <div class="document-bar">
+          <span>📝 ПРИМЕР ОФОРМЛЕНИЯ В WORD / WRITER</span>
+          <span>Документ · страница 1</span>
+        </div>
+        <div class="document">
+          <h3>Классификация компьютерных устройств</h3>
+          <p><strong>Основание классификации:</strong> назначение устройства.</p>
+          <h4>Устройства ввода информации</h4>
+          <ul>
+            <li>Клавиатура</li><li>Мышь</li>
+            <li>Микрофон</li><li>Сканер</li>
+          </ul>
+          <h4>Устройства вывода информации</h4>
+          <ul>
+            <li>Монитор</li><li>Принтер</li>
+            <li>Колонки</li><li>Проектор</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note green">
+        <strong>Самопроверка:</strong>
+        название группы объясняет, что делают все входящие в неё объекты.
+        В каждой группе по четыре устройства.
+      </div>
+    </section>
+
+    <!-- Практика 3. -->
+    <section class="section" id="task3">
+      <div class="section-head">
+        <span class="section-no">05</span>
+        <div>
+          <h2>Практика 3. Классификация файлов</h2>
+          <p class="subtitle">Самостоятельно выбираем группу для каждого файла.</p>
+        </div>
+      </div>
+      <span class="ribbon">ЗАДАНИЕ 3 / САМОСТОЯТЕЛЬНО</span>
+      <p>
+        Добавь подзаголовок <strong>«Классификация файлов»</strong>.
+        Основание классификации — <strong>тип содержимого</strong>.
+      </p>
+      <p>
+        Распредели шесть файлов по трём группам:
+        <strong>текстовые, графические и звуковые</strong>.
+      </p>
+      <div class="filename-list" aria-label="Файлы для классификации">
+        <code>рассказ.txt</code>
+        <code>рисунок.png</code>
+        <code>мелодия.mp3</code>
+        <code>доклад.docx</code>
+        <code>фото.jpg</code>
+        <code>запись.wav</code>
+      </div>
+      <ol class="steps">
+        <li>Создай названия трёх групп в своём документе.</li>
+        <li>Под каждой группой оформи маркированный список файлов.</li>
+        <li>Проверь, что все шесть файлов распределены и каждый записан только один раз.</li>
+        <li>Сохрани документ как <strong>«Классификация объектов.docx»</strong> или <strong>«Классификация объектов.odt»</strong>.</li>
+      </ol>
+      <details>
+        <summary>Показать правильное распределение файлов</summary>
+        <p>
+          <strong>Текстовые:</strong> рассказ.txt, доклад.docx.
+          <strong>Графические:</strong> рисунок.png, фото.jpg.
+          <strong>Звуковые:</strong> мелодия.mp3, запись.wav.
+        </p>
+      </details>
+      <div class="note">
+        <strong>Дополнительное задание:</strong>
+        выбери собственное множество объектов (например, транспорт
+        или школьные принадлежности). Раздели его по одному основанию
+        на две-три группы и оформи результат в документе.
+      </div>
+    </section>
+
+    <!-- Интерактивное закрепление. -->
+    <section class="section" id="trainer">
+      <div class="section-head">
+        <span class="section-no">06</span>
+        <div>
+          <h2>Мастерская классификации</h2>
+          <p class="subtitle">Дополнительный тренажёр перед проверкой документа.</p>
+        </div>
+      </div>
+      <p>
+        Выбери категорию, затем нажимай на объекты, относящиеся к ней.
+        Можно менять решение и проверять себя.
+        <strong>Основные задания выполняй в Word или Writer.</strong>
+      </p>
+
+      <div class="trainer" data-lab="devices">
+        <div class="trainer-top">
+          <h3>🖥️ Лоток № 1 · Устройства</h3>
+          <p>Распредели восемь устройств по назначению.</p>
+        </div>
+        <div class="trainer-main">
+          <h4>1. Выбери группу</h4>
+          <div class="group-buttons" role="group" aria-label="Группа компьютерных устройств">
+            <button type="button" data-group="in" aria-pressed="true">⌨️ Ввод</button>
+            <button type="button" data-group="out" aria-pressed="false">🖥️ Вывод</button>
+          </div>
+          <h4>2. Нажми на подходящие карточки</h4>
+          <div class="objects">
+            <button type="button" class="object" data-answer="in" data-choice="">
+              <span class="glyph">⌨️</span><span class="name">Клавиатура</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="out" data-choice="">
+              <span class="glyph">🖥️</span><span class="name">Монитор</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="in" data-choice="">
+              <span class="glyph">🖱️</span><span class="name">Мышь</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="out" data-choice="">
+              <span class="glyph">🖨️</span><span class="name">Принтер</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="in" data-choice="">
+              <span class="glyph">🎤</span><span class="name">Микрофон</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="out" data-choice="">
+              <span class="glyph">🔊</span><span class="name">Колонки</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="in" data-choice="">
+              <span class="glyph">📠</span><span class="name">Сканер</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="out" data-choice="">
+              <span class="glyph">📽️</span><span class="name">Проектор</span>
+              <span class="choice">Не распределено</span>
+            </button>
+          </div>
+          <div class="trainer-actions">
+            <button type="button" class="check-lab">Проверить карточки</button>
+            <button type="button" class="secondary reset-lab">Начать сначала</button>
+          </div>
+          <p class="trainer-result" aria-live="polite">Пока ничего не распределено.</p>
+          <p class="trainer-helper">
+            Повторное нажатие на карточку с той же выбранной группой
+            убирает назначение.
+          </p>
+        </div>
+      </div>
+
+      <div class="trainer" data-lab="files">
+        <div class="trainer-top">
+          <h3>📁 Лоток № 2 · Файлы</h3>
+          <p>Определи тип содержимого по именам файлов и расширениям.</p>
+        </div>
+        <div class="trainer-main">
+          <h4>1. Выбери группу</h4>
+          <div class="group-buttons" role="group" aria-label="Группа файлов">
+            <button type="button" data-group="text" aria-pressed="true">📝 Текстовые</button>
+            <button type="button" data-group="image" aria-pressed="false">🖼️ Графические</button>
+            <button type="button" data-group="audio" aria-pressed="false">🎵 Звуковые</button>
+          </div>
+          <h4>2. Распредели файлы</h4>
+          <div class="objects">
+            <button type="button" class="object" data-answer="text" data-choice="">
+              <span class="glyph">📄</span><span class="name">рассказ.txt</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="image" data-choice="">
+              <span class="glyph">🖼️</span><span class="name">рисунок.png</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="audio" data-choice="">
+              <span class="glyph">🎵</span><span class="name">мелодия.mp3</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="text" data-choice="">
+              <span class="glyph">📑</span><span class="name">доклад.docx</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="image" data-choice="">
+              <span class="glyph">🏞️</span><span class="name">фото.jpg</span>
+              <span class="choice">Не распределено</span>
+            </button>
+            <button type="button" class="object" data-answer="audio" data-choice="">
+              <span class="glyph">🔉</span><span class="name">запись.wav</span>
+              <span class="choice">Не распределено</span>
+            </button>
+          </div>
+          <div class="trainer-actions">
+            <button type="button" class="check-lab">Проверить карточки</button>
+            <button type="button" class="secondary reset-lab">Начать сначала</button>
+          </div>
+          <p class="trainer-result" aria-live="polite">Пока ничего не распределено.</p>
+          <p class="trainer-helper">
+            В практической работе окончательный результат оформляется
+            маркированными списками.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Проверка и альтернативное задание. -->
+    <section class="section" id="review">
+      <div class="section-head">
+        <span class="section-no">07</span>
+        <div>
+          <h2>Проверка готового документа</h2>
+          <p class="subtitle">Убедись, что работа выполнена именно в текстовом процессоре.</p>
+        </div>
+      </div>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox">В тексте исправлены орфографические и фактические ошибки
+        </label>
+        <label class="check">
+          <input type="checkbox">Заголовок оформлен и выровнен по центру
+        </label>
+        <label class="check">
+          <input type="checkbox">Классификация устройств содержит две правильные группы
+        </label>
+        <label class="check">
+          <input type="checkbox">Списки созданы инструментом маркированного списка
+        </label>
+        <label class="check">
+          <input type="checkbox">Все шесть файлов распределены по трём группам
+        </label>
+        <label class="check">
+          <input type="checkbox">Документ сохранён с понятным названием
+        </label>
+      </div>
+      <div class="note green">
+        <strong>Главный вывод:</strong>
+        классификация помогает систематизировать объекты,
+        а текстовый процессор — аккуратно представлять результаты классификации.
+      </div>
+      <p>
+        <strong>Без компьютера:</strong> в тетради исправь текст из задания 1,
+        распредели устройства и файлы по группам, подпиши основание
+        классификации и ответь на 12 вопросов.
+      </p>
+      <p>
+        <strong>Домашнее задание:</strong> выбери множество объектов
+        окружающего мира, раздели его на 2–3 группы по одному основанию
+        и запиши классификацию в тетради.
+      </p>
+    </section>
+
+    <!-- Итоговые вопросы строго в конце сайта. -->
+    <section class="section" id="questions">
+      <div class="section-head">
+        <span class="section-no">08</span>
+        <div>
+          <h2>12 вопросов для закрепления</h2>
+          <p class="subtitle">Устно в классе или письменно без компьютера.</p>
+        </div>
+      </div>
+      <ol class="questions">
+        <li>Что называют объектом?</li>
+        <li>Что такое разновидность объекта?</li>
+        <li>Что называют классификацией?</li>
+        <li>Что такое основание классификации?</li>
+        <li>Что означает отношение «является разновидностью»?</li>
+        <li>Чем естественная классификация отличается от искусственной?</li>
+        <li>По какому признаку можно классифицировать устройства компьютера?</li>
+        <li>Какие устройства относятся к устройствам ввода информации?</li>
+        <li>Какие устройства относятся к устройствам вывода информации?</li>
+        <li>По какому признаку в нашем задании классифицируются компьютерные файлы?</li>
+        <li>Как создать маркированный список в текстовом процессоре?</li>
+        <li>Как исправить, оформить и сохранить текстовый документ?</li>
+      </ol>
+    </section>
+
+  </main>
+  <footer>
+    Информатика · 6 класс ·
+    «Разновидности объектов и их классификация» ·
+    Практическая работа № 5
+  </footer>
+</div>
+
+<script>
+  /* Учебный тренажёр: выбери категорию и нажми на карточку. */
+  (() => {
+    'use strict';
+
+    document.querySelectorAll('[data-lab]').forEach(lab => {
+      const groupButtons = [...lab.querySelectorAll('[data-group]')];
+      const cards = [...lab.querySelectorAll('.object')];
+      const result = lab.querySelector('.trainer-result');
+      const names = Object.fromEntries(
+        groupButtons.map(button => [
+          button.dataset.group,
+          button.textContent.trim()
+        ])
+      );
+
+      let selected = groupButtons[0].dataset.group;
+
+      function choose(group) {
+        selected = group;
+        groupButtons.forEach(button =>
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.group === group)
+          )
+        );
+      }
+
+      function clearEvaluation() {
+        cards.forEach(card =>
+          card.classList.remove('correct', 'wrong')
+        );
+      }
+
+      function updateCard(card) {
+        card.querySelector('.choice').textContent =
+          card.dataset.choice
+            ? 'Группа: ' + names[card.dataset.choice]
+            : 'Не распределено';
+
+        const title = card.querySelector('.name').textContent;
+
+        card.setAttribute(
+          'aria-label',
+          title + '. ' + card.querySelector('.choice').textContent
+        );
+      }
+
+      groupButtons.forEach(button =>
+        button.addEventListener('click', () =>
+          choose(button.dataset.group)
+        )
+      );
+
+      cards.forEach(card => {
+        updateCard(card);
+
+        card.addEventListener('click', () => {
+          card.dataset.choice =
+            card.dataset.choice === selected ? '' : selected;
+
+          clearEvaluation();
+          updateCard(card);
+
+          const assigned = cards.filter(
+            item => item.dataset.choice !== ''
+          ).length;
+
+          result.textContent =
+            'Распределено: ' + assigned + ' из ' + cards.length +
+            '. Когда закончишь, нажми «Проверить карточки».';
+        });
+      });
+
+      lab.querySelector('.check-lab').addEventListener('click', () => {
+        let correct = 0;
+
+        cards.forEach(card => {
+          const ok = card.dataset.choice === card.dataset.answer;
+
+          if (ok) correct++;
+
+          card.classList.toggle('correct', ok);
+          card.classList.toggle('wrong', !ok);
+        });
+
+        result.textContent = correct === cards.length
+          ? 'Отлично! Все ' + cards.length +
+            ' объектов классифицированы правильно.'
+          : 'Правильно: ' + correct + ' из ' + cards.length +
+            '. Красные карточки нужно исправить.';
+      });
+
+      lab.querySelector('.reset-lab').addEventListener('click', () => {
+        cards.forEach(card => {
+          card.dataset.choice = '';
+          updateCard(card);
+        });
+
+        clearEvaluation();
+        choose(groupButtons[0].dataset.group);
+        result.textContent = 'Карточки очищены. Можно начать заново.';
+      });
+    });
+  })();
+</script>
+</body>
+</html>

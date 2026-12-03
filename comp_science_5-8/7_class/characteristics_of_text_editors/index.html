@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 7 класс: характеристики текстовых редакторов, Блокнот, Word, Writer, этапы работы с текстом, форматы файлов и 12 вопросов.">
+  <title>Текстовая станция — Характеристики текстовых редакторов · 7 класс</title>
+  <style>
+    /* Учебный сайт: только HTML и CSS. JavaScript не используется. */
+    :root{--ink:#19333e;--muted:#526b73;--dark:#153d4b;--teal:#087c83;
+      --mint:#e3f7f2;--coral:#e56c56;--sand:#fff0d7;--bg:#f2f7f6;
+      --paper:#fffefa;--line:#d4e4e0;--shadow:0 12px 32px #153d4b0c}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.2}p{margin-bottom:13px}
+    a{color:#0b6f80}a:focus-visible,summary:focus-visible{outline:3px solid #e7a26b;outline-offset:3px}
+    code{background:#e5f4f0;color:#115969;border-radius:5px;padding:2px 6px;font:700 .92em Consolas,monospace}
+    .skip{position:absolute;top:-100px;left:10px;background:white;padding:9px 12px;z-index:9}.skip:focus{top:10px}
+    .wrap{width:min(1100px,calc(100% - 28px));margin:auto;padding:16px 0 42px}
+    .hero{background:var(--dark);border-radius:23px;color:white;overflow:hidden;position:relative;isolation:isolate}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:31px 31px}
+    .hero-inner{padding:42px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:27px;align-items:center}
+    .eyebrow{display:inline-block;padding:6px 11px;border:1px solid #a5d8d6;border-radius:25px;font-size:12px;font-weight:900;letter-spacing:.065em;color:#d4f8ea;margin-bottom:18px}
+    .hero h1{font-size:clamp(42px,5.4vw,70px);line-height:1.02;letter-spacing:-.055em;margin:0 0 17px}
+    .hero h1 em{font-style:normal;color:#ffc28f}.hero p{color:#d9eceb;font-size:16px;max-width:520px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:7px;border:1px solid #ffffff52;background:#ffffff14}
+    .hero-art{padding:10px;position:relative;min-height:265px}
+    .hero-sheet{position:absolute;top:4px;left:12px;right:35px;bottom:25px;background:#fffef9;color:#243f47;border-radius:12px;box-shadow:11px 13px 0 #0c263660;transform:rotate(-3deg);padding:15px 18px}
+    .window-top{display:flex;gap:6px;align-items:center;border-bottom:1px solid #d5e5e0;padding-bottom:9px;font-size:12px;color:#42666a;font-weight:850}
+    .dot{height:9px;width:9px;background:#eaa289;border-radius:50%}.dot:nth-child(2){background:#eccd83}.dot:nth-child(3){background:#77c3ad}
+    .window-top span:last-child{margin-left:8px}
+    .hero-sheet h3{font-family:Georgia,serif;font-size:22px;margin:23px 0 16px;text-align:center}.hero-sheet .rule{height:8px;margin:10px 0;border-radius:8px;background:#d8e8e3}.hero-sheet .rule.short{width:59%}.hero-sheet .rule.mid{width:81%}
+    .stamp{position:absolute;right:0;bottom:5px;transform:rotate(11deg);height:94px;width:94px;display:grid;place-items:center;text-align:center;line-height:1.15;font-size:13px;font-weight:950;color:#153d4b;background:#ffd6a3;border:5px solid #fff8e5;border-radius:50%}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav a{background:white;border:1px solid var(--line);border-radius:24px;padding:8px 12px;text-decoration:none;color:#28646b;font-size:13px;font-weight:850}nav a:hover{background:#e4f7f2}
+    .section{margin-top:19px;padding:29px 34px;background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);scroll-margin-top:14px}
+    .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}.num{flex:0 0 40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#d7f2e9;color:#096e73;font-size:14px;font-weight:950}
+    .section h2{font-size:clamp(23px,3.1vw,31px);margin:2px 0 5px}.sub{color:var(--muted);font-size:14px;margin:0}.lead{font-size:17px}
+    .grid2,.grid3{display:grid;gap:13px;margin:15px 0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{padding:17px;border:1px solid #d7e7e2;border-radius:13px;background:#f6fbf8;min-width:0}.card:nth-child(3n+2){background:#fff7e8}.card:nth-child(3n+3){background:#f0f6fd}
+    .card b{display:block;font-size:16px;margin-bottom:5px}.card p{font-size:14px;color:#536c73;margin:0}
+    .label{display:inline-block;padding:5px 9px;border-radius:7px;background:#e2f4ec;color:#0c756f;font-size:12px;font-weight:900;margin-bottom:10px}
+    .callout{background:#e5f5ef;padding:14px 17px;border-left:5px solid var(--teal);border-radius:0 10px 10px 0;margin:16px 0}.callout.coral{background:#fff1e7;border-color:var(--coral)}
+    .shots{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}
+    .shot{margin:0;border:1px solid #d7e5df;border-radius:14px;overflow:hidden;background:#f1f5f3}
+    .shot img{display:block;width:100%;object-fit:contain;background:#e7edec;color:#305d5e;font-size:13px}
+    .shot figcaption{padding:11px 13px;background:white;font-size:13px;color:#50666f}
+    .shot figcaption strong{display:block;color:#1e4750;font-size:14px}
+    .credit{font-size:11px;color:#6b7c80}
+    .table-wrap{overflow-x:auto;border-radius:11px;border:1px solid var(--line);margin:16px 0}
+    table{border-collapse:collapse;width:100%;min-width:590px;font-size:14px}th,td{padding:11px 13px;border-bottom:1px solid #dce8e3;text-align:left;vertical-align:top}thead th{background:#205465;color:white}tbody tr:nth-child(even){background:#f6fbf8}tbody tr:last-child td{border-bottom:0}td:nth-child(2),td:nth-child(3){font-weight:700}
+    .yes{color:#137357}.limited{color:#9a6321}.no{color:#9a4b3a}
+    .steps{list-style:none;counter-reset:st;display:grid;gap:9px;padding:0;margin:16px 0}.steps li{counter-increment:st;padding:11px 13px 11px 46px;position:relative;background:#f7fbfa;border:1px solid var(--line);border-radius:10px}
+    .steps li::before{content:counter(st);display:grid;place-items:center;position:absolute;top:11px;left:11px;width:25px;height:25px;border-radius:7px;background:#cfeee4;color:#0c6973;font-size:13px;font-weight:900}
+    .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}.stage{min-width:0;padding:17px 13px;background:#f5faf8;border:1px solid var(--line);border-radius:14px}.stage:nth-child(even){background:#fff7e9}.stage .symbol{font-size:26px}.stage b{display:block;margin:7px 0 5px}.stage p{font-size:13px;color:var(--muted);margin:0}
+    .demo{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}.example{padding:15px;border:1px solid #d5e4de;border-radius:14px;background:#f8fbf9}.example h3{margin:0 0 8px;font-size:17px}.example .sample{background:white;border:1px dashed #b8cbc5;padding:13px;border-radius:8px;min-height:86px;font-size:14px}
+    .interface{border:1px solid #cbdcda;border-radius:13px;overflow:hidden;margin:16px 0;background:#e6edef}
+    .ui-title{background:#205465;color:#fff;padding:9px 13px;font-size:13px;font-weight:850}.ui-menu{padding:8px 13px;background:#d8eae5;font-size:13px;display:flex;gap:15px;flex-wrap:wrap;font-weight:700}.ui-tool{padding:9px 13px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #c8dcda;background:#edf5f2;flex-wrap:wrap}.ui-tool span{font-size:12px;border:1px solid #b9ceca;border-radius:5px;background:white;padding:3px 8px}.ui-work{margin:18px auto;background:white;max-width:74%;min-height:170px;padding:22px 20px;box-shadow:0 5px 12px #1c485526}.ui-work b{display:block;text-align:center}.ui-work p{font-size:13px;margin-top:13px}.cursor{display:inline-block;border-left:2px solid #1f637c;height:14px;vertical-align:middle}.ui-status{background:#d8eae5;padding:7px 13px;font-size:12px;color:#2c6570}
+    .formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.format{background:#f5faf9;border:1px solid var(--line);border-radius:13px;padding:16px}.format .ext{display:inline-block;border-radius:7px;background:#1b6671;color:white;font-family:Consolas,monospace;font-weight:900;font-size:17px;padding:4px 9px}.format b{display:block;margin:12px 0 4px}.format p{font-size:13px;color:#536b71;margin:0}
+    .workbox{background:#f6faf7;border:1px solid var(--line);border-radius:12px;padding:17px;margin:13px 0}.workbox h3{font-size:19px;margin:0 0 9px}.workbox ol{margin:9px 0;padding-left:23px}.workbox li{padding:4px 0;font-size:14px}
+    details{border:1px solid #d4e4df;background:#f7fbf8;border-radius:10px;margin:10px 0;padding:10px 13px}summary{cursor:pointer;font-weight:850;color:#125c69}details p{margin:10px 0 0;font-size:14px}
+    .questions{list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 0;padding:0}.questions li{counter-increment:q;position:relative;padding:12px 12px 12px 52px;border:1px solid #d7e5df;border-radius:10px;background:#f7fbf8;font-size:14px;min-height:69px}.questions li::before{content:counter(q,decimal-leading-zero);position:absolute;left:10px;top:11px;width:31px;height:31px;border-radius:8px;background:#d9eee7;color:#17656b;font-size:12px;font-weight:950;display:grid;place-items:center}
+    footer{text-align:center;color:#6d8585;font-size:12px;padding:24px 5px 0}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr;padding:33px 29px}.hero-art{max-width:500px;width:100%}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.wrap{width:calc(100% - 20px);padding-top:10px}.hero{border-radius:17px}.hero-inner{padding:28px 19px}.hero h1{font-size:clamp(38px,9vw,54px)}.section{padding:22px 16px;border-radius:16px;margin-top:14px}.head{gap:8px}.num{flex-basis:35px;height:35px}.section h2{font-size:24px}.grid2,.grid3,.shots,.demo,.formats,.questions{grid-template-columns:1fr}.shot img{height:auto;min-height:110px;max-height:260px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.ui-work{max-width:88%}}
+    @media(max-width:360px){.section{padding:19px 12px}.hero-inner{padding:24px 14px}.four{gap:7px}.stage{padding:12px 9px}.hero-art{min-height:240px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.wrap{width:100%}.hero,.section{box-shadow:none}nav{display:none}.section{break-inside:avoid}.shot img{max-height:170px}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к уроку</a>
+<div class="wrap">
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">ИНФОРМАТИКА · 7 КЛАСС · ТЕОРЕТИЧЕСКИЙ УРОК</span>
+        <h1>Текстовая <em>станция</em></h1>
+        <p>Как компьютер работает с текстом? Сравним Блокнот, Word и Writer, изучим возможности программ и научимся выбирать подходящий редактор для каждой задачи.</p>
+        <div class="chips"><span>01 · Программы</span><span>02 · Характеристики</span><span>03 · Форматы</span></div>
+      </div>
+      <div class="hero-art" aria-label="Декоративный макет текстового документа">
+        <div class="hero-sheet">
+          <div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>Мой первый документ</span></div>
+          <h3>Мир текстовых редакторов</h3>
+          <div class="rule"></div><div class="rule short"></div><div class="rule mid"></div><div class="rule"></div><div class="rule short"></div>
+        </div>
+        <div class="stamp">TXT
+DOCX
+ODT</div>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Содержание">
+    <a href="#intro">Цель</a><a href="#programs">Программы</a><a href="#properties">Характеристики</a>
+    <a href="#compare">Сравнение</a><a href="#stages">Работа с текстом</a><a href="#interface">Интерфейс</a>
+    <a href="#formats">Форматы</a><a href="#practice">Закрепление</a><a href="#questions">12 вопросов</a>
+  </nav>
+
+  <main id="main">
+    <section class="section" id="intro">
+      <div class="head"><span class="num">01</span><div><h2>Зачем нужны текстовые редакторы?</h2><p class="sub">Сегодня изучаем возможности программ. Практическая работа за ПК будет на следующих уроках.</p></div></div>
+      <p class="lead">Записка, объявление, школьный реферат и письмо — всё это примеры <strong>текстовых документов</strong>. На компьютере их можно быстро создать, исправить, оформить и сохранить.</p>
+      <div class="grid3">
+        <div class="card"><b>⌨️ Создать</b><p>Набрать текст с клавиатуры или вставить готовый фрагмент.</p></div>
+        <div class="card"><b>✏️ Изменить</b><p>Исправить ошибки, удалить, скопировать или переместить слова.</p></div>
+        <div class="card"><b>💾 Сохранить</b><p>Записать результат в файл, чтобы открыть его позднее.</p></div>
+      </div>
+      <div class="callout"><strong>Главная идея:</strong> текстовый редактор — программа для создания и изменения текста. Программа с расширенными средствами оформления документов называется <strong>текстовым процессором</strong>.</div>
+    </section>
+
+    <section class="section" id="programs">
+      <div class="head"><span class="num">02</span><div><h2>Какие программы работают с текстом?</h2><p class="sub">Простой текстовый редактор и текстовые процессоры.</p></div></div>
+      <div class="grid3">
+        <div class="card"><b>Блокнот</b><p>Подходит для простых записей и работы с обычными текстовыми файлами.</p></div>
+        <div class="card"><b>Microsoft Word</b><p>Позволяет создавать оформленные документы, таблицы и документы с изображениями.</p></div>
+        <div class="card"><b>LibreOffice Writer</b><p>Текстовый процессор для документов с заголовками, списками, таблицами и рисунками.</p></div>
+      </div>
+      <span class="label">РЕАЛЬНЫЕ СКРИНШОТЫ ПРОГРАММ</span>
+      <div class="shots">
+        <figure class="shot">
+          <img src="img-1.png" loading="lazy" alt="Окно Блокнота Windows 11: меню и пустая рабочая область">
+          <figcaption><strong>Блокнот Windows 11</strong>Простой интерфейс для работы с текстом. Подписи в этой версии — на украинском языке.<div class="credit">Изображение: Keneris, Wikimedia Commons, общественное достояние.</div></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img-2.png" loading="lazy" alt="Окно LibreOffice Writer: лента инструментов, рабочая страница и строка состояния">
+          <figcaption><strong>LibreOffice Writer</strong>Средства оформления, рабочая страница и дополнительные инструменты. Интерфейс на английском языке.<div class="credit">Изображение: VulcanSphere, Wikimedia Commons; лицензии MPL 2.0 / LGPL.</div></figcaption>
+        </figure>
+      </div>
+      <div class="callout coral"><strong>Обрати внимание:</strong> скриншоты показывают конкретные версии программ. Расположение кнопок может отличаться. Изображения загружаются из Wikimedia Commons; без Интернета остальной учебный материал продолжает работать.</div>
+    </section>
+
+    <section class="section" id="properties">
+      <div class="head"><span class="num">03</span><div><h2>Шесть характеристик редактора</h2><p class="sub">По этим признакам удобно сравнивать программы.</p></div></div>
+      <div class="grid3">
+        <div class="card"><b>1. Функциональность</b><p>Какие действия с текстом поддерживает программа.</p></div>
+        <div class="card"><b>2. Форматы</b><p>Какие файлы можно открывать и сохранять.</p></div>
+        <div class="card"><b>3. Редактирование</b><p>Поиск, замена, копирование, удаление и перемещение.</p></div>
+        <div class="card"><b>4. Форматирование</b><p>Изменение шрифта, абзацев и внешнего вида документа.</p></div>
+        <div class="card"><b>5. Интерфейс</b><p>Удобство меню, кнопок и расположения инструментов.</p></div>
+        <div class="card"><b>6. Дополнительно</b><p>Орфография, таблицы, рисунки и подготовка к печати.</p></div>
+      </div>
+      <p><strong>Пример:</strong> для короткой заметки достаточно простого редактора. Для реферата с заголовками, таблицей и изображением удобнее текстовый процессор.</p>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="head"><span class="num">04</span><div><h2>Блокнот или Word / Writer?</h2><p class="sub">Сравниваем типичные возможности программ.</p></div></div>
+      <div class="table-wrap" role="region" aria-label="Сравнение текстовых редакторов" tabindex="0">
+        <table>
+          <thead><tr><th>Возможность</th><th>Блокнот, обычный TXT</th><th>Word / Writer</th></tr></thead>
+          <tbody>
+            <tr><td>Ввод и исправление текста</td><td class="yes">Да</td><td class="yes">Да</td></tr>
+            <tr><td>Копирование и поиск</td><td class="yes">Да</td><td class="yes">Да</td></tr>
+            <tr><td>Оформление отдельных фрагментов</td><td class="no">Не сохраняется в TXT</td><td class="yes">Да</td></tr>
+            <tr><td>Таблицы как объекты документа</td><td class="limited">Не в обычном TXT</td><td class="yes">Да</td></tr>
+            <tr><td>Изображения внутри документа</td><td class="no">Нет в TXT</td><td class="yes">Да</td></tr>
+            <tr><td>Проверка орфографии</td><td class="limited">Зависит от версии</td><td class="yes">Да</td></tr>
+            <tr><td>Оформленный школьный реферат</td><td class="limited">Неудобно</td><td class="yes">Подходит</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Тонкость:</strong> современные версии Блокнота Windows 11 умеют работать с облегчённой разметкой Markdown. Но формат <code>.txt</code> по-прежнему предназначен для обычного текста, а Word и Writer удобнее для полноценных оформленных документов.</div>
+    </section>
+
+    <section class="section" id="stages">
+      <div class="head"><span class="num">05</span><div><h2>Четыре этапа работы с текстом</h2><p class="sub">Важно не путать редактирование и форматирование.</p></div></div>
+      <div class="four">
+        <div class="stage"><div class="symbol">⌨️</div><b>1. Ввод</b><p>Печатаем новое предложение или абзац.</p></div>
+        <div class="stage"><div class="symbol">✏️</div><b>2. Редактирование</b><p>Исправляем ошибки и меняем содержимое.</p></div>
+        <div class="stage"><div class="symbol">🎨</div><b>3. Форматирование</b><p>Меняем оформление текста и абзацев.</p></div>
+        <div class="stage"><div class="symbol">💾</div><b>4. Сохранение</b><p>Записываем документ в файл.</p></div>
+      </div>
+      <div class="demo">
+        <div class="example"><h3>Редактирование — меняем содержание</h3><div class="sample"><s>Школьная библеотека открыта.</s><p><strong>Школьная библиотека открыта.</strong></p></div></div>
+        <div class="example"><h3>Форматирование — меняем оформление</h3><div class="sample">Школьная библиотека открыта.<p style="margin-top:7px;font-size:19px;color:#0b7b81"><strong>Школьная библиотека открыта.</strong></p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="interface">
+      <div class="head"><span class="num">06</span><div><h2>Как устроено окно программы?</h2><p class="sub">Упрощённая схема — не скриншот конкретной версии.</p></div></div>
+      <div class="interface" role="img" aria-label="Схема окна текстового процессора со строкой заголовка, меню, панелью инструментов, рабочей областью, курсором и строкой состояния">
+        <div class="ui-title">① Строка заголовка · Документ</div>
+        <div class="ui-menu">② Меню: <span>Файл</span><span>Правка</span><span>Вставка</span><span>Формат</span></div>
+        <div class="ui-tool"><strong style="font-size:12px">③ Инструменты:</strong><span>Шрифт</span><span>14</span><span><b>Ж</b></span><span><i>К</i></span><span>☰</span><span>≡</span></div>
+        <div class="ui-work"><b>④ Рабочая область</b><p>Здесь вводится и редактируется текст. <span class="cursor" aria-label="Текстовый курсор"></span> ← ⑤ Курсор</p></div>
+        <div class="ui-status">⑥ Строка состояния · Страница 1 · Слов: 12</div>
+      </div>
+      <p>Текстовый курсор показывает место, в которое будет вставлен следующий символ. Панели и строка состояния могут выглядеть по-разному в разных программах.</p>
+    </section>
+
+    <section class="section" id="formats">
+      <div class="head"><span class="num">07</span><div><h2>Три формата текстовых файлов</h2><p class="sub">Расширение помогает определить тип файла.</p></div></div>
+      <div class="formats">
+        <div class="format"><span class="ext">.txt</span><b>Простой текст</b><p>Например, <code>заметка.txt</code>. Сохраняет символы текста, но не сложное оформление.</p></div>
+        <div class="format"><span class="ext">.docx</span><b>Документ Word</b><p>Например, <code>реферат.docx</code>. Поддерживает таблицы, изображения и форматирование.</p></div>
+        <div class="format"><span class="ext">.odt</span><b>Открытый формат</b><p>Например, <code>доклад.odt</code>. Используется в том числе LibreOffice Writer.</p></div>
+      </div>
+      <div class="callout coral"><strong>Почему формат важен:</strong> если сохранить оформленный документ как обычный TXT, цвет, размер шрифта и изображения в таком файле не сохранятся. Word и Writer умеют работать с несколькими форматами, в том числе DOCX и ODT.</div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="head"><span class="num">08</span><div><h2>Разберём учебные ситуации</h2><p class="sub">Закрепление теории без обязательной практической работы за ПК.</p></div></div>
+      <div class="workbox"><h3>Задание A. Выбери программу</h3><ol><li>Записать три строки без оформления.</li><li>Подготовить красивое приглашение на праздник.</li><li>Создать реферат с таблицей и рисунком.</li><li>Исправить ошибку в обычном TXT-файле.</li><li>Сделать объявление с крупным заголовком.</li></ol></div>
+      <details><summary>Проверить задание A</summary><p>1 — Блокнот; 2 — Word или Writer; 3 — Word или Writer; 4 — Блокнот; 5 — Word или Writer. Простой текст можно вводить и в текстовом процессоре, но для заметки это необязательно.</p></details>
+      <div class="workbox"><h3>Задание Б. Определи этап работы</h3><ol><li>Удалить лишнее слово.</li><li>Изменить размер шрифта.</li><li>Напечатать новое предложение.</li><li>Выделить заголовок полужирным.</li><li>Исправить опечатку.</li><li>Записать документ в файл.</li></ol></div>
+      <details><summary>Проверить задание Б</summary><p>1 — редактирование; 2 — форматирование; 3 — ввод; 4 — форматирование; 5 — редактирование; 6 — сохранение.</p></details>
+      <div class="callout"><strong>Итог:</strong> выбор текстовой программы зависит от задачи. На следующем уроке мы рассмотрим объекты текстового документа и их параметры.</div>
+      <p><strong>Домашнее задание:</strong> запиши определения текстового редактора и текстового процессора, приведи по два примера программ и перечисли пять возможностей текстового процессора.</p>
+    </section>
+
+    <!-- Ровно 12 вопросов, строго в конце сайта. -->
+    <section class="section" id="questions">
+      <div class="head"><span class="num">09</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Ответь устно или письменно, используя материал урока.</p></div></div>
+      <ol class="questions">
+        <li>Что называют текстовым редактором?</li>
+        <li>Для чего используются текстовые редакторы?</li>
+        <li>Чем текстовый процессор отличается от простого редактора?</li>
+        <li>Какие программы предназначены для работы с текстом?</li>
+        <li>Какие характеристики текстовых редакторов ты знаешь?</li>
+        <li>Какие возможности предоставляет текстовый процессор?</li>
+        <li>Что называют вводом текста?</li>
+        <li>Чем редактирование отличается от форматирования?</li>
+        <li>Какие элементы интерфейса текстового редактора ты знаешь?</li>
+        <li>Для чего нужен текстовый курсор?</li>
+        <li>Чем файл TXT отличается от документов DOCX и ODT?</li>
+        <li>Как выбрать подходящий редактор для конкретной задачи?</li>
+      </ol>
+    </section>
+  </main>
+  <footer>Информатика · 7 класс · Характеристики текстовых редакторов · Изучаем текстовые редакторы</footer>
+</div>
+</body>
+</html>
