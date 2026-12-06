@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 5 класс. Практическая работа №13: циклические алгоритмы в Scratch. Квадрат, треугольник, прямоугольник, расширение «Перо» и 12 вопросов.">
+  <title>Фигурная мастерская — Scratch, циклы · 5 класс · 2/4</title>
+  <style>
+    :root{--ink:#243039;--muted:#62717b;--bg:#f4f4ed;--paper:#fffefa;--line:#dce4dc;--dark:#203b3d;--teal:#1f9085;--yellow:#ffe38b;--coral:#f18a72;--blue:#497fe0;--orange:#f2a31d;--green:#16a67b;--shadow:0 12px 30px #224e4810}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.16}p{margin-bottom:13px}
+    a{color:#147a77}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e69b35;outline-offset:3px}
+    code{font:700 .93em Consolas,"Liberation Mono",monospace;padding:3px 6px;border-radius:6px;background:#e6f4f1;color:#17675e}
+    .skip{position:absolute;left:8px;top:-100px;background:#fff;padding:9px 13px;z-index:10}.skip:focus{top:8px}
+    .wrap{width:min(1120px,calc(100% - 24px));margin:auto;padding:14px 0 42px}
+    .hero{position:relative;overflow:hidden;isolation:isolate;border-radius:25px;background:var(--dark);color:white;box-shadow:0 19px 42px #29463f35}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 83% 18%,#51aea77a,transparent 37%),linear-gradient(115deg,#183838,#245b58)}
+    .hero-inner{display:grid;grid-template-columns:1fr .95fr;gap:25px;align-items:center;padding:44px 39px}
+    .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;font-weight:900;color:var(--yellow);border:1px solid #ffffff5d;padding:7px 11px;border-radius:30px;margin-bottom:17px}
+    .hero h1{font-size:clamp(43px,5.9vw,76px);letter-spacing:-.052em;line-height:1.01;margin:0 0 18px;font-weight:930}.hero h1 em{font-style:normal;color:var(--yellow)}
+    .hero p{color:#daeeea;font-size:17px;max-width:530px}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pills span{font-size:12px;font-weight:850;padding:7px 10px;border:1px solid #ffffff44;background:#ffffff16;border-radius:30px}
+    .cover{position:relative;background:#fffdf5;border-radius:16px;border:6px solid #ffdc84;padding:12px;transform:rotate(2deg);box-shadow:13px 15px 0 #10292880;color:var(--ink)}
+    .cover-top{font-size:11px;letter-spacing:.1em;font-weight:950;padding:4px 5px 12px;display:flex;justify-content:space-between;gap:7px}
+    .cover-figures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .shape{background:#e5f7f1;border-radius:12px;min-height:145px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;padding:12px 7px}
+    .shape:nth-child(2){background:#fff0df}.shape:nth-child(3){background:#eee9ff}.shape svg{width:90%;max-width:120px;height:95px}.shape b{font-size:12px;text-align:center}
+    .cover-bottom{font-weight:850;font-size:11px;text-align:center;color:#5a6c69;padding-top:12px}
+    .nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}.nav a{font-size:13px;font-weight:850;text-decoration:none;background:white;border:1px solid #d6e0d9;color:#345a56;border-radius:22px;padding:8px 11px}.nav a:hover{background:#e0f6ed}
+    .section{margin-top:19px;padding:30px 34px;border:1px solid var(--line);border-radius:19px;background:var(--paper);box-shadow:var(--shadow);scroll-margin-top:14px}
+    .heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px}.num{flex:0 0 41px;height:41px;border-radius:12px;background:#d9f3e5;color:#176f60;display:grid;place-items:center;font-size:14px;font-weight:950}
+    .section h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.022em;margin:2px 0 5px}.sub{color:var(--muted);font-size:14px;margin:0}.lead{font-size:17px}
+    .grid2,.grid3{display:grid;gap:13px;margin:17px 0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tile{min-width:0;background:#f4fbf7;border:1px solid #dce8df;border-radius:13px;padding:17px}.tile:nth-child(3n+2){background:#fff7e9}.tile:nth-child(3n+3){background:#f3f1ff}.tile .emoji{font-size:28px;display:block;margin-bottom:7px}.tile h3{font-size:17px;margin:0 0 6px}.tile p{font-size:14px;color:#586b72;margin:0}
+    .note{border-left:5px solid var(--teal);background:#e8f7f0;border-radius:0 11px 11px 0;padding:14px 18px;margin:17px 0}.note.warm{background:#fff3dd;border-color:#e4a941}.note.pink{background:#fff1ec;border-color:#e48c78}
+    .steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:8px;margin:14px 0}.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 45px;background:#fafbf8;border:1px solid #e1e7df;border-radius:10px;font-size:15px}.steps li::before{content:counter(s);position:absolute;left:10px;top:10px;background:#d7eee3;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;color:#196a60;font-weight:950;font-size:12px}
+    .photo{border-radius:14px;overflow:hidden;border:1px solid #dce4e1;background:#ecf0ee;margin:18px 0}.photo img{display:block;width:100%;height:auto;max-height:490px;object-fit:contain;font-size:13px;color:#345351}.photo figcaption{padding:11px 15px;font-size:12px;color:#5c706a;background:white}
+    .key{display:inline-block;font-size:11px;font-weight:950;letter-spacing:.08em;padding:6px 9px;border-radius:7px;background:#243c40;color:#eff8d7;margin-bottom:12px}
+    .task-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start;margin:15px 0}
+    .block-panel{border:1px solid #dce8e1;background:#f4f8f6;padding:17px;border-radius:15px;min-width:0}
+    .block-panel h3{font-size:18px;margin:0 0 12px}.stack{display:grid;gap:4px;max-width:440px}
+    .block{display:block;padding:9px 11px;border-radius:9px;box-shadow:inset 0 -3px 0 #0002;color:white;font-size:14px;font-weight:840;line-height:1.4}.block.event{background:#e9b51b;color:#503b10}.block.motion{background:#4884e5}.block.pen{background:#18a885}.block.end{background:#f0a31f}.value{display:inline-block;background:#fff;color:#5a5141;border-radius:30px;padding:1px 9px;min-width:27px;text-align:center;font-weight:950}
+    .loop{border-radius:12px;background:#f0a31f;padding:9px 9px 7px;margin-top:1px;box-shadow:inset 0 -3px #0002}.loop-head{font-size:14px;color:#fff;font-weight:900;padding:0 3px 8px}.loop-content{display:grid;gap:5px;border-left:7px solid #ffd47b;border-radius:8px;background:#fff9ed;padding:8px}.loop-content .block{font-size:13px}.loop-bottom{text-align:right;font-size:15px;font-weight:950;color:white;padding-right:10px}
+    .shape-panel{border:1px solid #dce8e1;background:#f8fcf8;border-radius:15px;padding:15px;min-width:0}.shape-panel h3{font-size:17px;margin:0 0 8px}.diagram{width:100%;height:auto;display:block;border-radius:10px;background:#fff;max-height:270px;border:1px solid #dce7df}
+    .shape-panel p{font-size:14px;color:#5a7070;margin:10px 0 0}.formula{font-size:14px;font-weight:850;padding:11px 12px;border-radius:9px;background:#fff3d4;margin-top:12px;color:#665021}
+    .filebox{display:flex;align-items:center;gap:12px;background:#eff8ed;border:1px solid #d4e4d7;border-radius:10px;padding:11px 14px;margin-top:13px;font-size:14px;font-weight:800}.filebox span{font-size:23px}
+    details{background:#f8fbf8;border:1px solid #dae7df;border-radius:10px;padding:11px 13px;margin:12px 0}summary{cursor:pointer;color:#196e66;font-weight:850;font-size:14px}details p{font-size:14px;margin:10px 0 0}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}.check{padding:11px 12px;display:flex;align-items:flex-start;gap:9px;border:1px solid #dce6db;border-radius:10px;background:#f7faf6;font-size:14px;cursor:pointer}.check input{width:17px;height:17px;margin:3px 0 0;flex:0 0 auto;accent-color:#278776}.check:has(input:checked){background:#def1e4;border-color:#b1d5bc}
+    .questions{counter-reset:q;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:18px 0 0}.questions li{counter-increment:q;padding:12px 12px 12px 52px;position:relative;min-height:72px;border:1px solid #dce6df;background:#f7faf6;border-radius:10px;font-size:14px}.questions li::before{content:counter(q,decimal-leading-zero);position:absolute;top:11px;left:10px;width:31px;height:31px;border-radius:9px;background:#d8f1e2;display:grid;place-items:center;font-size:12px;font-weight:950;color:#146e62}
+    footer{text-align:center;padding:23px 4px 0;color:#70817c;font-size:12px}
+    @media(max-width:940px){.hero-inner{grid-template-columns:1fr;padding:34px 29px}.cover{max-width:570px;transform:none}.task-layout{grid-template-columns:1fr}.shape-panel svg{max-width:520px;margin:auto}}
+    @media(max-width:680px){.wrap{width:calc(100% - 18px);padding-top:9px}.hero{border-radius:18px}.hero-inner{padding:27px 19px}.hero h1{font-size:clamp(42px,10vw,61px)}.section{padding:22px 16px;margin-top:14px;border-radius:16px}.section h2{font-size:24px}.heading{gap:9px}.num{flex:0 0 35px;height:35px}.grid2,.grid3,.checks,.questions{grid-template-columns:1fr}.cover-figures{gap:6px}.shape{min-height:124px;padding:9px 3px}.shape svg{height:74px}.shape b{font-size:11px}}
+    @media(max-width:380px){.hero-inner{padding:24px 13px}.section{padding:19px 12px}.block-panel{padding:12px}.loop-content{padding:6px}.block{font-size:12px;padding:8px}.loop-content .block{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.wrap{width:100%;padding:0}.hero,.section{box-shadow:none}.nav{display:none}.section{break-inside:avoid}.photo img{max-height:230px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">ИНФОРМАТИКА · 5 КЛАСС · ПРАКТИЧЕСКАЯ РАБОТА № 13</span>
+          <h1>Фигурная <em>мастерская</em></h1>
+          <p>Циклические алгоритмы в Scratch · Часть 2 из 4. Научим Кота рисовать фигуры с помощью повторений — без длинных цепочек одинаковых команд.</p>
+          <div class="pills"><span>🟧 Цикл «повторить»</span><span>🖊️ Расширение «Перо»</span><span>🔍 Проверка ошибок</span></div>
+        </div>
+        <div class="cover" aria-label="Три геометрические фигуры: квадрат, треугольник и прямоугольник">
+          <div class="cover-top"><span>LAB / SCRATCH 05</span><span>3 ЗАДАНИЯ</span></div>
+          <div class="cover-figures">
+            <div class="shape"><svg viewBox="0 0 120 100" role="img" aria-label="Квадрат"><rect x="20" y="10" width="80" height="80" fill="none" stroke="#178f83" stroke-width="8" stroke-linejoin="round"/></svg><b>КВАДРАТ</b></div>
+            <div class="shape"><svg viewBox="0 0 120 100" role="img" aria-label="Треугольник"><path d="M60 10L106 89H14Z" fill="none" stroke="#ed866c" stroke-width="8" stroke-linejoin="round"/></svg><b>ТРЕУГОЛЬНИК</b></div>
+            <div class="shape"><svg viewBox="0 0 120 100" role="img" aria-label="Прямоугольник"><rect x="8" y="25" width="104" height="52" fill="none" stroke="#8673d6" stroke-width="8" stroke-linejoin="round"/></svg><b>ПРЯМОУГОЛЬНИК</b></div>
+          </div>
+          <div class="cover-bottom">ПОВТОРЯЕМ ДЕЙСТВИЯ — ПОЛУЧАЕМ ФИГУРЫ</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Содержание урока">
+      <a href="#remember">Повторение</a><a href="#prepare">Подготовка</a>
+      <a href="#square">1 · Квадрат</a><a href="#triangle">2 · Треугольник</a>
+      <a href="#rectangle">3 · Прямоугольник</a><a href="#check">Проверка</a>
+      <a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main id="lesson">
+      <section class="section" id="remember">
+        <div class="heading"><span class="num">01</span><div><h2>Вспомним циклы</h2><p class="sub">На прошлом уроке мы узнали, зачем нужны повторения.</p></div></div>
+        <p class="lead"><strong>Цикл</strong> позволяет многократно выполнять одни и те же команды. Команды, которые повторяются, называют <strong>телом цикла</strong>.</p>
+        <div class="grid3">
+          <article class="tile"><span class="emoji">🔁</span><h3>Команда повторения</h3><p>Блок <strong>«повторить»</strong> находится в категории «Управление».</p></article>
+          <article class="tile"><span class="emoji">🔢</span><h3>Число повторений</h3><p>Показывает, сколько раз выполнится всё тело цикла.</p></article>
+          <article class="tile"><span class="emoji">🧩</span><h3>Тело цикла</h3><p>Внутри можно расположить не одну, а несколько команд.</p></article>
+        </div>
+        <div class="note"><strong>Сегодняшняя цель:</strong> научиться собирать в Scratch циклические программы и проверять, правильно ли Кот рисует фигуры.</div>
+      </section>
+
+      <section class="section" id="prepare">
+        <div class="heading"><span class="num">02</span><div><h2>Подготовь Scratch к рисованию</h2><p class="sub">Настройка среды и расширения «Перо».</p></div></div>
+        <ol class="steps">
+          <li>Открой <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer">редактор Scratch</a> или установленную на компьютере программу.</li>
+          <li>Создай новый проект со спрайтом Кота.</li>
+          <li>Нажми в левом нижнем углу кнопку <strong>«Добавить расширение»</strong> и выбери <strong>«Перо»</strong>.</li>
+          <li>Найди зелёные блоки <strong>«стереть всё»</strong>, <strong>«опустить перо»</strong> и <strong>«поднять перо»</strong>.</li>
+          <li>Повтори назначение команд движения <strong>«идти … шагов»</strong>, <strong>«повернуть … градусов»</strong> и <strong>«перейти в x: … y: …»</strong>.</li>
+        </ol>
+        <figure class="photo">
+          <img src="img-1.png" loading="lazy" alt="Реальный интерфейс Scratch 3.0: слева категории блоков, посередине область программы, справа сцена и спрайты">
+          <figcaption>Скриншот Scratch 3.0: <a href="https://commons.wikimedia.org/wiki/File:Scratch_3.0_editor.png" target="_blank" rel="noopener noreferrer">SergioFLS / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Скриншот не изменён. Для загрузки изображения потребуется Интернет.</figcaption>
+        </figure>
+        <div class="grid2">
+          <div class="tile"><h3>🖊️ Перо опущено</h3><p>Когда спрайт движется, он оставляет на сцене линию.</p></div>
+          <div class="tile"><h3>🖊️ Перо поднято</h3><p>Спрайт может перемещаться, не рисуя новую линию.</p></div>
+        </div>
+        <div class="note warm"><strong>Перед каждым запуском:</strong> сначала очисти старый рисунок, подними перо, установи начальное положение и направление, только потом опусти перо. Для каждой фигуры используй отдельный проект или заменяй предыдущий сценарий: несколько сценариев с зелёным флагом могут запуститься одновременно.</div>
+      </section>
+
+      <section class="section" id="square">
+        <div class="heading"><span class="num">03</span><div><h2>Задание 1 · Кот рисует квадрат</h2><p class="sub">Четыре одинаковых стороны и четыре поворота.</p></div></div>
+        <span class="key">ПРАКТИКА · ПОВТОРИТЬ 4 РАЗА</span>
+        <div class="task-layout">
+          <div class="block-panel">
+            <h3>Собери блоки в таком порядке</h3>
+            <div class="stack" aria-label="Сценарий Scratch для квадрата">
+              <div class="block event">⚑ когда зелёный флаг нажат</div>
+              <div class="block pen">✎ стереть всё</div>
+              <div class="block pen">✎ поднять перо</div>
+              <div class="block motion">перейти в x: <span class="value">-100</span> y: <span class="value">40</span></div>
+              <div class="block motion">повернуться в направлении <span class="value">90°</span></div>
+              <div class="block pen">✎ опустить перо</div>
+              <div class="loop"><div class="loop-head">повторить <span class="value">4</span></div><div class="loop-content"><div class="block motion">идти <span class="value">80</span> шагов</div><div class="block motion">повернуть ↻ на <span class="value">90°</span></div></div><div class="loop-bottom">↻</div></div>
+              <div class="block pen">✎ поднять перо</div>
+            </div>
+            <p class="sub" style="margin-top:12px">Цветные элементы — учебная стилизация блоков Scratch.</p>
+          </div>
+          <div class="shape-panel">
+            <h3>Ожидаемый рисунок</h3>
+            <svg class="diagram" viewBox="0 0 350 255" role="img" aria-label="Квадрат: четыре стороны по 80 шагов и четыре поворота направо на 90 градусов">
+              <defs><pattern id="grid-s" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#e9f1e9"/></pattern></defs>
+              <rect x="8" y="8" width="334" height="239" rx="12" fill="url(#grid-s)" stroke="#d5e5dc"/>
+              <path d="M95 50H249V204H95Z" fill="#d5f4e533" stroke="#188f82" stroke-width="7" stroke-linejoin="round"/>
+              <circle cx="95" cy="50" r="9" fill="#f1a31d" stroke="white" stroke-width="3"/>
+              <text x="30" y="38" font-size="13" font-weight="850" fill="#805721">СТАРТ</text>
+              <text x="175" y="41" text-anchor="middle" font-size="13" font-weight="850" fill="#13796e">80</text>
+              <text x="260" y="130" font-size="13" font-weight="850" fill="#13796e">80</text>
+              <text x="175" y="226" text-anchor="middle" font-size="13" font-weight="850" fill="#13796e">80</text>
+              <text x="71" y="130" font-size="13" font-weight="850" fill="#13796e">80</text>
+            </svg>
+            <div class="formula">4 × 90° = 360° — полный поворот.</div>
+            <p>Начало — верхний левый угол. Сначала Кот идёт вправо, затем поворачивает направо и продолжает рисовать.</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Запусти сценарий зелёным флагом. Должен получиться <strong>квадрат</strong>.</li>
+          <li>Определи, сколько раз выполнится команда движения и сколько — поворота.</li>
+          <li>Измени длину стороны с <strong>80</strong> на <strong>100</strong> шагов.</li>
+          <li>Запусти программу снова и сравни размеры фигур.</li>
+        </ol>
+        <div class="filebox"><span>💾</span>Сохрани проект как «Квадрат.sb3».</div>
+        <details><summary>Как проверить результат?</summary><p>При четырёх повторениях Кот рисует четыре равные стороны и возвращается в начальную точку. Каждая команда внутри цикла выполнится четыре раза. После изменения параметра квадрат станет больше.</p></details>
+      </section>
+
+      <section class="section" id="triangle">
+        <div class="heading"><span class="num">04</span><div><h2>Задание 2 · Кот рисует треугольник</h2><p class="sub">Три стороны и новый угол поворота.</p></div></div>
+        <span class="key">ПРАКТИКА · ПОВТОРИТЬ 3 РАЗА</span>
+        <p>Открой новый проект с расширением «Перо» или замени сценарий квадрата. Оставь команды подготовки, но измени начальную точку, число повторений, длину шага и угол поворота.</p>
+        <div class="task-layout">
+          <div class="block-panel"><h3>Сценарий треугольника</h3>
+            <div class="stack" aria-label="Сценарий Scratch для треугольника">
+              <div class="block event">⚑ когда зелёный флаг нажат</div>
+              <div class="block pen">✎ стереть всё</div>
+              <div class="block pen">✎ поднять перо</div>
+              <div class="block motion">перейти в x: <span class="value">-50</span> y: <span class="value">40</span></div>
+              <div class="block motion">повернуться в направлении <span class="value">90°</span></div>
+              <div class="block pen">✎ опустить перо</div>
+              <div class="loop"><div class="loop-head">повторить <span class="value">3</span></div><div class="loop-content"><div class="block motion">идти <span class="value">100</span> шагов</div><div class="block motion">повернуть ↻ на <span class="value">120°</span></div></div><div class="loop-bottom">↻</div></div>
+              <div class="block pen">✎ поднять перо</div>
+            </div>
+          </div>
+          <div class="shape-panel"><h3>Ожидаемый рисунок</h3>
+            <svg class="diagram" viewBox="0 0 350 255" role="img" aria-label="Равносторонний треугольник со сторонами по 100 шагов и внешними поворотами на 120 градусов">
+              <defs><pattern id="grid-t" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#f5ebeb"/></pattern></defs>
+              <rect x="8" y="8" width="334" height="239" rx="12" fill="url(#grid-t)" stroke="#e7dcdb"/>
+              <path d="M82 63H268L175 224Z" fill="#fae4da44" stroke="#ed8a73" stroke-width="7" stroke-linejoin="round"/>
+              <circle cx="82" cy="63" r="9" fill="#f1a31d" stroke="white" stroke-width="3"/>
+              <text x="26" y="49" font-size="13" font-weight="850" fill="#805721">СТАРТ</text>
+              <text x="175" y="53" text-anchor="middle" font-size="13" font-weight="850" fill="#ba6552">100</text>
+              <text x="252" y="151" font-size="13" font-weight="850" fill="#ba6552">100</text>
+              <text x="79" y="151" font-size="13" font-weight="850" fill="#ba6552">100</text>
+            </svg>
+            <div class="formula">3 × 120° = 360° — полный поворот.</div>
+            <p><strong>Почему 120°, а не 60°?</strong> При движении по сторонам Кот поворачивает на <em>внешний</em> угол равностороннего треугольника.</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Запусти программу. Убедись, что получился <strong>равносторонний треугольник</strong>.</li>
+          <li>Проверь, что у всех трёх сторон одинаковая длина.</li>
+          <li>Если фигура не замкнулась, проверь число повторений и угол поворота.</li>
+        </ol>
+        <div class="filebox"><span>💾</span>Сохрани проект как «Треугольник.sb3».</div>
+      </section>
+
+      <section class="section" id="rectangle">
+        <div class="heading"><span class="num">05</span><div><h2>Задание 3 · Кот рисует прямоугольник</h2><p class="sub">Теперь внутри цикла четыре команды, а повторений всего два.</p></div></div>
+        <span class="key">ПРАКТИКА · ПОВТОРИТЬ 2 РАЗА</span>
+        <p>В прямоугольнике соседние стороны имеют разную длину: 120 и 70 шагов. Поэтому в теле цикла будут сразу <strong>две команды движения и два поворота</strong>.</p>
+        <div class="task-layout">
+          <div class="block-panel"><h3>Сценарий прямоугольника</h3>
+            <div class="stack" aria-label="Сценарий Scratch для прямоугольника">
+              <div class="block event">⚑ когда зелёный флаг нажат</div>
+              <div class="block pen">✎ стереть всё</div>
+              <div class="block pen">✎ поднять перо</div>
+              <div class="block motion">перейти в x: <span class="value">-80</span> y: <span class="value">50</span></div>
+              <div class="block motion">повернуться в направлении <span class="value">90°</span></div>
+              <div class="block pen">✎ опустить перо</div>
+              <div class="loop"><div class="loop-head">повторить <span class="value">2</span></div><div class="loop-content"><div class="block motion">идти <span class="value">120</span> шагов</div><div class="block motion">повернуть ↻ на <span class="value">90°</span></div><div class="block motion">идти <span class="value">70</span> шагов</div><div class="block motion">повернуть ↻ на <span class="value">90°</span></div></div><div class="loop-bottom">↻</div></div>
+              <div class="block pen">✎ поднять перо</div>
+            </div>
+          </div>
+          <div class="shape-panel"><h3>Ожидаемый рисунок</h3>
+            <svg class="diagram" viewBox="0 0 350 255" role="img" aria-label="Прямоугольник 120 на 70 шагов: четыре прямых угла, программа использует два повторения">
+              <defs><pattern id="grid-r" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#eeebf7"/></pattern></defs>
+              <rect x="8" y="8" width="334" height="239" rx="12" fill="url(#grid-r)" stroke="#e5e0ef"/>
+              <rect x="60" y="72" width="232" height="135" fill="#ebe7ff55" stroke="#8673d6" stroke-width="7" rx="1"/>
+              <circle cx="60" cy="72" r="9" fill="#f1a31d" stroke="white" stroke-width="3"/>
+              <text x="19" y="55" font-size="13" font-weight="850" fill="#805721">СТАРТ</text>
+              <text x="176" y="59" text-anchor="middle" font-size="13" font-weight="850" fill="#6656a6">120</text>
+              <text x="299" y="144" font-size="13" font-weight="850" fill="#6656a6">70</text>
+              <text x="176" y="229" text-anchor="middle" font-size="13" font-weight="850" fill="#6656a6">120</text>
+              <text x="34" y="144" font-size="13" font-weight="850" fill="#6656a6">70</text>
+            </svg>
+            <div class="formula">2 × (120 + 70) = 380 шагов по периметру.</div>
+            <p>Одна итерация рисует две соседние стороны. Вторая повторяет их с противоположной стороны.</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Запусти программу и проверь, получился ли <strong>прямоугольник</strong>.</li>
+          <li>Объясни, почему здесь нужно <strong>2 повторения</strong>, а не 4.</li>
+          <li>Измени длину одной из сторон и запусти программу ещё раз.</li>
+          <li>Сравни фигуры и проверь, что четыре угла остались прямыми.</li>
+        </ol>
+        <div class="filebox"><span>💾</span>Сохрани проект как «Прямоугольник.sb3».</div>
+        <div class="note warm"><strong>Дополнительное задание:</strong> попробуй нарисовать правильный шестиугольник: <strong>повторить 6 раз</strong>, внутри — «идти 60 шагов» и «повернуть направо на 60°».</div>
+      </section>
+
+      <section class="section" id="check">
+        <div class="heading"><span class="num">06</span><div><h2>Проверка и отладка</h2><p class="sub">Убедись, что все проекты готовы и ошибки исправлены.</p></div></div>
+        <div class="checks">
+          <label class="check"><input type="checkbox">Подключено расширение «Перо»</label>
+          <label class="check"><input type="checkbox">Перед каждым рисунком есть «стереть всё»</label>
+          <label class="check"><input type="checkbox">Начальная точка и направление заданы верно</label>
+          <label class="check"><input type="checkbox">Перо опущено перед рисованием</label>
+          <label class="check"><input type="checkbox">Число повторений соответствует фигуре</label>
+          <label class="check"><input type="checkbox">Все команды движения и поворота внутри цикла</label>
+          <label class="check"><input type="checkbox">Все три фигуры получаются правильно</label>
+          <label class="check"><input type="checkbox">Сохранены три проекта в формате SB3</label>
+        </div>
+        <details><summary>Фигура не рисуется. Что проверить?</summary><p>Убедись, что добавлено расширение «Перо», присутствует блок «опустить перо» и он расположен <strong>до цикла</strong>. Если перо поднято, спрайт движется без следа.</p></details>
+        <details><summary>Получилась незамкнутая фигура. Почему?</summary><p>Проверь число повторений, длины отрезков и угол поворота. Квадрат: 4 раза по 90°; треугольник: 3 раза по 120°; прямоугольник: 2 повторения двух пар движений и поворотов.</p></details>
+        <details><summary>При запуске рисуются сразу несколько фигур.</summary><p>Вероятно, в проекте остались несколько сценариев с блоком «когда зелёный флаг нажат». Используй отдельные проекты или оставь один нужный сценарий для выбранного спрайта.</p></details>
+        <details><summary>Почему на сцене остались старые линии?</summary><p>Команда «стереть всё» должна быть в начале сценария, перед рисованием. Нажми зелёный флаг ещё раз после её добавления.</p></details>
+        <div class="note"><strong>Без компьютера:</strong> запиши в тетради циклы для квадрата, треугольника и прямоугольника, подпиши тело каждого цикла, число повторений и углы поворотов. Затем ответь письменно на 12 вопросов в конце сайта.</div>
+        <p><strong>Домашнее задание:</strong> придумай циклический алгоритм рисования другой геометрической фигуры, запиши команды и количество повторений.</p>
+      </section>
+
+      <section class="section" id="questions">
+        <div class="heading"><span class="num">07</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Для устного обсуждения или письменной работы без компьютера.</p></div></div>
+        <ol class="questions">
+          <li>Что называют циклическим алгоритмом?</li>
+          <li>Для чего используются циклы в Scratch?</li>
+          <li>Что такое тело цикла?</li>
+          <li>В какой категории находится блок «повторить»?</li>
+          <li>Как задать количество повторений в Scratch?</li>
+          <li>Какие команды используют для движения и поворота исполнителя?</li>
+          <li>Для чего нужно расширение «Перо»?</li>
+          <li>Сколько повторений требуется для рисования квадрата?</li>
+          <li>На какой угол поворачивается исполнитель при рисовании квадрата?</li>
+          <li>Почему для рисования равностороннего треугольника используют поворот на 120°?</li>
+          <li>Как сократить программу рисования прямоугольника с помощью цикла?</li>
+          <li>Как проверить и исправить ошибки в циклической программе?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>Фигурная мастерская · Информатика, 5 класс · Циклические алгоритмы (2/4) · Практическая работа № 13 · HTML + CSS, без JavaScript.</footer>
+  </div>
+</body>
+</html>
