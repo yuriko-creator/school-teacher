@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 5 класс. Циклические алгоритмы, часть 1 из 4: понятие цикла, тело цикла, блоки «повторить» и «всегда» в Scratch, задачи и 12 вопросов.">
+  <title>ЦиклоЛаб — Циклические алгоритмы · 5 класс · 1/4</title>
+  <style>
+    :root{--ink:#172a38;--muted:#60717b;--cream:#fffaf0;--paper:#fff;--line:#e4e6e2;--blue:#2768dc;--orange:#f1a116;--navy:#14385a;--mint:#def6e9;--lav:#eee5ff;--pink:#fff0dd;--shadow:0 12px 30px #2137500d}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#f2f6f7;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.16}p{margin-bottom:13px}
+    a{color:#155cbd}a:focus-visible,summary:focus-visible{outline:3px solid #e59b22;outline-offset:3px}
+    code{background:#e8f0ff;color:#194faf;border-radius:6px;padding:3px 6px;font:700 .94em Consolas,"Liberation Mono",monospace}
+    .skip{position:absolute;top:-100px;left:8px;z-index:20;background:#fff;padding:10px 12px}.skip:focus{top:8px}
+    .shell{width:min(1120px,calc(100% - 28px));margin:auto;padding:17px 0 42px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:27px;background:#173f6e;color:#fff;box-shadow:0 24px 48px #204a7533}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 83% 18%,#6ca3ff66 0 10%,transparent 34%),radial-gradient(circle at 8% 93%,#3ee5ca30 0 12%,transparent 36%),linear-gradient(130deg,#1b558d,#152f56)}
+    .hero-inner{display:grid;grid-template-columns:1.07fr .93fr;gap:25px;align-items:center;padding:45px 43px 40px}
+    .eyebrow{display:inline-block;border:1px solid #ffffff5d;border-radius:22px;padding:7px 12px;color:#ffe5a2;letter-spacing:.07em;font-size:12px;font-weight:900;margin-bottom:20px}
+    .hero h1{font-size:clamp(48px,6.6vw,82px);letter-spacing:-.06em;line-height:.98;margin:0 0 20px;font-weight:950}
+    .hero h1 span{display:block;color:#ffcb60}.hero p{max-width:510px;font-size:17px;color:#e4f2ff}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-pills b{padding:7px 11px;background:#ffffff1a;border:1px solid #ffffff38;border-radius:40px;font-size:12px}
+    .hero-card{background:#fffaf2;border:7px solid #ffcc6d;border-radius:22px;padding:19px;color:#1c3750;transform:rotate(3deg);box-shadow:15px 17px 0 #09213d66;position:relative}
+    .hero-card::after{content:"4 ×";position:absolute;right:-11px;top:-22px;background:#ffdd7d;border:4px solid white;color:#5a3b15;border-radius:50%;width:67px;height:67px;display:grid;place-items:center;transform:rotate(10deg);font-size:24px;font-weight:950}
+    .hero-card .mini{font-size:12px;font-weight:950;letter-spacing:.1em;color:#6c7485}.hero-card h2{margin:7px 0 16px;font-size:23px}
+    .mini-block{font-size:15px;font-weight:850;padding:10px 13px;border-radius:9px;color:white;margin-top:6px;max-width:100%}.mini-block.event{background:#ffbf26;color:#453514}.mini-block.control{background:#eb9a0b}.mini-block.motion{background:#4386eb;margin-left:19px;font-size:13px}.mini-block.end{background:#eb9a0b;padding:6px 12px;width:60px}
+    .hero-card .result{font-size:12px;color:#526777;font-weight:750;margin:15px 0 0}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}.nav a{font-size:13px;font-weight:800;text-decoration:none;padding:8px 12px;border:1px solid #d5e0e6;border-radius:25px;background:#fff;color:#325a77}.nav a:hover{background:#e4f1ff}
+    .section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 35px;margin-top:19px;box-shadow:var(--shadow);scroll-margin-top:15px}
+    .section-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}.number{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:14px;font-weight:950;background:#ddebff;color:#2156b4}
+    .section h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.028em;margin:3px 0 5px}.sub{color:var(--muted);font-size:14px;margin:0}.lead{font-size:18px}
+    .grid2,.grid3{display:grid;gap:13px;margin:17px 0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tile{min-width:0;padding:19px;border:1px solid #dfe6e9;border-radius:15px;background:#f6faff}.tile:nth-child(3n+2){background:#fff8e9}.tile:nth-child(3n+3){background:#f1faf5}
+    .tile .emoji{font-size:27px;display:block;margin-bottom:7px}.tile h3{margin:0 0 7px;font-size:18px}.tile p{font-size:14px;color:#526473;margin:0}
+    .note{border-left:5px solid #3684d8;background:#edf5ff;border-radius:0 10px 10px 0;padding:14px 18px;margin:19px 0}.note.yellow{background:#fff5da;border-color:#e4ac30}.note.green{background:#e9f8f0;border-color:#299579}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin:20px 0}
+    .algorithm{background:#f9fbfd;border:1px solid #dbe5ed;border-radius:15px;padding:18px;min-width:0}.algorithm h3{margin:0 0 6px}.label{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.07em;padding:5px 9px;border-radius:7px;background:#e6eeff;color:#2d5a9c;margin-bottom:10px}
+    .instructions{display:grid;gap:7px;margin:15px 0 0}.instruction{padding:8px 11px;border-radius:9px;background:#e8efff;color:#2757a4;font-weight:800;font-size:14px}.instruction:nth-child(even){background:#f0e5ff;color:#7049a7}
+    .scratch-stack{max-width:420px;display:grid;align-content:start;margin:15px 0;gap:4px}
+    .scratch{display:block;color:white;font-size:15px;font-weight:800;line-height:1.35;padding:12px 14px;border-radius:10px;box-shadow:inset 0 -3px 0 #0002;position:relative}
+    .scratch.event{background:#ffbc26;color:#453813}.scratch.control{background:#f0a019}.scratch.motion{background:#4389ea}.scratch.turn{background:#4389ea}.bubble{display:inline-block;background:#fff;color:#65471c;padding:1px 9px;border-radius:25px;font-weight:950;min-width:28px;text-align:center}
+    .loop-shell{background:#f0a019;padding:10px 10px 8px;border-radius:12px 12px 13px 13px;box-shadow:inset 0 -3px 0 #c87b0a}.loop-title{color:#fff;font-weight:900;padding:0 2px 9px}.loop-content{background:#fff9ed;padding:8px 7px 8px 15px;border-radius:7px;display:grid;gap:6px;border-left:7px solid #f0a019}.loop-content .scratch{font-size:14px}.loop-foot{height:20px;color:#fff;text-align:right;font-size:20px;line-height:16px;font-weight:900;padding-right:6px}
+    .caption{font-size:12px;color:#71838e;margin-top:8px}
+    .route{background:#f1fbff;border:1px solid #d4e4ee;border-radius:17px;padding:18px;margin:18px 0;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:20px;align-items:center}
+    .route svg{display:block;width:100%;height:auto;max-height:290px}.route .route-text h3{margin:0 0 8px;font-size:19px}.route ul{padding-left:20px;margin:8px 0}.route li{margin:4px 0;font-size:14px}
+    .source-shot{margin:15px 0;border:1px solid #dce5ed;border-radius:14px;overflow:hidden;background:#e8f0f9}.source-shot img{display:block;width:100%;height:auto;min-height:120px;max-height:480px;object-fit:contain;color:#24415b;text-align:center}.source-shot figcaption{font-size:12px;color:#5f7480;background:#f7fbff;padding:11px 15px}
+    .compare-table{overflow-x:auto;border:1px solid #dce6ef;border-radius:12px;margin:17px 0}table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e4ecf1;vertical-align:top}th{background:#245d96;color:#fff}tr:nth-child(even) td{background:#f6faff}tr:last-child td{border-bottom:0}
+    .tag{font-size:11px;font-weight:950;letter-spacing:.05em;padding:5px 9px;border-radius:6px;background:#fff0d6;color:#805009;display:inline-block;margin-bottom:10px}
+    .exercise{border:1px solid #dee5ea;border-radius:14px;padding:18px;background:#fafcfd;margin:15px 0}.exercise h3{font-size:19px;margin:0 0 8px}.exercise p{font-size:15px}
+    .task-list{padding-left:21px;margin:12px 0}.task-list li{padding:5px 0;font-size:15px}
+    details{background:#fff;border:1px solid #dae5e8;border-radius:10px;padding:10px 13px;margin-top:12px}summary{cursor:pointer;font-size:14px;font-weight:850;color:#255caf}details p{font-size:14px;margin:10px 0 0}
+    .questions{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0}.questions li{counter-increment:q;position:relative;padding:13px 13px 13px 54px;border:1px solid #dee6e8;border-radius:11px;min-height:75px;background:#f7fbff;font-size:14px}.questions li::before{content:counter(q,decimal-leading-zero);position:absolute;top:12px;left:11px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#d9eaff;color:#2459a0;font-size:12px;font-weight:950}
+    footer{font-size:12px;color:#72818b;text-align:center;padding:22px 4px 0}
+    @media(max-width:930px){.hero-inner{grid-template-columns:1fr;padding:35px 28px}.hero-card{width:min(100%,520px);transform:none}.route{grid-template-columns:1fr}.route svg{max-width:420px;margin:auto}}
+    @media(max-width:670px){.shell{width:calc(100% - 20px);padding-top:10px}.hero{border-radius:18px}.hero-inner{padding:29px 19px}.hero h1{font-size:clamp(45px,10vw,62px)}.section{padding:22px 17px;margin-top:14px;border-radius:16px}.section h2{font-size:25px}.section-head{gap:9px}.number{flex-basis:36px;height:36px}.grid2,.grid3,.split,.questions{grid-template-columns:1fr}.hero-card{padding:16px}.route{padding:13px}}
+    @media(max-width:370px){.hero-inner{padding:25px 14px}.section{padding:20px 12px}.hero-card h2{font-size:20px}.hero h1{font-size:44px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:#fff}.shell{width:100%;padding:0}.hero,.section{box-shadow:none}.nav{display:none}.section{break-inside:avoid}.source-shot img{max-height:220px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="shell">
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">ИНФОРМАТИКА · 5 КЛАСС · ЧАСТЬ 1 ИЗ 4</span>
+          <h1>ЦИКЛО<span>ЛАБ!</span></h1>
+          <p>Лаборатория повторений в Scratch. Узнаем, как одна короткая команда может заменить длинную цепочку одинаковых действий.</p>
+          <div class="hero-pills"><b>🔁 Циклы</b><b>🧩 Блоки Scratch</b><b>🟧 Управление</b><b>🧠 Теория</b></div>
+        </div>
+        <div class="hero-card" aria-label="Условная схема алгоритма с циклом">
+          <div class="mini">КАРТОЧКА ЛАБОРАТОРИИ № 01</div>
+          <h2>Одна программа — четыре повтора</h2>
+          <div class="mini-block event">⚑ когда флаг нажат</div>
+          <div class="mini-block control">↻ повторить (4)</div>
+          <div class="mini-block motion">→ идти 100 шагов</div>
+          <div class="mini-block motion">↪ повернуть на 90°</div>
+          <div class="mini-block end">↻</div>
+          <p class="result">Схематичное изображение команд, а не снимок интерфейса Scratch.</p>
+        </div>
+      </div>
+    </header>
+    <nav class="nav" aria-label="Разделы урока">
+      <a href="#recap">01 · Вспомним</a><a href="#theory">02 · Что такое цикл?</a>
+      <a href="#structure">03 · Как устроен?</a><a href="#scratch">04 · Scratch</a>
+      <a href="#square">05 · Квадрат</a><a href="#tasks">06 · Задания</a>
+      <a href="#questions">07 · 12 вопросов</a>
+    </nav>
+    <main id="lesson">
+      <section class="section" id="recap">
+        <div class="section-head"><span class="number">01</span><div><h2>Наш предыдущий маршрут</h2><p class="sub">Мы уже знакомы с линейными алгоритмами.</p></div></div>
+        <p class="lead">На прошлых уроках Кот в Scratch выполнял команды <strong>по очереди</strong>: сначала двигался, затем поворачивал, затем снова двигался. Это <strong>линейный алгоритм</strong>.</p>
+        <div class="grid3">
+          <div class="tile"><span class="emoji">▶️</span><h3>Есть начало</h3><p>Программа запускается по событию, например при нажатии на зелёный флаг.</p></div>
+          <div class="tile"><span class="emoji">➡️</span><h3>Команды по порядку</h3><p>Одна инструкция выполняется после другой.</p></div>
+          <div class="tile"><span class="emoji">🧩</span><h3>Каждая команда записана</h3><p>Если действия одинаковые, в линейной записи их приходится повторять.</p></div>
+        </div>
+        <div class="note yellow"><strong>Новая задача:</strong> Кот должен обойти квадрат. Для этого одну и ту же пару команд нужно выполнить четыре раза. Как сократить запись? Поможет цикл.</div>
+      </section>
+
+      <section class="section" id="theory">
+        <div class="section-head"><span class="number">02</span><div><h2>Что такое циклический алгоритм?</h2><p class="sub">Повторение — важная конструкция программирования.</p></div></div>
+        <p class="lead"><strong>Циклический алгоритм</strong> — алгоритм, в котором определённые действия выполняются многократно. <strong>Цикл</strong> — конструкция, которая организует это повторение.</p>
+        <div class="grid3">
+          <div class="tile"><span class="emoji">🏀</span><h3>Тренировка</h3><p>Подбросить мяч пять раз. Действие повторяется заданное количество раз.</p></div>
+          <div class="tile"><span class="emoji">🏃</span><h3>Зарядка</h3><p>Выполнить десять приседаний, повторяя одинаковое движение.</p></div>
+          <div class="tile"><span class="emoji">🚥</span><h3>Мигающий сигнал</h3><p>Сигнал включается и выключается снова и снова, пока он работает.</p></div>
+        </div>
+        <div class="note green"><strong>Зачем нужны циклы?</strong> Они позволяют сделать алгоритм короче, понятнее и удобнее для изменения. Вместо десяти одинаковых строк можно написать одну команду повторения.</div>
+      </section>
+
+      <section class="section" id="structure">
+        <div class="section-head"><span class="number">03</span><div><h2>Из чего состоит цикл?</h2><p class="sub">Запомним три главные части.</p></div></div>
+        <div class="grid3">
+          <div class="tile"><span class="emoji">🔁</span><h3>Команда повторения</h3><p>Сообщает исполнителю, что действия нужно выполнить несколько раз.</p></div>
+          <div class="tile"><span class="emoji">🔢</span><h3>Количество повторений</h3><p>Показывает, сколько раз нужно выполнить тело цикла, если число задано.</p></div>
+          <div class="tile"><span class="emoji">📦</span><h3>Тело цикла</h3><p>Одна команда или группа команд, которые повторяются.</p></div>
+        </div>
+        <div class="split">
+          <div class="algorithm">
+            <span class="label">СПОСОБ А · ЛИНЕЙНЫЙ</span>
+            <h3>8 записанных команд</h3>
+            <div class="instructions" aria-label="Восемь команд линейного алгоритма">
+              <div class="instruction">1. Идти 100 шагов</div><div class="instruction">2. Повернуть направо на 90°</div>
+              <div class="instruction">3. Идти 100 шагов</div><div class="instruction">4. Повернуть направо на 90°</div>
+              <div class="instruction">5. Идти 100 шагов</div><div class="instruction">6. Повернуть направо на 90°</div>
+              <div class="instruction">7. Идти 100 шагов</div><div class="instruction">8. Повернуть направо на 90°</div>
+            </div>
+          </div>
+          <div class="algorithm">
+            <span class="label">СПОСОБ Б · ЦИКЛИЧЕСКИЙ</span>
+            <h3>1 цикл и 2 команды внутри</h3>
+            <div class="scratch-stack" aria-label="Команда повторить четыре раза содержит движение и поворот">
+              <div class="scratch event">⚑ когда флаг нажат</div>
+              <div class="loop-shell"><div class="loop-title">повторить <span class="bubble">4</span></div>
+                <div class="loop-content"><div class="scratch motion">идти <span class="bubble">100</span> шагов</div><div class="scratch turn">повернуть ↻ на <span class="bubble">90</span> градусов</div></div><div class="loop-foot">↻</div>
+              </div>
+            </div>
+            <p class="caption">Это учебная стилизация блоков Scratch. Оранжевый — управление, синий — движение.</p>
+            <p><strong>Тело цикла:</strong> идти и повернуть. <strong>Количество повторений:</strong> четыре.</p>
+          </div>
+        </div>
+        <div class="note"><strong>Запомни:</strong> если цикл повторяется 4 раза и содержит 2 команды, то каждая команда выполнится 4 раза, а всего будет <strong>8 выполнений команд</strong>.</div>
+      </section>
+
+      <section class="section" id="scratch">
+        <div class="section-head"><span class="number">04</span><div><h2>Два блока повторения в Scratch</h2><p class="sub">Оба находятся в оранжевой категории «Управление».</p></div></div>
+        <div class="grid2">
+          <div class="algorithm">
+            <span class="tag">ПОВТОРЕНИЕ С ЧИСЛОМ</span>
+            <h3>Блок «повторить»</h3>
+            <div class="scratch-stack"><div class="loop-shell"><div class="loop-title">повторить <span class="bubble">5</span></div><div class="loop-content"><div class="scratch motion">идти <span class="bubble">20</span> шагов</div></div><div class="loop-foot">↻</div></div></div>
+            <p>Тело цикла выполнится <strong>ровно 5 раз</strong>. Затем программа перейдёт к следующей команде, если она есть.</p>
+            <div class="note green">Кот пройдёт 20 + 20 + 20 + 20 + 20 = <strong>100 шагов</strong>.</div>
+          </div>
+          <div class="algorithm">
+            <span class="tag">НЕПРЕРЫВНОЕ ПОВТОРЕНИЕ</span>
+            <h3>Блок «всегда»</h3>
+            <div class="scratch-stack"><div class="loop-shell"><div class="loop-title">всегда</div><div class="loop-content"><div class="scratch motion">идти <span class="bubble">10</span> шагов</div><div class="scratch control">ждать <span class="bubble">1</span> секунду</div></div><div class="loop-foot">↻</div></div></div>
+            <p>Команды повторяются <strong>пока выполняется сценарий</strong>. Остановить выполнение можно красной кнопкой остановки Scratch.</p>
+            <div class="note yellow">У блока «всегда» нет заданного числа повторений. Для него не нужно считать конец цикла заранее.</div>
+          </div>
+        </div>
+        <div class="note"><strong>Подсказка:</strong> «повторить 5» — закончится после пятого раза. «Всегда» — будет продолжаться до остановки сценария. Сегодня мы знакомимся с их смыслом; собирать собственные проекты будем на следующих уроках.</div>
+        <figure class="source-shot">
+          <img src="img-1.png" loading="lazy" alt="Скриншот Scratch 3.0: слева категории блоков, посередине область программ, справа сцена с персонажем">
+          <figcaption><strong>Реальный интерфейс Scratch 3.0.</strong> Слева выбирают категорию блоков, в центре собирают программу, справа наблюдают результат. Скриншот: SergioFLS / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Scratch_3.0_editor.png" target="_blank" rel="noopener noreferrer">страница изображения</a>. Для загрузки скриншота требуется Интернет.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="square">
+        <div class="section-head"><span class="number">05</span><div><h2>Демонстрация: Кот обходит квадрат</h2><p class="sub">Один и тот же маршрут — но запись программы короче.</p></div></div>
+        <div class="route">
+          <div class="route-text">
+            <h3>Маршрут состоит из 4 сторон</h3>
+            <ul><li>Идти 100 шагов.</li><li>Повернуть направо на 90°.</li><li>Повторить пару команд 4 раза.</li></ul>
+            <p>Кот пройдёт <strong>400 шагов</strong> и суммарно повернётся на <strong>360°</strong>, вернувшись в исходную точку и исходное направление.</p>
+            <p class="caption">На схеме показан путь исполнителя. В обычном Scratch само движение спрайта не оставляет линию на сцене.</p>
+          </div>
+          <svg viewBox="0 0 440 310" role="img" aria-label="Схема маршрута квадрата: старт в левом верхнем углу, движение вправо, вниз, влево и вверх, по 100 шагов на каждой стороне">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2872d5"/></marker></defs>
+            <rect x="12" y="12" width="416" height="286" rx="20" fill="#ffffff" stroke="#d7e8f7" stroke-width="2"/>
+            <path d="M105 67H327V246H105Z" fill="#e9f4ff" stroke="#c5def8" stroke-width="2" stroke-dasharray="7 7"/>
+            <path d="M105 67H315" fill="none" stroke="#2872d5" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <path d="M327 67V234" fill="none" stroke="#2872d5" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <path d="M327 246H117" fill="none" stroke="#2872d5" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <path d="M105 246V79" fill="none" stroke="#2872d5" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <circle cx="105" cy="67" r="11" fill="#f2a629" stroke="#fff" stroke-width="4"/>
+            <rect x="18" y="27" width="75" height="28" rx="9" fill="#ffdfa0"/><text x="56" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#614316">СТАРТ</text>
+            <text x="220" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#2a66b5">100 шагов</text>
+            <text x="345" y="160" font-size="13" font-weight="800" fill="#2a66b5">100</text>
+            <text x="220" y="270" text-anchor="middle" font-size="14" font-weight="800" fill="#2a66b5">100 шагов</text>
+            <text x="55" y="160" font-size="13" font-weight="800" fill="#2a66b5">100</text>
+            <text x="220" y="164" text-anchor="middle" font-size="20" font-weight="900" fill="#37618e">4 × 90°</text>
+          </svg>
+        </div>
+        <div class="note yellow"><strong>Эксперимент учителя:</strong> если заменить число повторений с 4 на 3, Кот пройдёт три стороны и не вернётся в начальную точку. Сначала предсказываем, затем проверяем.</div>
+      </section>
+
+      <section class="section" id="tasks">
+        <div class="section-head"><span class="number">06</span><div><h2>Проверим себя</h2><p class="sub">Три задания по конспекту. Можно решить устно или записать в тетрадь.</p></div></div>
+        <div class="exercise">
+          <span class="tag">ЗАДАНИЕ 1 · НАЙДИ ПОВТОРЕНИЕ</span>
+          <h3>В каких ситуациях есть повторяющиеся действия?</h3>
+          <ol class="task-list"><li>Ученик пять раз подбрасывает мяч.</li><li>Художник рисует четыре одинаковых квадрата.</li><li>Человек открывает дверь, входит в комнату и закрывает дверь.</li><li>Мигающий сигнал снова и снова включается и выключается.</li></ol>
+          <details><summary>Посмотреть разбор</summary><p>Повторение есть в ситуациях <strong>1, 2 и 4</strong>. В ситуации 3 перечислены разные последовательные действия без явно заданного повторения.</p></details>
+        </div>
+        <div class="exercise">
+          <span class="tag">ЗАДАНИЕ 2 · ПОСЧИТАЙ</span>
+          <h3>Сколько раз выполняются команды?</h3>
+          <ol class="task-list"><li>«Повторить 5», внутри — «идти 20 шагов». Сколько раз Кот пойдёт и сколько шагов пройдёт всего?</li><li>«Повторить 3», внутри — две команды. Сколько всего выполнений команд?</li><li>«Повторить 4», внутри — «повернуть направо на 90°». На какой суммарный угол повернётся исполнитель?</li></ol>
+          <details><summary>Показать ответы с объяснением</summary><p><strong>1:</strong> 5 раз по 20 шагов = 100 шагов. <strong>2:</strong> 3 × 2 = 6 выполнений команд. <strong>3:</strong> 4 × 90° = 360° (один полный оборот).</p></details>
+        </div>
+        <div class="exercise">
+          <span class="tag">ЗАДАНИЕ 3 · СОКРАТИ АЛГОРИТМ</span>
+          <h3>Замени длинную запись одним циклом</h3>
+          <div class="instructions" aria-label="Четыре повторения одинаковых двух команд"><div class="instruction">Идти 50 шагов → повернуть направо на 90°</div><div class="instruction">Идти 50 шагов → повернуть направо на 90°</div><div class="instruction">Идти 50 шагов → повернуть направо на 90°</div><div class="instruction">Идти 50 шагов → повернуть направо на 90°</div></div>
+          <details><summary>Показать сокращённую запись</summary><p><strong>Повторить 4 раза:</strong> (1) идти 50 шагов; (2) повернуть направо на 90°. Эти две команды составляют тело цикла.</p></details>
+        </div>
+        <div class="note green"><strong>Вывод урока:</strong> цикл помогает организовать повторяющиеся действия без многократной записи одних и тех же команд. На следующем занятии начнём собирать такие программы в Scratch самостоятельно.</div>
+        <p><strong>Домашнее задание:</strong> придумай три примера циклов из повседневной жизни. Для одного из них запиши тело цикла и число повторений.</p>
+      </section>
+
+      <!-- Последний учебный раздел. Ровно 12 вопросов. -->
+      <section class="section" id="questions">
+        <div class="section-head"><span class="number">07</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Ответь устно или письменно. Эти вопросы подходят и для работы без компьютера.</p></div></div>
+        <ol class="questions">
+          <li>Что называют циклическим алгоритмом?</li>
+          <li>Что такое цикл?</li>
+          <li>Какие действия называют повторяющимися?</li>
+          <li>Что такое тело цикла?</li>
+          <li>Чем циклический алгоритм отличается от линейного?</li>
+          <li>Для чего используются циклы?</li>
+          <li>Что означает команда «повторить 5 раз»?</li>
+          <li>Как определить количество выполнений команд внутри цикла?</li>
+          <li>В какой категории Scratch находятся блоки управления циклами?</li>
+          <li>Для чего предназначен блок «повторить»?</li>
+          <li>Чем блок «всегда» отличается от блока «повторить»?</li>
+          <li>Почему использование циклов упрощает создание программ?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>ЦиклоЛаб · Информатика, 5 класс · «Циклические алгоритмы», часть 1/4 · HTML и CSS, без JavaScript.</footer>
+  </div>
+</body>
+</html>

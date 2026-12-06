@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 8 класс: основы программирования на Scratch, часть 1/4. Интерфейс, спрайты, события, блоки, первая программа и 12 вопросов.">
+  <title>КОД: СТАРТ — Основы Scratch · 8 класс · 1/4</title>
+  <style>
+    :root{--bg:#f4f6fb;--paper:#fff;--ink:#17243a;--muted:#60718b;--navy:#121d39;--blue:#4168ed;--mint:#c9fa68;--lav:#eae7ff;--line:#dce4ef;--shadow:0 12px 30px #1d37600d}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.16}p{margin-bottom:13px}
+    a{color:#315bd3}a:focus-visible,summary:focus-visible{outline:3px solid #ecb13e;outline-offset:3px}
+    code{font:700 .93em Consolas,"Liberation Mono",monospace;background:#edf0ff;color:#364f9d;border-radius:5px;padding:3px 6px}
+    .skip{position:absolute;top:-100px;left:8px;z-index:10;background:#fff;padding:9px 12px}.skip:focus{top:8px}
+    .shell{width:min(1110px,calc(100% - 24px));margin:auto;padding:13px 0 42px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#fff;background:var(--navy);box-shadow:0 22px 50px #192a5660}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 4%,#7d79ed60,transparent 36%),radial-gradient(circle at 20% 98%,#277eb455,transparent 45%),linear-gradient(125deg,#18294e,#101629)}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center;padding:44px 39px}
+    .eyebrow{display:inline-block;padding:7px 12px;border:1px solid #bac8f15a;border-radius:40px;color:var(--mint);font-size:12px;letter-spacing:.08em;font-weight:900;margin-bottom:19px}
+    .hero h1{font-size:clamp(48px,6.4vw,82px);line-height:1.01;letter-spacing:-.06em;margin-bottom:18px;font-weight:950}
+    .hero h1 span{display:block;color:var(--mint)}
+    .hero p{font-size:17px;color:#d9e3fa;max-width:520px}
+    .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.pills b{padding:7px 11px;background:#ffffff14;border:1px solid #ffffff36;border-radius:7px;font-size:12px}
+    .ide{border:1px solid #8a9ab8;background:#eff3ff;border-radius:14px;color:#253657;padding:11px;transform:rotate(2deg);box-shadow:12px 15px 0 #0005;min-width:0}
+    .ide-bar{display:flex;align-items:center;gap:6px;border-bottom:1px solid #ced8eb;padding:4px 5px 10px;font-size:11px;font-weight:900}.dot{width:9px;height:9px;border-radius:50%;background:#ff8177}.dot:nth-child(2){background:#ffc75a}.dot:nth-child(3){background:#6eca93}.ide-bar strong{margin-left:7px}
+    .ide-body{display:grid;grid-template-columns:1fr .75fr;gap:9px;padding-top:10px}
+    .ide-canvas{background:#fff;border:1px solid #d5def1;border-radius:8px;padding:10px;display:grid;align-content:center;gap:6px;min-height:210px}
+    .ide-stage{display:grid;place-items:center;background:linear-gradient(150deg,#f5f2ff,#d8eefa);border:1px dashed #a7bddd;border-radius:8px;min-height:210px;text-align:center;padding:12px}
+    .ide-stage strong{font-size:51px;line-height:1}.ide-stage small{font-weight:850;font-size:11px;color:#576b93}
+    .block{color:white;display:block;padding:9px 11px;border-radius:8px;font-size:13px;font-weight:850;box-shadow:inset 0 -3px #0002}
+    .event{background:#e8ad16;color:#3b3215}.motion{background:#4a8ee9}.looks{background:#9865dc}.extra{background:#6aaec5}
+    .ide-foot{font-size:11px;font-weight:900;color:#566887;margin-top:10px;letter-spacing:.07em}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.nav a{text-decoration:none;border:1px solid var(--line);background:#fff;color:#3c5173;border-radius:22px;padding:8px 11px;font-weight:850;font-size:13px}
+    .nav a:hover{background:#e9f2ff}
+    .section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:29px 33px;margin-top:18px;box-shadow:var(--shadow);scroll-margin-top:12px}
+    .heading{display:flex;gap:12px;align-items:flex-start;margin-bottom:19px}.num{flex:0 0 42px;height:42px;border-radius:12px;background:#e6eeff;color:#315fd2;display:grid;place-items:center;font-size:14px;font-weight:950}
+    .section h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin:3px 0 5px}.sub{color:var(--muted);font-size:14px;margin:0}.lead{font-size:17px}
+    .grid2,.grid3,.grid4{display:grid;gap:12px;margin:16px 0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .tile{min-width:0;border:1px solid #e1e6f0;background:#f8faff;border-radius:13px;padding:17px}.tile:nth-child(3n+2){background:#f7f4ff}.tile:nth-child(3n+3){background:#f2faef}.tile .emoji{font-size:25px;display:block;margin-bottom:8px}.tile h3{margin:0 0 6px;font-size:17px}.tile p{color:#536780;font-size:14px;margin:0}
+    .note{border-left:5px solid var(--blue);background:#edf3ff;border-radius:0 11px 11px 0;padding:14px 17px;margin:17px 0}.note.green{background:#f0f9dc;border-color:#94bd36}.note.warm{background:#fff3e4;border-color:#eeac4c}
+    .label{display:inline-block;padding:5px 9px;border-radius:6px;background:#e4edff;color:#315bb7;font-size:11px;letter-spacing:.08em;font-weight:950;margin-bottom:9px}
+    .photo{border:1px solid #d5deed;border-radius:12px;overflow:hidden;background:#e6ecf5;margin:17px 0}.photo img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;font-size:13px;color:#4f647d}.photo figcaption{font-size:12px;color:#5a6980;padding:11px 14px;background:#f9fbfe}
+    .area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.area{padding:13px;background:#f5f8ff;border:1px solid #dce5f3;border-radius:11px;font-size:13px}.area b{display:block;color:#2d4d89;font-size:15px;margin-bottom:4px}
+    .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}.cat{border:1px solid #dce5f0;padding:15px;border-radius:12px;background:#fbfcff}.cat h3{font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:7px}.cat i{display:inline-block;flex:0 0 15px;width:15px;height:15px;border-radius:50%;background:var(--c)}.cat p{font-size:13px;color:#5e6b7b;margin:0}
+    .concept{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}.concept .tile{height:100%}
+    .program{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start;margin:18px 0}
+    .script{padding:17px;background:#f4f7ff;border:1px solid #d7e1f4;border-radius:14px;min-width:0}.script .block{font-size:14px;margin:4px 0;max-width:100%}
+    .script .block:first-child{margin-top:0}.script small{display:block;font-size:12px;color:#67768b;margin-top:10px}
+    .value{background:#ffffff;color:#41465d;padding:2px 6px;border-radius:30px;font-weight:950;display:inline-block}
+    .stage{background:#f5f9ff;border:1px solid #d8e3f2;border-radius:14px;padding:15px;min-width:0}
+    .stage h3{font-size:17px;margin:0 0 8px}
+    .stage svg{width:100%;height:auto;display:block;background:white;border-radius:9px;border:1px solid #d8e3f2}
+    .stage p{font-size:13px;color:#576c86;margin:10px 0 0}
+    .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}.timeline div{padding:13px;border:1px solid #dce5f1;background:#f7faff;border-radius:11px;font-size:13px}.timeline b{display:block;margin-bottom:4px;color:#3658a9}
+    .exercise{background:#f9fbff;border:1px solid #dce5f0;padding:17px;border-radius:13px;margin:14px 0}.exercise h3{font-size:18px;margin:0 0 9px}.exercise ol{padding-left:22px;margin:8px 0}.exercise li{margin:5px 0;font-size:15px}
+    details{background:#fff;border:1px solid #d6e1ef;border-radius:10px;margin:13px 0 0;padding:10px 13px}summary{cursor:pointer;font-size:14px;font-weight:850;color:#365eb7}details p{font-size:14px;margin:10px 0 0}
+    .questions{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0 0}.questions li{counter-increment:q;position:relative;background:#f7faff;border:1px solid #dee5f1;border-radius:11px;padding:13px 12px 13px 53px;min-height:69px;font-size:14px}.questions li::before{content:counter(q,decimal-leading-zero);position:absolute;left:11px;top:11px;width:31px;height:31px;border-radius:8px;background:#dce8ff;color:#2f5ab6;display:grid;place-items:center;font-size:12px;font-weight:950}
+    footer{padding:23px 4px 0;text-align:center;font-size:12px;color:#78869b}
+    @media(max-width:940px){.hero-grid{grid-template-columns:1fr;padding:34px 28px}.ide{max-width:560px;transform:none}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){.shell{width:calc(100% - 18px);padding-top:9px}.hero{border-radius:17px}.hero-grid{padding:27px 19px}.hero h1{font-size:clamp(46px,10vw,62px)}.section{padding:21px 16px;margin-top:13px;border-radius:15px}.section h2{font-size:24px}.heading{gap:9px}.num{flex-basis:35px;height:35px}.grid2,.grid3,.grid4,.concept,.program,.area-grid,.questions{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.photo img{max-height:300px}}
+    @media(max-width:390px){.hero-grid{padding:24px 13px}.section{padding:19px 12px}.ide{padding:8px}.ide-canvas,.ide-stage{min-height:160px;padding:7px}.block{font-size:11px;padding:7px}.ide-stage strong{font-size:40px}.cats{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.shell{width:100%;padding:0}.hero,.section{box-shadow:none}.nav{display:none}.section{break-inside:avoid}.photo img{max-height:200px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="shell">
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">ИНФОРМАТИКА · 8 КЛАСС · ЧАСТЬ 1 ИЗ 4</span>
+          <h1>КОД:<span>СТАРТ</span></h1>
+          <p>Основы программирования на Scratch. Поймём, как алгоритм превращается в программу, из чего состоит среда и почему спрайт выполняет именно те команды, которые мы ему задаём.</p>
+          <div class="pills"><b>Алгоритмы</b><b>Среда Scratch</b><b>События</b><b>Разбор программ</b></div>
+        </div>
+        <div class="ide" aria-label="Условная схема программы и сцены Scratch">
+          <div class="ide-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><strong>SCRATCH · ПЕРВАЯ ПРОГРАММА</strong></div>
+          <div class="ide-body">
+            <div class="ide-canvas">
+              <span class="block event">⚑ Когда флаг нажат</span>
+              <span class="block motion">Перейти в x: 0 y: 0</span>
+              <span class="block looks">Сказать «Привет!»</span>
+              <span class="block motion">Идти 60 шагов</span>
+            </div>
+            <div class="ide-stage"><strong>🐈</strong><small>СЦЕНА
+РЕЗУЛЬТАТ</small></div>
+          </div>
+          <div class="ide-foot">КОД → ВЫПОЛНЕНИЕ → РЕЗУЛЬТАТ</div>
+        </div>
+      </div>
+    </header>
+    <nav class="nav" aria-label="Разделы урока">
+      <a href="#terms">Понятия</a><a href="#interface">Интерфейс</a><a href="#categories">Категории</a>
+      <a href="#events">События</a><a href="#program">Первая программа</a><a href="#tasks">Задания</a><a href="#questions">12 вопросов</a>
+    </nav>
+    <main id="lesson">
+      <section class="section" id="terms">
+        <div class="heading"><span class="num">01</span><div><h2>От алгоритма к программе</h2><p class="sub">Вспоминаем алгоритм и знакомимся с языком программирования.</p></div></div>
+        <p class="lead">Алгоритм описывает <strong>порядок действий</strong>. Чтобы компьютер мог выполнять эти действия, алгоритм записывают на языке программирования.</p>
+        <div class="grid3">
+          <article class="tile"><span class="emoji">🧠</span><h3>Алгоритм</h3><p>Понятная исполнителю последовательность точных команд для решения задачи.</p></article>
+          <article class="tile"><span class="emoji">⌨️</span><h3>Программа</h3><p>Алгоритм, записанный на языке программирования и предназначенный для выполнения компьютером.</p></article>
+          <article class="tile"><span class="emoji">🧩</span><h3>Программирование</h3><p>Процесс создания, проверки и изменения компьютерных программ.</p></article>
+        </div>
+        <div class="note"><strong>Язык программирования</strong> — формальный язык для записи программ. Например, Python и JavaScript используют текстовые инструкции, а в Scratch программа собирается из графических блоков.</div>
+        <div class="grid2">
+          <div class="tile"><h3>Текстовое программирование</h3><p>Команды записываются с помощью специальных слов и символов языка.</p></div>
+          <div class="tile"><h3>Визуальное программирование</h3><p>Команды представлены блоками, которые соединяют друг с другом в нужном порядке.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="interface">
+        <div class="heading"><span class="num">02</span><div><h2>Знакомимся со средой Scratch</h2><p class="sub">Проекты, спрайты, сцена и рабочие области.</p></div></div>
+        <p><strong>Scratch</strong> — среда визуального программирования. В ней создают анимации, простые игры и интерактивные истории. Проект объединяет персонажей, сцену, их изображения, звуки и программы.</p>
+        <figure class="photo">
+          <img src="img-1.png" loading="lazy" alt="Скриншот Scratch 3.0: слева палитра блоков, в центре область программирования, справа сцена с динозавром и список спрайтов">
+          <figcaption>Реальный интерфейс Scratch 3.0. Слева показаны категории и блоки, в центре — сценарий, справа — сцена и список спрайтов. Скриншот: <a href="https://commons.wikimedia.org/wiki/File:Scratch_3.0_editor.png" target="_blank" rel="noopener noreferrer">SergioFLS / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>; изображение не изменено. Для загрузки нужен Интернет.</figcaption>
+        </figure>
+        <div class="area-grid">
+          <div class="area"><b>1 · Палитра блоков</b>Слева находятся категории и готовые команды.</div>
+          <div class="area"><b>2 · Область кода</b>В центре соединяют блоки в сценарии.</div>
+          <div class="area"><b>3 · Сцена</b>Справа отображается выполнение программы.</div>
+          <div class="area"><b>4 · Список спрайтов</b>Позволяет выбирать персонажей и управлять ими.</div>
+          <div class="area"><b>5 · Вкладки</b>«Код», «Костюмы», «Звуки» — разные способы работы с объектом.</div>
+          <div class="area"><b>6 · Управление</b>Зелёный флаг запускает соответствующие сценарии, красная кнопка останавливает проект.</div>
+        </div>
+        <div class="note green"><strong>Спрайт</strong> — программируемый объект проекта. <strong>Сцена</strong> — место, где видно результат. <strong>Скрипт (сценарий)</strong> — соединённая последовательность блоков команд.</div>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="heading"><span class="num">03</span><div><h2>Восемь категорий блоков</h2><p class="sub">Цвет помогает находить нужные команды.</p></div></div>
+        <div class="cats">
+          <div class="cat"><h3><i style="--c:#4c97ff"></i> Движение</h3><p>Перемещение, направление и поворот спрайта.</p></div>
+          <div class="cat"><h3><i style="--c:#9966ff"></i> Внешний вид</h3><p>Сообщения, костюмы и видимость объекта.</p></div>
+          <div class="cat"><h3><i style="--c:#cf63cf"></i> Звук</h3><p>Воспроизведение и настройка звуков.</p></div>
+          <div class="cat"><h3><i style="--c:#ffbf00"></i> События</h3><p>Запуск сценария по флагу, клавише или щелчку.</p></div>
+          <div class="cat"><h3><i style="--c:#ffab19"></i> Управление</h3><p>Ожидание, повторение и выполнение условий.</p></div>
+          <div class="cat"><h3><i style="--c:#5cb1d6"></i> Сенсоры</h3><p>Информация о касаниях, мыши и других событиях среды.</p></div>
+          <div class="cat"><h3><i style="--c:#59c059"></i> Операторы</h3><p>Вычисления, сравнения и логические выражения.</p></div>
+          <div class="cat"><h3><i style="--c:#ff8c1a"></i> Переменные</h3><p>Хранение и изменение данных программы.</p></div>
+        </div>
+        <div class="note warm"><strong>Сегодня не нужно запоминать все команды.</strong> Достаточно понимать назначение категорий и находить блоки для простого сценария. Циклы, условия и переменные разберём подробнее позже.</div>
+      </section>
+
+      <section class="section" id="events">
+        <div class="heading"><span class="num">04</span><div><h2>Сценарии, события и параметры</h2><p class="sub">Почему программа запускается и как управлять результатом?</p></div></div>
+        <div class="grid3">
+          <div class="tile"><span class="emoji">🚩</span><h3>Событие</h3><p>Условие запуска сценария: нажат флаг, клавиша или сам спрайт.</p></div>
+          <div class="tile"><span class="emoji">🧱</span><h3>Сценарий</h3><p>Соединённые команды, которые выполняются после запуска.</p></div>
+          <div class="tile"><span class="emoji">🔢</span><h3>Параметр</h3><p>Число или значение внутри команды: шаги, угол, секунды, текст.</p></div>
+        </div>
+        <p>Например, команда <code>идти 60 шагов</code> отличается от <code>идти 100 шагов</code> только параметром. Но результат перемещения будет другим.</p>
+        <div class="note"><strong>Главный принцип:</strong> компьютер не угадывает наши намерения. Он выполняет команды, которые действительно записаны в сценарии, с указанными значениями параметров.</div>
+      </section>
+
+      <section class="section" id="program">
+        <div class="heading"><span class="num">05</span><div><h2>Разбираем первую программу Кота</h2><p class="sub">Демонстрация учителя: читаем готовый сценарий и предсказываем результат.</p></div></div>
+        <div class="program">
+          <div class="script">
+            <span class="label">СЦЕНАРИЙ ДЛЯ SCRATCH</span>
+            <div class="block event">🚩 когда зелёный флаг нажат</div>
+            <div class="block motion">перейти в x: <span class="value">0</span> y: <span class="value">0</span></div>
+            <div class="block motion">повернуться в направлении <span class="value">90°</span></div>
+            <div class="block looks">говорить «Привет! Я изучаю Scratch!» <span class="value">2</span> секунды</div>
+            <div class="block motion">идти <span class="value">60</span> шагов</div>
+            <div class="block looks">говорить «Маршрут завершён!» <span class="value">2</span> секунды</div>
+            <small>Цветные карточки — учебная стилизация блоков Scratch, не снимок самой программы.</small>
+          </div>
+          <div class="stage">
+            <h3>Координаты на сцене</h3>
+            <svg viewBox="0 0 460 288" role="img" aria-label="Система координат Scratch: старт спрайта в точке 0,0 и движение вправо на 60 шагов до точки 60,0">
+              <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e8eefb" stroke-width="1"/></pattern><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#4168ed"/></marker></defs>
+              <rect x="11" y="11" width="438" height="266" rx="8" fill="url(#grid)" stroke="#d5e0ef"/>
+              <path d="M40 143H424M230 256V31" stroke="#8aa0bf" stroke-width="2"/>
+              <path d="M230 143H290" stroke="#4168ed" stroke-width="6" stroke-linecap="round" marker-end="url(#arr)"/>
+              <circle cx="230" cy="143" r="7" fill="#0e8395" stroke="white" stroke-width="3"/>
+              <circle cx="290" cy="143" r="9" fill="#f2a941" stroke="white" stroke-width="3"/>
+              <text x="204" y="160" font-size="13" font-weight="800" fill="#34627c">(0,0)</text>
+              <text x="292" y="124" font-size="14" font-weight="900" fill="#b36d1a">(60,0)</text>
+              <text x="262" y="173" font-size="12" font-weight="800" fill="#3e60be">+60 шагов</text>
+              <text x="426" y="134" font-size="14" fill="#5b6d84">x</text>
+              <text x="240" y="39" font-size="14" fill="#5b6d84">y</text>
+              <text x="42" y="32" font-size="11" fill="#73829b">Схема, не масштаб сцены</text>
+            </svg>
+            <p>В Scratch направление <strong>90°</strong> соответствует движению вправо. От точки <strong>(0, 0)</strong> после 60 шагов спрайт окажется в <strong>(60, 0)</strong>, если другие команды не изменяют положение.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div><b>1 · Запуск</b>Нажатие зелёного флага.</div>
+          <div><b>2 · Подготовка</b>Кот оказывается в (0, 0) и смотрит вправо.</div>
+          <div><b>3 · Действие</b>Приветствие и перемещение на 60 шагов.</div>
+          <div><b>4 · Результат</b>Кот в (60, 0), произносит финальную фразу.</div>
+        </div>
+        <div class="note green"><strong>Мысленный эксперимент:</strong> поменяем только число в команде движения с 60 на 100. Тогда конечная точка станет <strong>(100, 0)</strong>. Все остальные команды останутся прежними.</div>
+      </section>
+
+      <section class="section" id="tasks">
+        <div class="heading"><span class="num">06</span><div><h2>Три задания на понимание</h2><p class="sub">На этом уроке анализируем программы, а не выполняем самостоятельную практическую работу за ПК.</p></div></div>
+        <div class="exercise">
+          <span class="label">ЗАДАНИЕ 1 · ЭЛЕМЕНТЫ СРЕДЫ</span>
+          <h3>Назови элемент Scratch по описанию</h3>
+          <ol><li>Область, где видно результат выполнения программы.</li><li>Объект, которым управляют команды.</li><li>Область с набором готовых блоков.</li><li>Последовательность соединённых команд.</li><li>Элемент, которым запускают соответствующие сценарии проекта.</li></ol>
+          <details><summary>Посмотреть ответы</summary><p>1 — сцена; 2 — спрайт; 3 — палитра блоков; 4 — скрипт (сценарий); 5 — зелёный флаг.</p></details>
+        </div>
+        <div class="exercise">
+          <span class="label">ЗАДАНИЕ 2 · ПРЕДСКАЖИ РЕЗУЛЬТАТ</span>
+          <h3>Два движения подряд</h3>
+          <p>Программа: <code>перейти в (0,0)</code> → <code>направление 90°</code> → <code>идти 50 шагов</code> → <code>идти 30 шагов</code>.</p>
+          <ol><li>В каком направлении пойдёт спрайт?</li><li>Сколько шагов пройдёт всего?</li><li>Какими будут конечные координаты?</li><li>Что изменится, если поменять местами две команды «идти»?</li></ol>
+          <details><summary>Проверить рассуждение</summary><p>Спрайт движется вправо, проходит 50 + 30 = <strong>80 шагов</strong> и оказывается в <strong>(80, 0)</strong>. При перестановке этих двух команд результат не изменится: 30 + 50 = 80.</p></details>
+        </div>
+        <div class="exercise">
+          <span class="label">ЗАДАНИЕ 3 · НАЙДИ ОШИБКУ</span>
+          <h3>Сначала приветствие — потом движение</h3>
+          <p>Задача: Кот должен сначала сказать «Привет!», а затем пройти 100 шагов. Ученик записал команды наоборот: <code>идти 100 шагов</code> → <code>говорить «Привет!» 2 секунды</code>.</p>
+          <p>Соответствует ли сценарий условию? Как исправить программу?</p>
+          <details><summary>Посмотреть исправление</summary><p>Нет, порядок нарушен. После стартового события сначала ставим блок «говорить „Привет!“ 2 секунды», затем блок «идти 100 шагов». При необходимости перед ними задаём исходное положение и направление.</p></details>
+        </div>
+        <div class="note"><strong>Итог урока:</strong> программа — это точные команды, записанные на языке программирования. В Scratch программы составляют из блоков, а события определяют, когда сценарий начинает выполняться.</div>
+        <p><strong>Домашнее задание:</strong> запиши определения слов «программа», «программирование», «спрайт», «сцена», «скрипт»; перечисли пять категорий блоков Scratch и объясни их назначение.</p>
+      </section>
+
+      <section class="section" id="questions">
+        <div class="heading"><span class="num">07</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Устно на уроке или письменно в тетради.</p></div></div>
+        <ol class="questions">
+          <li>Что называют программированием?</li>
+          <li>Что такое компьютерная программа?</li>
+          <li>Чем программа отличается от алгоритма?</li>
+          <li>Что называют языком программирования?</li>
+          <li>В чём особенность визуального программирования?</li>
+          <li>Для чего предназначена среда Scratch?</li>
+          <li>Что такое спрайт?</li>
+          <li>Какую функцию выполняет сцена Scratch?</li>
+          <li>Что называют скриптом?</li>
+          <li>Какие категории блоков используются в Scratch?</li>
+          <li>Для чего предназначены блоки событий?</li>
+          <li>Как изменение параметров команды влияет на результат работы программы?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>КОД: СТАРТ · Информатика, 8 класс · Основы программирования на Scratch (1/4) · HTML и CSS, без JavaScript.</footer>
+  </div>
+</body>
+</html>
