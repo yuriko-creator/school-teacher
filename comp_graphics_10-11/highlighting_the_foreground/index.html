@@ -1,0 +1,1400 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практическая работа по компьютерной графике для 10–11 классов: выделение переднего плана, умные ножницы и контуры в GIMP.">
+  <title>SELECT LAB — Выделение объектов в GIMP · 10–11 класс</title>
+  <style>
+    :root {
+      --bg: #10151c;
+      --panel: #19222c;
+      --panel-2: #202c37;
+      --paper: #f1f2ed;
+      --ink: #182129;
+      --muted: #9ba8b2;
+      --line: #34434f;
+      --acid: #d7fa55;
+      --cyan: #63e5d1;
+      --orange: #ff9e5b;
+      --violet: #bba3ff;
+      --white: #f5f7f2;
+      --shadow: 0 20px 48px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      overflow-wrap: break-word;
+    }
+    h1, h2, h3, p, figure { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.13; }
+    p { margin-bottom: 13px; }
+    a { color: var(--cyan); }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--acid);
+      outline-offset: 4px;
+    }
+    code, kbd {
+      padding: 2px 6px;
+      border: 1px solid #41515d;
+      border-radius: 5px;
+      background: #111920;
+      color: var(--acid);
+      font: 700 .92em Consolas, "Liberation Mono", monospace;
+    }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -100px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--acid);
+      color: var(--ink);
+    }
+    .skip:focus { top: 10px; }
+    .shell {
+      width: min(1160px, calc(100% - 28px));
+      margin: auto;
+      padding: 16px 0 48px;
+    }
+
+    /* Обложка цифровой мастерской */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid #3b4a55;
+      border-radius: 26px;
+      background: linear-gradient(122deg, #1b2731 0%, #18212a 58%, #27333b 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: .18;
+      background-image:
+        linear-gradient(90deg, transparent 96%, #82949d 97%),
+        linear-gradient(transparent 96%, #82949d 97%);
+      background-size: 25px 25px;
+      mask-image: linear-gradient(90deg, #000, transparent 78%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 32px;
+      align-items: center;
+      padding: 42px 40px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 19px;
+      color: var(--acid);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--acid);
+    }
+    .hero h1 {
+      max-width: 680px;
+      margin-bottom: 17px;
+      font-size: clamp(42px, 6vw, 76px);
+      letter-spacing: -.065em;
+      line-height: .97;
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--acid);
+    }
+    .hero-copy {
+      max-width: 620px;
+      color: #c3cdd3;
+      font-size: 16px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .hero-tags span {
+      padding: 6px 10px;
+      border: 1px solid #53616b;
+      border-radius: 5px;
+      color: #e9eeea;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .04em;
+    }
+    .hero-art {
+      position: relative;
+      min-height: 300px;
+      padding: 18px;
+      border: 1px solid #50616d;
+      border-radius: 17px;
+      background: #111922;
+    }
+    .art-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px 13px;
+      color: #aab8bf;
+      font: 800 10px/1.4 Consolas, monospace;
+      letter-spacing: .12em;
+    }
+    .art-canvas {
+      position: relative;
+      min-height: 228px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid #43515b;
+      border-radius: 10px;
+      background-color: #e8e9e4;
+      background-image:
+        linear-gradient(45deg, #cfd3ce 25%, transparent 25%),
+        linear-gradient(-45deg, #cfd3ce 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cfd3ce 75%),
+        linear-gradient(-45deg, transparent 75%, #cfd3ce 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+    }
+    .art-photo {
+      display: block;
+      width: 74%;
+      max-width: 330px;
+      height: 190px;
+      object-fit: cover;
+      border: 4px solid #f9faf5;
+      border-radius: 45% 45% 35% 35% / 52% 52% 27% 27%;
+      box-shadow: 0 10px 26px #0005;
+      clip-path: polygon(
+        50% 0, 71% 8%, 92% 21%, 100% 48%,
+        85% 74%, 80% 100%, 21% 100%, 16% 75%,
+        0 49%, 10% 20%, 31% 7%
+      );
+    }
+    .selection-outline {
+      position: absolute;
+      width: 76%;
+      max-width: 340px;
+      height: 197px;
+      border: 2px dashed #ef5f2e;
+      border-radius: 47% 45% 34% 34% / 53% 51% 29% 29%;
+      transform: rotate(-5deg);
+      pointer-events: none;
+    }
+    .anchor {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #13202a;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 0 2px #f05c37;
+    }
+    .anchor.a1 { top: 13%; left: 47%; }
+    .anchor.a2 { top: 31%; right: 14%; }
+    .anchor.a3 { bottom: 22%; right: 23%; }
+    .anchor.a4 { bottom: 15%; left: 23%; }
+    .anchor.a5 { top: 29%; left: 13%; }
+    .art-label {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: #101820;
+      color: var(--acid);
+      font: 800 10px Consolas, monospace;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0 0;
+    }
+    .nav a {
+      padding: 8px 11px;
+      border: 1px solid #33414b;
+      border-radius: 5px;
+      background: #17212a;
+      color: #d7e0e3;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .nav a:hover {
+      border-color: var(--acid);
+      color: var(--acid);
+    }
+
+    /* Карточки и блоки */
+    .section {
+      margin-top: 17px;
+      padding: 30px 32px;
+      border: 1px solid #2d3b46;
+      border-radius: 17px;
+      background: var(--panel);
+      box-shadow: 0 12px 32px #0002;
+      scroll-margin-top: 14px;
+    }
+    .section.paper {
+      border-color: #dfe3db;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .section.paper a { color: #155d5b; }
+    .section.paper code {
+      border-color: #c9d2c6;
+      background: #e6eee6;
+      color: #31544c;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+    .section-no {
+      display: grid;
+      flex: 0 0 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #5a6973;
+      border-radius: 7px;
+      color: var(--acid);
+      font: 950 12px Consolas, monospace;
+    }
+    .paper .section-no {
+      border-color: #b7c1b5;
+      color: #34665a;
+    }
+    .section h2 {
+      margin: 1px 0 5px;
+      font-size: clamp(24px, 3vw, 33px);
+      letter-spacing: -.035em;
+    }
+    .section h3 {
+      margin: 18px 0 9px;
+      font-size: 18px;
+    }
+    .muted {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .paper .muted { color: #6b7771; }
+    .lead { font-size: 18px; }
+    .grid2, .grid3, .grid4 {
+      display: grid;
+      gap: 12px;
+      margin: 17px 0;
+    }
+    .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid #354652;
+      border-radius: 10px;
+      background: #202c36;
+    }
+    .paper .card {
+      border-color: #d9dfd6;
+      background: #fff;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 7px;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      color: var(--cyan);
+      font: 900 10px Consolas, monospace;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .chip.orange { color: var(--orange); }
+    .chip.violet { color: var(--violet); }
+    .chip.green { color: #96c76e; }
+    .card h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      color: #c0cbd0;
+      font-size: 13px;
+    }
+    .paper .card p { color: #5d6964; }
+    .glyph {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border-radius: 9px;
+      background: #34434d;
+      color: var(--acid);
+      font-size: 20px;
+    }
+    .paper .glyph {
+      background: #e8eee6;
+      color: #386458;
+    }
+    .callout {
+      margin: 17px 0;
+      padding: 14px 17px;
+      border-left: 4px solid var(--acid);
+      border-radius: 0 8px 8px 0;
+      background: #26333a;
+      color: #e7ece7;
+    }
+    .callout.orange {
+      border-color: var(--orange);
+      background: #332c28;
+    }
+    .callout.cyan {
+      border-color: var(--cyan);
+      background: #1e3335;
+    }
+    .paper .callout {
+      background: #eaf0e5;
+      color: #25342e;
+    }
+    .callout strong { color: var(--acid); }
+    .paper .callout strong { color: #426d43; }
+    .paper .callout.orange { background: #f7ede3; }
+    .paper .callout.cyan { background: #e6f1ef; }
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      min-height: 40px;
+      padding: 8px 12px 8px 47px;
+      border: 1px solid #35434e;
+      border-radius: 8px;
+      background: #1c2832;
+      color: #dce3e4;
+      font-size: 13px;
+    }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 11px;
+      top: 7px;
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border-radius: 5px;
+      background: #33434b;
+      color: var(--acid);
+      font: 900 10px Consolas, monospace;
+    }
+    .paper .steps li {
+      border-color: #dce1d8;
+      background: #fff;
+      color: #27352e;
+    }
+    .paper .steps li::before {
+      background: #e6eee4;
+      color: #3c694c;
+    }
+    .tool-section { border-top: 3px solid var(--cyan); }
+    .tool-section.orange-line { border-top-color: var(--orange); }
+    .tool-section.violet-line { border-top-color: var(--violet); }
+    .tool-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, .95fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .tool-layout.reverse {
+      grid-template-columns: minmax(260px, .95fr) minmax(0, 1.05fr);
+    }
+    .tool-layout.reverse .tool-visual { order: -1; }
+    .tool-visual {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #41515b;
+      border-radius: 11px;
+      background: #0e171e;
+    }
+    .tool-visual img {
+      display: block;
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      background: #101820;
+    }
+    .tool-visual figcaption {
+      padding: 10px 12px;
+      border-top: 1px solid #35444e;
+      color: #aab8bd;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .tool-visual figcaption a { color: var(--cyan); }
+    .paper .tool-visual figcaption { background: #17232a; }
+    .mini-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+    }
+    .mini-steps span {
+      padding: 6px 9px;
+      border: 1px solid #46565f;
+      border-radius: 5px;
+      color: #dce6e2;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .mini-steps span b { color: var(--acid); }
+    .compare-wrap {
+      overflow-x: auto;
+      margin: 17px 0;
+      border: 1px solid #3a4952;
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      min-width: 670px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 13px;
+      border-bottom: 1px solid #35454f;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #293842;
+      color: var(--acid);
+      font-size: 11px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    td { color: #d2dadd; }
+    tr:last-child td { border-bottom: 0; }
+    .tag-text {
+      color: var(--cyan);
+      font-weight: 850;
+    }
+    .paper .compare-wrap { border-color: #d7ded5; }
+    .paper th {
+      background: #243d3b;
+      color: #e6f1d0;
+    }
+    .paper td {
+      border-color: #e0e5de;
+      color: #26342f;
+    }
+    .practice-card {
+      position: relative;
+      padding: 20px;
+      border: 1px solid #384853;
+      border-radius: 12px;
+      background: #1b2731;
+    }
+    .practice-card + .practice-card { margin-top: 12px; }
+    .practice-card h3 {
+      margin: 0 0 7px;
+      font-size: 19px;
+    }
+    .practice-card p {
+      color: #bfccd1;
+      font-size: 13px;
+    }
+    .practice-card .result {
+      margin-top: 13px;
+      padding: 10px 12px;
+      border: 1px dashed #596d70;
+      border-radius: 7px;
+      background: #1c3032;
+      color: #dff1e6;
+      font-size: 12px;
+    }
+    .practice-card .filename {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--acid);
+      font: 800 12px Consolas, monospace;
+    }
+    .practice-index {
+      float: right;
+      color: #677b85;
+      font: 950 28px Consolas, monospace;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 15px 0;
+    }
+    .check-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 12px;
+      border: 1px solid #d9e1d8;
+      border-radius: 8px;
+      background: #fff;
+      color: #314039;
+      font-size: 13px;
+    }
+    .check-item::before {
+      content: "✓";
+      display: grid;
+      flex: 0 0 21px;
+      height: 21px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e3f0d9;
+      color: #397044;
+      font-weight: 950;
+    }
+    .mistake-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .mistake {
+      padding: 13px 14px;
+      border: 1px solid #394852;
+      border-radius: 9px;
+      background: #202c36;
+    }
+    .mistake b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--orange);
+      font-size: 13px;
+    }
+    .mistake p {
+      margin: 0;
+      color: #c3cdd2;
+      font-size: 12px;
+    }
+    .offline {
+      padding: 17px;
+      border: 1px solid #6a5c47;
+      border-radius: 10px;
+      background: #302b25;
+    }
+    .offline h3 {
+      margin-top: 0;
+      color: #ffd59b;
+    }
+    .offline p, .offline li {
+      color: #e5d9c9;
+      font-size: 13px;
+    }
+    .sources {
+      display: grid;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    .sources a {
+      display: block;
+      padding: 11px 13px;
+      border: 1px solid #34444e;
+      border-radius: 7px;
+      background: #1a2630;
+      text-decoration: none;
+    }
+    .sources a:hover { border-color: var(--cyan); }
+    .sources strong {
+      display: block;
+      color: #eaf1ec;
+      font-size: 13px;
+    }
+    .sources small {
+      color: #9eb0b6;
+      font-size: 11px;
+    }
+    .questions {
+      margin-top: 17px;
+      padding: 30px 32px;
+      border: 1px solid #3f513b;
+      border-radius: 17px;
+      background: linear-gradient(130deg, #25372f, #1c2b30);
+    }
+    .questions .section-no {
+      border-color: #637b59;
+      color: var(--acid);
+    }
+    .question-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: question;
+    }
+    .question-list li {
+      position: relative;
+      counter-increment: question;
+      min-height: 66px;
+      padding: 12px 12px 12px 50px;
+      border: 1px solid #45564b;
+      border-radius: 8px;
+      background: #1d2b2c;
+      color: #e6eee6;
+      font-size: 13px;
+    }
+    .question-list li::before {
+      content: counter(question, decimal-leading-zero);
+      position: absolute;
+      left: 11px;
+      top: 11px;
+      display: grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 5px;
+      background: var(--acid);
+      color: #1b2820;
+      font: 950 10px Consolas, monospace;
+    }
+    .small-note {
+      color: #95a7ad;
+      font-size: 11px;
+    }
+
+    /* Практическая часть и самопроверка приведены к общей тёмной палитре. */
+    .section.paper {
+      border-color: #2d3b46;
+      background: var(--panel);
+      color: var(--white);
+    }
+    .section.paper a { color: var(--cyan); }
+    .section.paper code {
+      border-color: #41515d;
+      background: #111920;
+      color: var(--acid);
+    }
+    .paper .section-no {
+      border-color: #5a6973;
+      color: var(--acid);
+    }
+    .paper .muted { color: var(--muted); }
+    .paper .card {
+      border-color: #354652;
+      background: #202c36;
+    }
+    .paper .card p { color: #c0cbd0; }
+    .paper .glyph {
+      background: #34434d;
+      color: var(--acid);
+    }
+    .paper .callout {
+      background: #26333a;
+      color: #e7ece7;
+    }
+    .paper .callout strong { color: var(--acid); }
+    .paper .callout.orange { background: #332c28; }
+    .paper .callout.cyan { background: #1e3335; }
+    .paper .steps li {
+      border-color: #35434e;
+      background: #1c2832;
+      color: #dce3e4;
+    }
+    .paper .steps li::before {
+      background: #33434b;
+      color: var(--acid);
+    }
+    .paper .compare-wrap { border-color: #3a4952; }
+    .paper th {
+      background: #293842;
+      color: var(--acid);
+    }
+    .paper td {
+      border-color: #35454f;
+      color: #d2dadd;
+    }
+    .paper .tool-visual figcaption {
+      background: #17232a;
+      color: #aab8bd;
+    }
+    .paper .check-item {
+      border-color: #394852;
+      background: #202c36;
+      color: #dce3e4;
+    }
+    .paper .check-item::before {
+      background: #334a3a;
+      color: var(--acid);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 34px 28px;
+      }
+      .hero-art { max-width: 620px; }
+      .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tool-layout, .tool-layout.reverse { grid-template-columns: 1fr; }
+      .tool-layout.reverse .tool-visual { order: 0; }
+    }
+    @media (max-width: 650px) {
+      .shell {
+        width: calc(100% - 18px);
+        padding-top: 9px;
+      }
+      .hero { border-radius: 18px; }
+      .hero-grid {
+        padding: 25px 17px;
+        gap: 22px;
+      }
+      .hero h1 { font-size: clamp(42px, 11vw, 61px); }
+      .hero-art {
+        min-height: 260px;
+        padding: 12px;
+      }
+      .art-canvas { min-height: 205px; }
+      .section, .questions {
+        padding: 22px 16px;
+        border-radius: 14px;
+      }
+      .section-head { gap: 10px; }
+      .section-no {
+        flex-basis: 35px;
+        height: 35px;
+      }
+      .grid2, .grid3, .grid4, .check-grid, .mistake-grid, .question-list {
+        grid-template-columns: 1fr;
+      }
+      .nav { gap: 6px; }
+      .nav a {
+        font-size: 11px;
+        padding: 7px 9px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .shell {
+        width: 100%;
+        padding: 0;
+      }
+      .hero, .section, .questions { box-shadow: none; break-inside: avoid; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к материалу</a>
+  <div class="shell">
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">КОМПЬЮТЕРНАЯ ГРАФИКА · 10–11 КЛАСС · ПЗ</div>
+          <h1>SELECT <span>LAB / GIMP</span></h1>
+          <p class="hero-copy">
+            Лаборатория точного выделения. Учимся отделять объект от фона,
+            управлять границами и создавать редактируемые контуры
+            в растровом редакторе GIMP.
+          </p>
+          <div class="hero-tags">
+            <span>01 / ПЕРЕДНИЙ ПЛАН</span>
+            <span>02 / УМНЫЕ НОЖНИЦЫ</span>
+            <span>03 / КОНТУРЫ</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация выделенного объекта на прозрачной сетке">
+          <div class="art-top">
+            <span>CANVAS_01</span>
+            <span>SELECTION PREVIEW</span>
+          </div>
+          <div class="art-canvas">
+            <img class="art-photo"
+                 src="img-1.png"
+                 alt="Жёлтый цветок на зелёном фоне — пример объекта для выделения">
+            <div class="selection-outline"></div>
+            <i class="anchor a1"></i>
+            <i class="anchor a2"></i>
+            <i class="anchor a3"></i>
+            <i class="anchor a4"></i>
+            <i class="anchor a5"></i>
+            <span class="art-label">OBJECT / ISOLATED</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Навигация по сайту">
+      <a href="#idea">Принцип выделения</a>
+      <a href="#choice">Выбор инструмента</a>
+      <a href="#foreground">Передний план</a>
+      <a href="#scissors">Умные ножницы</a>
+      <a href="#paths">Контуры</a>
+      <a href="#practice">Практика</a>
+      <a href="#check">Проверка</a>
+      <a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main id="lesson">
+      <section class="section" id="idea">
+        <div class="section-head">
+          <span class="section-no">01</span>
+          <div>
+            <h2>Сначала — принцип</h2>
+            <p class="muted">Выделение отделяет нужную область изображения от остальных пикселей.</p>
+          </div>
+        </div>
+        <p class="lead">
+          Выделенная область — это часть изображения, с которой GIMP будет
+          выполнять выбранные действия. Её граница обычно отображается
+          движущейся пунктирной линией.
+        </p>
+        <div class="grid3">
+          <article class="card">
+            <div class="card-top">
+              <span class="chip">SELECT</span><span class="glyph">◌</span>
+            </div>
+            <h3>Выделенная область</h3>
+            <p>
+              Позволяет работать с выбранной частью изображения: копировать,
+              перемещать, заливать цветом или применять к ней другие операции.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="chip orange">PATH</span><span class="glyph">⌁</span>
+            </div>
+            <h3>Контур</h3>
+            <p>
+              Редактируемая линия из узлов и кривых. Контур можно уточнять,
+              сохранять и преобразовывать в выделение.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="chip violet">EDGE</span><span class="glyph">⌖</span>
+            </div>
+            <h3>Граница объекта</h3>
+            <p>
+              Линия, по которой нужно отделить предмет от фона. Чем она
+              различимее, тем проще получить точное выделение.
+            </p>
+          </article>
+        </div>
+        <div class="callout">
+          <strong>Главное различие:</strong> выделение задаёт область воздействия,
+          а контур описывает линию. Замкнутый контур можно превратить в выделение,
+          но это разные объекты.
+        </div>
+      </section>
+
+      <section class="section" id="choice">
+        <div class="section-head">
+          <span class="section-no">02</span>
+          <div>
+            <h2>Какой инструмент выбрать?</h2>
+            <p class="muted">Ориентируйся на форму объекта и контраст между объектом и фоном.</p>
+          </div>
+        </div>
+        <div class="grid3">
+          <article class="card">
+            <div class="card-top">
+              <span class="chip">TOOL 01</span><span class="glyph">✦</span>
+            </div>
+            <h3>Выделение переднего плана</h3>
+            <p>
+              Когда предмет нужно отделить от фона, а его форма или внутренние
+              детали требуют уточнения маски.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="chip orange">TOOL 02</span><span class="glyph">✂</span>
+            </div>
+            <h3>Умные ножницы</h3>
+            <p>
+              Когда граница объекта хорошо заметна по изменению цвета или
+              контраста и можно расставить контрольные точки.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="chip violet">TOOL 03</span><span class="glyph">⌁</span>
+            </div>
+            <h3>Контуры</h3>
+            <p>
+              Когда важны аккуратность и возможность вручную построить
+              плавную кривую по сложной границе.
+            </p>
+          </article>
+        </div>
+        <div class="compare-wrap" role="region" aria-label="Сравнение инструментов выделения" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Инструмент</th>
+                <th>На что опирается</th>
+                <th>Что делает пользователь</th>
+                <th>Когда особенно полезен</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag-text">Передний план</span></td>
+                <td>Цвета и области переднего плана / фона</td>
+                <td>
+                  Грубо обводит объект, затем отмечает области,
+                  которые нужно сохранить или исключить
+                </td>
+                <td>
+                  Объект заметно отличается от окружения, но контур
+                  не идеально простой
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag-text">Умные ножницы</span></td>
+                <td>Контрастные границы изображения</td>
+                <td>
+                  Ставит узлы вдоль края и проверяет, как программа
+                  ведёт линию между ними
+                </td>
+                <td>У предмета хорошо различим край на фоне</td>
+              </tr>
+              <tr>
+                <td><span class="tag-text">Контуры</span></td>
+                <td>Узлы и управляющие направляющие кривой Безье</td>
+                <td>
+                  Самостоятельно строит и редактирует линию, затем
+                  преобразует её в выделение
+                </td>
+                <td>
+                  Нужна точность на плавных изгибах и возможность
+                  править форму
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout orange">
+          <strong>Не существует одного лучшего инструмента для всех изображений.</strong>
+          На результат влияют контраст, сложность формы, размер изображения
+          и аккуратность работы.
+        </div>
+      </section>
+
+      <section class="section tool-section" id="foreground">
+        <div class="section-head">
+          <span class="section-no">03</span>
+          <div>
+            <h2>Выделение переднего плана</h2>
+            <p class="muted">Сначала приблизительная область, затем уточнение маски.</p>
+          </div>
+        </div>
+        <div class="tool-layout">
+          <div>
+            <p>
+              Инструмент помогает отделить главный объект от фона. Сначала
+              пользователь примерно обводит предмет вместе с небольшим запасом
+              фона, а затем показывает программе характерные участки переднего плана.
+            </p>
+            <ol class="steps">
+              <li>Выбери «Выделение переднего плана» в группе инструментов выделения.</li>
+              <li>Приблизительно обведи объект, захватив немного фона по краям. Замкни контур.</li>
+              <li>Нажми <kbd>Enter</kbd>, чтобы перейти к уточнению маски.</li>
+              <li>Проведи кистью по внутренним частям объекта, которые нужно сохранить.</li>
+              <li>При необходимости включи режим рисования по фону и отметь лишние участки.</li>
+              <li>Проверь предварительный просмотр и подтверди результат кнопкой «Выделить».</li>
+            </ol>
+            <div class="mini-steps">
+              <span><b>1</b> Обводка</span>
+              <span><b>2</b> Маркировка</span>
+              <span><b>3</b> Просмотр</span>
+              <span><b>4</b> Подтверждение</span>
+            </div>
+          </div>
+          <figure class="tool-visual">
+            <img src="img-2.png"
+                 loading="lazy"
+                 alt="Пример работы инструмента выделения переднего плана: мазки внутри цветка на предварительной маске">
+            <figcaption>
+              Пример из официального руководства GIMP: мазки кистью обозначают
+              области переднего плана.
+              <a href="https://docs.gimp.org/3.2/en/gimp-tool-foreground-select.html"
+                 target="_blank" rel="noopener noreferrer">Открыть инструкцию</a>.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="callout cyan">
+          <strong>Совет:</strong> делай мазки внутри объекта, чтобы не захватить фон.
+          При ошибке переключись на обозначение фона и уточни маску.
+          Очень большие изображения могут требовать заметно больше памяти
+          и времени на обработку.
+        </div>
+      </section>
+
+      <section class="section tool-section orange-line" id="scissors">
+        <div class="section-head">
+          <span class="section-no">04</span>
+          <div>
+            <h2>Выделение объекта: «Умные ножницы»</h2>
+            <p class="muted">Контрольные точки помогают программе следовать по краю.</p>
+          </div>
+        </div>
+        <div class="tool-layout reverse">
+          <div>
+            <p>
+              «Умные ножницы» ищут контрастные границы между соседними участками
+              изображения. Пользователь задаёт точки по периметру объекта,
+              а программа строит линию между ними с учётом заметных изменений цвета.
+            </p>
+            <ol class="steps">
+              <li>Выбери инструмент «Умные ножницы» (Scissors Select). В GIMP 3.2 используется клавиша <kbd>I</kbd>.</li>
+              <li>Последовательно устанавливай контрольные точки вдоль границы предмета.</li>
+              <li>Ставь точки чаще на участках со сложной формой и реже на плавных ровных участках.</li>
+              <li>Замкни контур, щёлкнув по начальной точке, или заверши его клавишей <kbd>Enter</kbd>.</li>
+              <li>Проверь линию и при необходимости передвинь точки или добавь новые.</li>
+              <li>Щёлкни внутри контура или нажми <kbd>Enter</kbd>, чтобы получить выделение.</li>
+            </ol>
+            <div class="mini-steps">
+              <span><b>1</b> Узлы</span>
+              <span><b>2</b> Автограница</span>
+              <span><b>3</b> Замыкание</span>
+              <span><b>4</b> Выделение</span>
+            </div>
+          </div>
+          <figure class="tool-visual">
+            <img src="img-3.png"
+                 loading="lazy"
+                 alt="Объект на фотографии с контрольными точками и линией выделения, созданными умными ножницами">
+            <figcaption>
+              Пример из официального руководства GIMP: контрольные точки вдоль края объекта.
+              <a href="https://docs.gimp.org/3.2/en/gimp-tool-iscissors.html"
+                 target="_blank" rel="noopener noreferrer">Открыть инструкцию</a>.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="callout orange">
+          <strong>Ограничение:</strong> если цвет объекта почти не отличается от фона,
+          «Умные ножницы» могут неверно определить край. Добавь контрольные точки
+          и внимательно проверь результат.
+        </div>
+      </section>
+
+      <section class="section tool-section violet-line" id="paths">
+        <div class="section-head">
+          <span class="section-no">05</span>
+          <div>
+            <h2>Контуры</h2>
+            <p class="muted">Ручное построение кривой Безье с узлами и направляющими.</p>
+          </div>
+        </div>
+        <div class="tool-layout">
+          <div>
+            <p>
+              Инструмент «Контуры» создаёт редактируемую линию. Её форма
+              определяется узловыми точками и управляющими направляющими.
+              В отличие от «Умных ножниц», контур не ищет границу автоматически —
+              пользователь сам задаёт её форму.
+            </p>
+            <ol class="steps">
+              <li>Выбери инструмент «Контуры» (Paths); клавиша быстрого доступа — <kbd>B</kbd>.</li>
+              <li>Щёлкай по границе объекта, чтобы поставить узлы на прямых участках.</li>
+              <li>На закруглениях протягивай мышь от узла, создавая управляющие направляющие.</li>
+              <li>Замкни контур, вернувшись к начальной узловой точке.</li>
+              <li>Перемести узлы или направляющие, чтобы выровнять кривую по границе предмета.</li>
+              <li>В диалоге контуров выбери преобразование контура в выделение.</li>
+            </ol>
+            <div class="mini-steps">
+              <span><b>1</b> Узлы</span>
+              <span><b>2</b> Направляющие</span>
+              <span><b>3</b> Замыкание</span>
+              <span><b>4</b> В выделение</span>
+            </div>
+          </div>
+          <figure class="tool-visual">
+            <img src="img-4.png"
+                 loading="lazy"
+                 alt="Схема кривой Безье с узловыми точками и управляющими направляющими">
+            <figcaption>
+              Схема кривой Безье из официального руководства GIMP:
+              направляющие управляют изгибом сегмента.
+              <a href="https://docs.gimp.org/3.2/en/gimp-tool-path.html"
+                 target="_blank" rel="noopener noreferrer">Открыть инструкцию</a>.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="callout">
+          <strong>Запомни:</strong> узел задаёт точку на контуре, а управляющие
+          направляющие определяют направление и характер изгиба кривой.
+          После завершения контур можно оставить для дальнейшего редактирования
+          или преобразовать в выделение.
+        </div>
+      </section>
+
+      <section class="section paper" id="practice">
+        <div class="section-head">
+          <span class="section-no">06</span>
+          <div>
+            <h2>Практическая работа</h2>
+            <p class="muted">Проект «Точное выделение объектов» · три инструмента — три результата.</p>
+          </div>
+        </div>
+        <p class="lead">
+          Твоя задача — выполнить три упражнения на разных изображениях,
+          получить аккуратные выделения и сохранить каждый рабочий файл
+          в формате XCF.
+        </p>
+        <div class="callout">
+          <strong>Подготовка:</strong> создай папку для работы. Используй три
+          изображения, выданные учителем. Подбирай их по назначению инструмента:
+          объект с различимым передним планом, объект с контрастным краем
+          и предмет с плавными изгибами.
+        </div>
+
+        <article class="practice-card">
+          <span class="practice-index">01</span>
+          <span class="chip green">Задание 1 / Передний план</span>
+          <h3>Отдели объект от фона</h3>
+          <p>
+            Открой первое изображение, приблизительно обведи объект,
+            обозначь его внутренние области кистью, проверь маску
+            и подтверди выделение.
+          </p>
+          <ol class="steps">
+            <li>Выбери инструмент «Выделение переднего плана».</li>
+            <li>Создай приблизительную замкнутую обводку.</li>
+            <li>Нанеси мазки внутри предмета, который нужно сохранить.</li>
+            <li>Уточни участки фона и проверь предварительный просмотр.</li>
+            <li>Подтверди выделение и проверь его границы.</li>
+          </ol>
+          <div class="result">
+            <strong>Ожидаемый результат:</strong> объект выделен отдельно
+            от большей части фона, граница проходит по его внешнему контуру.
+          </div>
+          <span class="filename">Фамилия_1_ПереднийПлан.xcf</span>
+        </article>
+
+        <article class="practice-card">
+          <span class="practice-index">02</span>
+          <span class="chip orange">Задание 2 / Умные ножницы</span>
+          <h3>Построй выделение по контрастным краям</h3>
+          <p>
+            Открой второе изображение. Выбери предмет, границы которого
+            хорошо заметны на фоне. Поставь контрольные точки, замкни линию
+            и проверь её точность.
+          </p>
+          <ol class="steps">
+            <li>Выбери инструмент «Умные ножницы».</li>
+            <li>Расставь точки по периметру объекта.</li>
+            <li>Добавь узлы на сложных участках, если линия отклоняется.</li>
+            <li>Замкни контур и преобразуй его в выделение.</li>
+            <li>Проверь, не захвачены ли лишние части фона.</li>
+          </ol>
+          <div class="result">
+            <strong>Ожидаемый результат:</strong> объект выделен с учётом его
+            видимых границ, без значительных захватов фона.
+          </div>
+          <span class="filename">Фамилия_2_УмныеНожницы.xcf</span>
+        </article>
+
+        <article class="practice-card">
+          <span class="practice-index">03</span>
+          <span class="chip violet">Задание 3 / Контуры</span>
+          <h3>Создай точный редактируемый контур</h3>
+          <p>
+            Открой третье изображение с предметом, имеющим плавные или сложные
+            очертания. Построй линию по внешней границе, используя узлы
+            и управляющие направляющие.
+          </p>
+          <ol class="steps">
+            <li>Выбери инструмент «Контуры».</li>
+            <li>Расставь узлы на прямых участках и в характерных точках формы.</li>
+            <li>На закруглениях создай управляющие направляющие.</li>
+            <li>Замкни контур и отредактируй его форму.</li>
+            <li>Преобразуй контур в выделение и проверь границу.</li>
+          </ol>
+          <div class="result">
+            <strong>Ожидаемый результат:</strong> создан аккуратный замкнутый
+            контур, сохранённый в диалоге контуров, и выделение по этому контуру.
+          </div>
+          <span class="filename">Фамилия_3_Контуры.xcf</span>
+        </article>
+
+        <div class="callout cyan">
+          <strong>Дополнительное задание:</strong> сравни три результата,
+          оцени точность границ и определи, какой инструмент оказался удобнее
+          на каждом из изображений. Объясни свой выбор.
+        </div>
+      </section>
+
+      <section class="section paper" id="check">
+        <div class="section-head">
+          <span class="section-no">07</span>
+          <div>
+            <h2>Самопроверка и типичные ошибки</h2>
+            <p class="muted">Прежде чем сдавать работу, проверь каждый файл.</p>
+          </div>
+        </div>
+        <div class="check-grid">
+          <div class="check-item">Для каждого изображения выбран подходящий инструмент.</div>
+          <div class="check-item">В выделение не попали значительные участки фона.</div>
+          <div class="check-item">Умные ножницы имеют замкнутую и проверенную границу.</div>
+          <div class="check-item">Контур замкнут, а узлы и направляющие отредактированы.</div>
+          <div class="check-item">Контур преобразован в выделение только после завершения редактирования.</div>
+          <div class="check-item">Все три проекта сохранены в формате XCF и названы по образцу.</div>
+        </div>
+        <h3>Что часто идёт не так</h3>
+        <div class="mistake-grid">
+          <div class="mistake">
+            <b>Контур не замкнут</b>
+            <p>Вернись к начальной точке и замкни линию. Незамкнутый контур не ограничивает нужную область полностью.</p>
+          </div>
+          <div class="mistake">
+            <b>Слишком мало контрольных точек</b>
+            <p>Добавь точки на изгибах и местах, где линия отходит от края объекта.</p>
+          </div>
+          <div class="mistake">
+            <b>В маску попал фон</b>
+            <p>Переключись на обозначение фона и проведи кистью по лишнему участку.</p>
+          </div>
+          <div class="mistake">
+            <b>Кривая выглядит угловатой</b>
+            <p>Используй управляющие направляющие на закруглениях и исправь положение узлов.</p>
+          </div>
+          <div class="mistake">
+            <b>Выделение не совпадает с контуром</b>
+            <p>Убедись, что преобразуешь именно замкнутый контур и не изменяешь случайно активную область.</p>
+          </div>
+          <div class="mistake">
+            <b>Слишком тяжёлое изображение</b>
+            <p>Для упражнения возьми файл умеренного размера, сохранив достаточную чёткость границ.</p>
+          </div>
+        </div>
+        <div class="callout orange">
+          <strong>Критерии оценки:</strong> правильный выбор инструмента,
+          точность границы, грамотное редактирование, получение выделения
+          из контура и сохранение трёх файлов XCF.
+        </div>
+      </section>
+
+      <section class="section" id="offline">
+        <div class="section-head">
+          <span class="section-no">08</span>
+          <div>
+            <h2>Если работаешь без компьютера</h2>
+            <p class="muted">Альтернативное задание для закрепления материала.</p>
+          </div>
+        </div>
+        <div class="offline">
+          <h3>Задание в тетради</h3>
+          <p>
+            Письменно ответь на двенадцать вопросов в конце сайта. В ответах
+            на вопросы о выборе инструмента приводи краткое объяснение,
+            опираясь на особенности объекта и фона.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="section-head">
+          <span class="section-no">09</span>
+          <div>
+            <h2>Материалы для справки</h2>
+            <p class="muted">Иллюстрации и инструкции взяты из официального руководства GIMP 3.2.</p>
+          </div>
+        </div>
+        <div class="sources">
+          <a href="https://docs.gimp.org/3.2/en/gimp-tool-foreground-select.html"
+             target="_blank" rel="noopener noreferrer">
+            <strong>Foreground Select — выделение переднего плана</strong>
+            <small>Порядок создания грубой обводки, уточнения маски и подтверждения выделения.</small>
+          </a>
+          <a href="https://docs.gimp.org/3.2/en/gimp-tool-iscissors.html"
+             target="_blank" rel="noopener noreferrer">
+            <strong>Scissors Select — умные ножницы</strong>
+            <small>Создание контрольных точек, автоматическое следование по контрастной границе и замыкание выделения.</small>
+          </a>
+          <a href="https://docs.gimp.org/3.2/en/gimp-tool-path.html"
+             target="_blank" rel="noopener noreferrer">
+            <strong>Paths — контуры</strong>
+            <small>Узлы, управляющие направляющие, кривые Безье и преобразование контура в выделение.</small>
+          </a>
+          <a href="https://docs.gimp.org/3.2/en/gimp-tutorial-quickie-separate.html"
+             target="_blank" rel="noopener noreferrer">
+            <strong>Separating an Object From Its Background</strong>
+            <small>Сравнение способов отделения объекта от фона в GIMP.</small>
+          </a>
+        </div>
+        <p class="small-note">
+          Названия и расположение команд могут немного различаться в зависимости
+          от версии и языка интерфейса GIMP. Внешние иллюстрации загружаются
+          из документации при наличии подключения к Интернету.
+        </p>
+      </section>
+
+      <!-- Итоговый раздел сайта. Ровно 12 вопросов. -->
+      <section class="questions" id="questions">
+        <div class="section-head">
+          <span class="section-no">12×</span>
+          <div>
+            <h2>12 вопросов для закрепления</h2>
+            <p class="muted">Ответь устно или письменно в тетради.</p>
+          </div>
+        </div>
+        <ol class="question-list">
+          <li>Для чего используется выделение в графическом редакторе GIMP?</li>
+          <li>Как обычно отображается граница выделенной области?</li>
+          <li>Для чего предназначен инструмент «Выделение переднего плана»?</li>
+          <li>Какие действия выполняются после первоначального обведения объекта инструментом «Выделение переднего плана»?</li>
+          <li>В каких случаях удобно использовать «Умные ножницы»?</li>
+          <li>На какие особенности изображения ориентируются «Умные ножницы»?</li>
+          <li>Что такое контрольные точки при работе с умными ножницами?</li>
+          <li>Для чего предназначен инструмент «Контуры»?</li>
+          <li>Что называют узловыми точками контура?</li>
+          <li>Для чего используются управляющие направляющие?</li>
+          <li>Чем отличается контур от выделенной области?</li>
+          <li>Какой инструмент лучше выбрать для точного выделения объекта со сложными плавными границами? Обоснуй ответ.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

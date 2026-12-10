@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 6 класс. Практическая работа №6: системы объектов, состав и структура системы, вставка и оформление изображений, обтекание текстом, WordArt и Fontwork.">
+  <title>Системная карта — Системы объектов · 6 класс · ПЗ № 6</title>
+  <style>
+    :root{
+      --bg:#f2f3ec;--paper:#fffefa;--ink:#263331;--muted:#65736d;
+      --forest:#244840;--forest2:#35685a;--leaf:#b7d68b;--lime:#e2edb8;
+      --orange:#e9a45a;--peach:#f8e5d2;--blue:#dceaf0;--line:#dce4da;
+      --shadow:0 12px 30px rgba(35,68,58,.075)
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}h1,h2,h3{line-height:1.18}p{margin-bottom:13px}
+    a{color:#226f62}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d98b38;outline-offset:3px}
+    code{font:700 .93em Consolas,"Liberation Mono",monospace;background:#e8f1e5;color:#315c45;border-radius:5px;padding:3px 6px}
+    .skip{position:absolute;top:-100px;left:8px;z-index:10;background:#fff;padding:9px 13px}.skip:focus{top:8px}
+    .wrap{width:min(1120px,calc(100% - 26px));margin:auto;padding:15px 0 42px}
+
+    /* Обложка в стиле экологической карты / системной схемы. */
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;background:var(--forest);color:#fff;box-shadow:0 20px 42px rgba(30,68,57,.25)}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(90deg,transparent 96%,#fff 97%),linear-gradient(transparent 96%,#fff 97%);background-size:30px 30px}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 16%,#c5df8670,transparent 32%),radial-gradient(circle at 10% 95%,#e9a45a30,transparent 34%)}
+    .hero-inner{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;padding:43px 40px}
+    .eyebrow{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:7px 12px;color:#e3f1bd;font-size:12px;letter-spacing:.08em;font-weight:900;margin-bottom:18px}
+    .hero h1{font-size:clamp(44px,5.8vw,76px);letter-spacing:-.055em;line-height:.99;margin:0 0 19px;font-weight:950}
+    .hero h1 em{font-style:normal;color:var(--leaf)}
+    .hero p{max-width:520px;color:#e3eee5;font-size:17px}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}.pills span{padding:7px 10px;border:1px solid #ffffff4c;border-radius:30px;background:#ffffff12;font-size:12px;font-weight:850}
+    .hero-map{min-width:0;position:relative;padding:15px;border:1px solid #ffffff55;border-radius:17px;background:#ffffff10;box-shadow:10px 13px 0 #102b2666;transform:rotate(1.5deg)}
+    .map-head{display:flex;justify-content:space-between;gap:10px;color:#e4efda;font-weight:900;font-size:11px;letter-spacing:.1em;padding:2px 2px 10px}
+    .map-canvas{background:#f7f7eb;border-radius:11px;padding:8px}
+    .map-canvas svg{display:block;width:100%;height:auto}
+    .map-foot{padding:10px 2px 0;color:#d8e9dc;font-weight:800;font-size:11px;text-align:center;letter-spacing:.06em}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}
+    .nav a{padding:8px 11px;border:1px solid #d8e2d9;border-radius:24px;background:#fff;color:#315d51;text-decoration:none;font-size:13px;font-weight:850}
+    .nav a:hover{background:#e7f1dc}
+
+    /* Общие учебные блоки. */
+    .section{margin-top:19px;padding:30px 34px;background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);scroll-margin-top:14px}
+    .heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+    .num{flex:0 0 41px;height:41px;border-radius:12px;display:grid;place-items:center;background:#e3efd2;color:#315b45;font-size:14px;font-weight:950}
+    .section h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;margin:2px 0 5px}
+    .sub{font-size:14px;color:var(--muted);margin:0}.lead{font-size:17px}
+    .grid2,.grid3,.grid4{display:grid;gap:12px;margin:17px 0}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .tile{min-width:0;padding:17px;border:1px solid #dfe7dc;border-radius:13px;background:#f5faf2}
+    .tile:nth-child(3n+2){background:#fff6e9}.tile:nth-child(3n+3){background:#eff6f8}
+    .tile .emoji{display:block;font-size:26px;margin-bottom:7px}.tile h3{font-size:17px;margin:0 0 6px}.tile p{font-size:14px;color:#5a6e65;margin:0}
+    .note{padding:14px 18px;border-left:5px solid var(--forest2);border-radius:0 11px 11px 0;background:#edf5e4;margin:17px 0}
+    .note.warm{background:#fff2e2;border-color:var(--orange)}.note.blue{background:#edf5f7;border-color:#6d9ca5}
+    .label{display:inline-block;padding:5px 9px;border-radius:6px;background:#e8efd9;color:#45623e;font-size:11px;font-weight:950;letter-spacing:.07em;margin-bottom:10px}
+    .steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:8px;margin:15px 0}
+    .steps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;background:#fafbf7;border:1px solid #e2e8df;border-radius:10px;font-size:15px}
+    .steps li::before{content:counter(s);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:8px;background:#e1edd2;color:#385c43;display:grid;place-items:center;font-size:12px;font-weight:950}
+    .steps[start="4"]{counter-reset:s 3}.steps[start="6"]{counter-reset:s 5}
+
+    /* Схемы системы, состава и структуры. */
+    .system-figure{margin:18px 0;padding:15px;border:1px solid #dce7db;border-radius:15px;background:#f8fbf5}
+    .system-figure svg{display:block;width:100%;height:auto;max-height:340px}
+    .system-figure figcaption{font-size:12px;color:#617269;margin-top:8px}
+    .system-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0}
+    .system-card{padding:17px;border:1px solid #dfe7dc;border-radius:13px;background:#f8faf4}
+    .system-card h3{font-size:18px;margin:0 0 8px}.system-card p{font-size:14px;margin:0;color:#566c62}
+    .list-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.list-chips span{background:#fff;border:1px solid #dce5d8;padding:6px 9px;border-radius:20px;font-size:12px;font-weight:800;color:#42624d}
+    .types-table{width:100%;border-collapse:collapse;min-width:520px;font-size:14px}
+    .table-wrap{overflow-x:auto;border:1px solid #dce5db;border-radius:12px;margin:15px 0}
+    .types-table th,.types-table td{padding:11px 13px;border-bottom:1px solid #e3e9e1;text-align:left;vertical-align:top}
+    .types-table th{background:#31594d;color:#fff}.types-table tr:nth-child(even) td{background:#f6faf3}.types-table tr:last-child td{border-bottom:0}
+
+    /* Реальные изображения и образец документа. */
+    .photo{margin:17px 0;border:1px solid #dce5dd;border-radius:14px;overflow:hidden;background:#edf1eb}
+    .photo img{display:block;width:100%;height:auto;max-height:450px;object-fit:contain;color:#3b5b4c;font-size:13px}
+    .photo figcaption{padding:11px 14px;background:#fff;font-size:12px;color:#64736b}
+    .screenshot{margin:17px 0;border:1px solid #dce5dd;border-radius:14px;overflow:hidden;background:#e9efec}
+    .screenshot img{display:block;width:100%;height:auto;max-height:450px;object-fit:contain;color:#3b5b4c;font-size:13px}
+    .screenshot figcaption{padding:11px 14px;background:#fff;font-size:12px;color:#64736b}
+    .document-demo{margin:18px 0;padding:14px;background:#e9eee7;border:1px solid #d5dfd5;border-radius:15px}
+    .doc-toolbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:2px 3px 11px;color:#50665c;font-size:11px;font-weight:900;letter-spacing:.05em}
+    .doc-page{max-width:760px;margin:auto;background:#fff;border:1px solid #d8ddd8;box-shadow:0 7px 17px #304e371c;padding:24px 26px;min-height:260px}
+    .doc-title{font-weight:950;font-size:22px;text-align:center;color:#315d4a;margin-bottom:15px;letter-spacing:.02em}
+    .doc-image{float:right;width:37%;margin:3px 0 12px 17px;border:1px solid #dce3dc;padding:4px;background:#fff}
+    .doc-image img{display:block;width:100%;height:auto}
+    .doc-page p{font-size:13px;line-height:1.6;color:#485a52;text-align:justify}
+    .doc-page::after{content:"";display:block;clear:both}
+    .doc-caption{font-size:11px!important;text-align:center!important;color:#607267!important;margin-top:5px}
+    .art-sample{margin:16px 0;padding:19px 12px;text-align:center;border-radius:13px;background:linear-gradient(110deg,#e9f2dc,#fff2de 55%,#d9edf0);border:1px solid #d9e5d4}
+    .art-sample strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,4vw,45px);letter-spacing:.08em;color:#315b47;text-shadow:2px 2px 0 #d0ddac,-1px -1px 0 #fff}
+    .art-sample small{display:block;margin-top:5px;font-size:11px;letter-spacing:.14em;color:#6b806d;font-weight:900}
+    .paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+    .path{border:1px solid #dfe6dd;border-radius:12px;padding:14px;background:#f8faf6}.path b{display:block;margin-bottom:7px;color:#315c4b}.path p{font-size:14px;margin:0;color:#53675c}
+    .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+    .check{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid #dce6d9;border-radius:10px;background:#f8faf6;font-size:14px;cursor:pointer}
+    .check input{width:17px;height:17px;flex:0 0 auto;margin:3px 0 0;accent-color:#477d5b}
+    .check:has(input:checked){background:#e7f3df;border-color:#b8d2a8}
+    details{padding:11px 13px;margin:12px 0 0;border:1px solid #dce6dc;background:#f9fbf7;border-radius:10px}
+    summary{cursor:pointer;color:#37644d;font-weight:850;font-size:14px}details p{font-size:14px;margin:10px 0 0}
+    .questions{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0 0}
+    .questions li{counter-increment:q;position:relative;min-height:72px;padding:12px 12px 12px 53px;border:1px solid #dce6da;border-radius:10px;background:#f8faf5;font-size:14px}
+    .questions li::before{content:counter(q,decimal-leading-zero);position:absolute;left:10px;top:11px;width:31px;height:31px;display:grid;place-items:center;border-radius:8px;background:#e0edd3;color:#3c6146;font-size:12px;font-weight:950}
+    footer{text-align:center;padding:23px 4px 0;color:#77847a;font-size:12px}
+
+    @media(max-width:930px){.hero-inner{grid-template-columns:1fr;padding:34px 28px}.hero-map{max-width:590px;transform:none}}
+    @media(max-width:680px){
+      .wrap{width:calc(100% - 18px);padding-top:9px}.hero{border-radius:18px}.hero-inner{padding:27px 18px}.hero h1{font-size:clamp(42px,9vw,59px)}
+      .section{padding:22px 16px;margin-top:14px;border-radius:16px}.section h2{font-size:24px}.heading{gap:9px}.num{flex-basis:35px;height:35px}
+      .grid2,.grid3,.grid4,.system-pair,.paths,.checklist,.questions{grid-template-columns:1fr}
+      .doc-page{padding:18px 15px}.doc-image{width:40%;margin-left:11px}
+    }
+    @media(max-width:390px){.hero-inner{padding:24px 13px}.section{padding:19px 12px}.hero-map{padding:9px}.doc-image{float:none;width:100%;max-width:260px;margin:8px auto 12px}.doc-page p{text-align:left}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:#fff}.wrap{width:100%;padding:0}.hero,.section{box-shadow:none}.nav{display:none}.section{break-inside:avoid}.photo img,.screenshot img{max-height:220px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">ИНФОРМАТИКА · 6 КЛАСС · ПРАКТИЧЕСКАЯ РАБОТА № 6</span>
+          <h1>СИСТЕМНАЯ <em>КАРТА</em></h1>
+          <p>Системы объектов и графические возможности текстового процессора. Исследуем, из чего состоит школа, как связаны её элементы и как показать это в красиво оформленном документе.</p>
+          <div class="pills"><span>🌿 Состав системы</span><span>🔗 Структура и связи</span><span>🖼️ Рисунки в документе</span></div>
+        </div>
+        <div class="hero-map" aria-label="Схема школы как системы объектов">
+          <div class="map-head"><span>СИСТЕМА / ШКОЛА</span><span>01 — 06</span></div>
+          <div class="map-canvas">
+            <svg viewBox="0 0 480 300" role="img" aria-label="В центре находится школа, с ней связаны ученики, учителя, кабинеты, библиотека и оборудование">
+              <g fill="none" stroke="#9eb69e" stroke-width="3" stroke-linecap="round">
+                <path d="M240 144L104 65M240 144L376 65M240 144L92 230M240 144L390 230M240 144V35M240 144V265"/>
+              </g>
+              <rect x="173" y="112" width="134" height="65" rx="15" fill="#315d4d"/>
+              <text x="240" y="140" fill="#fff" font-size="17" text-anchor="middle" font-weight="900">ШКОЛА</text>
+              <text x="240" y="159" fill="#e2edb8" font-size="10" text-anchor="middle" font-weight="800">ЕДИНАЯ СИСТЕМА</text>
+              <g font-size="12" text-anchor="middle" font-weight="850" fill="#30483d">
+                <rect x="37" y="35" width="134" height="54" rx="12" fill="#e4efcf" stroke="#b8cea0"/><text x="104" y="57">Ученики</text><text x="104" y="73" font-size="10" fill="#657b68">люди</text>
+                <rect x="309" y="35" width="134" height="54" rx="12" fill="#f8e5d4" stroke="#e6c4a2"/><text x="376" y="57">Учителя</text><text x="376" y="73" font-size="10" fill="#88715d">люди</text>
+                <rect x="25" y="205" width="134" height="54" rx="12" fill="#e2eff2" stroke="#b9d2d7"/><text x="92" y="227">Кабинеты</text><text x="92" y="243" font-size="10" fill="#5c7880">помещения</text>
+                <rect x="323" y="205" width="134" height="54" rx="12" fill="#eee7fa" stroke="#cfc0e7"/><text x="390" y="227">Библиотека</text><text x="390" y="243" font-size="10" fill="#79678d">подразделение</text>
+                <rect x="179" y="9" width="122" height="52" rx="12" fill="#f6edc9" stroke="#e3d59c"/><text x="240" y="31">Администрация</text><text x="240" y="47" font-size="10" fill="#84794c">люди</text>
+                <rect x="173" y="241" width="134" height="52" rx="12" fill="#dff1df" stroke="#b4d3b3"/><text x="240" y="263">Оборудование</text><text x="240" y="279" font-size="10" fill="#5d7b5c">ресурсы</text>
+              </g>
+              <g fill="#e6a45c" stroke="#fff" stroke-width="3"><circle cx="240" cy="144" r="7"/></g>
+            </svg>
+          </div>
+          <div class="map-foot">ЭЛЕМЕНТЫ + СВЯЗИ = СИСТЕМА</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Содержание урока">
+      <a href="#system">Системы</a><a href="#composition">Состав и структура</a><a href="#types">Виды систем</a>
+      <a href="#graphics">Графика в документе</a><a href="#practice1">ПЗ 1</a><a href="#practice2">ПЗ 2</a>
+      <a href="#practice3">ПЗ 3</a><a href="#check">Проверка</a><a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main id="lesson">
+      <section class="section" id="system">
+        <div class="heading"><span class="num">01</span><div><h2>Что такое система объектов?</h2><p class="sub">Смотрим на объект как на единое целое, состоящее из частей.</p></div></div>
+        <p class="lead"><strong>Система</strong> — сложный объект, который рассматривают с учётом составляющих его частей и взаимодействия между ними.</p>
+        <div class="grid3">
+          <article class="tile"><span class="emoji">🧩</span><h3>Компоненты</h3><p>Отдельные объекты, входящие в состав системы: люди, предметы, помещения и другие элементы.</p></article>
+          <article class="tile"><span class="emoji">🔗</span><h3>Связи</h3><p>Взаимодействие между компонентами: кто с кем связан и как части влияют друг на друга.</p></article>
+          <article class="tile"><span class="emoji">🏫</span><h3>Единое целое</h3><p>Все компоненты вместе обеспечивают работу системы и выполнение её общей задачи.</p></article>
+        </div>
+        <div class="note"><strong>Системный подход</strong> — способ изучения объекта, при котором рассматривают его составные части, связи между ними и их взаимное влияние.</div>
+        <h3>Пример: школа — это система</h3>
+        <p>В школе есть ученики, учителя, администрация, кабинеты, библиотека, столовая и оборудование. Но школа — не просто список этих объектов. Важно, как они взаимодействуют.</p>
+        <div class="system-figure">
+          <svg viewBox="0 0 720 320" role="img" aria-label="Подробная схема системы школа: центральный блок школа соединён с компонентами и направлениями взаимодействия">
+            <defs><marker id="sysArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6d9682"/></marker></defs>
+            <rect x="245" y="112" width="230" height="92" rx="18" fill="#315d4d"/>
+            <text x="360" y="151" fill="#fff" font-size="26" font-weight="900" text-anchor="middle">ШКОЛА</text>
+            <text x="360" y="178" fill="#e0edc7" font-size="14" font-weight="750" text-anchor="middle">система объектов</text>
+            <g stroke="#80a18b" stroke-width="3" fill="none" marker-end="url(#sysArrow)">
+              <path d="M245 137L134 66"/><path d="M475 137L586 66"/><path d="M245 181L134 251"/><path d="M475 181L586 251"/><path d="M360 112V52"/><path d="M360 204V265"/>
+            </g>
+            <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="800">
+              <rect x="25" y="27" width="150" height="60" rx="12" fill="#e5f0d7" stroke="#b9cea8"/><text x="100" y="52" font-size="18" fill="#315944">Ученики</text><text x="100" y="70" font-size="11" fill="#667c68">получают знания</text>
+              <rect x="545" y="27" width="150" height="60" rx="12" fill="#f9e6d5" stroke="#e6c7a8"/><text x="620" y="52" font-size="18" fill="#76533a">Учителя</text><text x="620" y="70" font-size="11" fill="#8a735d">организуют обучение</text>
+              <rect x="25" y="226" width="150" height="60" rx="12" fill="#e3eef2" stroke="#bfd3d9"/><text x="100" y="251" font-size="18" fill="#345c67">Библиотека</text><text x="100" y="269" font-size="11" fill="#667d84">даёт материалы</text>
+              <rect x="545" y="226" width="150" height="60" rx="12" fill="#eee7fa" stroke="#d2c4e6"/><text x="620" y="251" font-size="18" fill="#634f85">Столовая</text><text x="620" y="269" font-size="11" fill="#807198">обеспечивает питание</text>
+              <rect x="280" y="8" width="160" height="46" rx="11" fill="#fbf0c9" stroke="#e3d49d"/><text x="360" y="36" font-size="16" fill="#736134">Администрация</text>
+              <rect x="280" y="265" width="160" height="46" rx="11" fill="#e3f1df" stroke="#bfd6ba"/><text x="360" y="293" font-size="16" fill="#456644">Кабинеты и техника</text>
+            </g>
+          </svg>
+          <figcaption>Схема показывает примеры компонентов и отдельных связей. В реальной школе связей значительно больше.</figcaption>
+        </div>
+        <div class="note warm"><strong>Подумай:</strong> что произойдёт, если из системы исчезнет один из важных компонентов? Как изменится её работа? Объясни на примере школы.</div>
+      </section>
+
+      <section class="section" id="composition">
+        <div class="heading"><span class="num">02</span><div><h2>Состав и структура системы</h2><p class="sub">Два понятия, которые важно не путать.</p></div></div>
+        <div class="system-pair">
+          <article class="system-card"><span class="label">ЧТО ВХОДИТ?</span><h3>Состав системы</h3><p>Совокупность компонентов, входящих в систему. Например, двигатель, колёса, кузов и тормоза входят в состав автомобиля.</p><div class="list-chips"><span>Двигатель</span><span>Колёса</span><span>Кузов</span><span>Тормоза</span></div></article>
+          <article class="system-card"><span class="label">КАК СВЯЗАНО?</span><h3>Структура системы</h3><p>Порядок объединения компонентов и связи между ними. Например, как двигатель передаёт движение колёсам и как работают тормоза.</p><div class="list-chips"><span>Расположение</span><span>Связи</span><span>Взаимодействие</span></div></article>
+        </div>
+        <div class="note"><strong>Главное различие:</strong> состав отвечает на вопрос «из каких частей состоит система?», структура — «как эти части расположены и связаны между собой?».</div>
+        <h3>Системный эффект</h3>
+        <p><strong>Системный эффект</strong> — появление у системы новых свойств, которыми её отдельные компоненты поодиночке не обладают.</p>
+        <div class="grid2">
+          <div class="tile"><span class="emoji">✈️</span><h3>Самолёт</h3><p>Крылья, двигатель, корпус и системы управления вместе обеспечивают полёт. Отдельная деталь не может выполнить эту задачу самостоятельно.</p></div>
+          <div class="tile"><span class="emoji">🎼</span><h3>Оркестр</h3><p>Музыкальные инструменты и музыканты совместно создают согласованное исполнение произведения.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="types">
+        <div class="heading"><span class="num">03</span><div><h2>Разновидности систем</h2><p class="sub">Системы можно различать по характеру их компонентов.</p></div></div>
+        <div class="table-wrap" role="region" aria-label="Таблица разновидностей систем" tabindex="0">
+          <table class="types-table">
+            <thead><tr><th>Разновидность</th><th>Что объединяет</th><th>Примеры</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Материальные</strong></td><td>Материальные объекты, предметы и части.</td><td>Лес, организм, автомобиль, компьютер.</td></tr>
+              <tr><td><strong>Нематериальные</strong></td><td>Нематериальные элементы и отношения.</td><td>Разговорный язык, математический язык, система правил.</td></tr>
+              <tr><td><strong>Смешанные</strong></td><td>Материальные и нематериальные компоненты.</td><td>Школа, оркестр, городское сообщество.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid3">
+          <div class="tile"><span class="emoji">🌳</span><h3>Природные системы</h3><p>Лес, организм, Солнечная система. Их компоненты и связи существуют в природе.</p></div>
+          <div class="tile"><span class="emoji">⚙️</span><h3>Технические системы</h3><p>Автомобиль, самолёт, компьютер. Они созданы человеком для выполнения задач.</p></div>
+          <div class="tile"><span class="emoji">🏫</span><h3>Смешанные системы</h3><p>Школа объединяет людей, здания, оборудование, знания и правила совместной работы.</p></div>
+        </div>
+        <div class="note blue"><strong>Важно:</strong> не путай два основания описания. «Природная» и «техническая» говорят о происхождении или назначении системы, а «материальная», «нематериальная» и «смешанная» — о характере её компонентов.</div>
+        <h3>Посмотрим на реальное школьное здание</h3>
+        <figure class="photo">
+          <img src="img-1.png" loading="lazy" alt="Фотография здания школы с учебными корпусами и территорией">
+          <figcaption>Пример школьного здания. Автор фотографии: Sujeetindelhi; Wikimedia Commons; лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Building_of_school.jpg" target="_blank" rel="noopener noreferrer">Страница оригинала и условия использования</a>. Это иллюстративный пример, а не фотография школы учащихся.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="graphics">
+        <div class="heading"><span class="num">04</span><div><h2>Графические возможности текстового процессора</h2><p class="sub">Документ может содержать не только текст, но и изображения, схемы и декоративные надписи.</p></div></div>
+        <p class="lead">Графические объекты помогают сделать документ наглядным: фотография показывает внешний вид объекта, схема — связи между компонентами, а декоративная надпись привлекает внимание к заголовку.</p>
+        <div class="grid3">
+          <div class="tile"><span class="emoji">🖼️</span><h3>Вставка изображения</h3><p>Добавление фотографии или рисунка из файла в текстовый документ.</p></div>
+          <div class="tile"><span class="emoji">↔️</span><h3>Размер и положение</h3><p>Изменение размера, перемещение и выравнивание изображения на странице.</p></div>
+          <div class="tile"><span class="emoji">🔤</span><h3>WordArt / Fontwork</h3><p>Создание декоративных надписей для заголовков и оформления документа.</p></div>
+        </div>
+        <figure class="screenshot">
+          <img src="img-2.png" loading="lazy" alt="Скриншот LibreOffice Writer: текстовый документ и размещённое справа изображение с обтеканием текстом">
+          <figcaption>Скриншот LibreOffice Writer: изображение размещено рядом с текстом. Интерфейс на немецком языке. Источник: официальный сайт LibreOffice; материалы сайта, включая изображения, лицензированы по <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, если не указано иное. <a href="https://de.libreoffice.org/discover/screenshots/" target="_blank" rel="noopener noreferrer">Галерея скриншотов LibreOffice</a>.</figcaption>
+        </figure>
+        <h3>Что такое обтекание текстом?</h3>
+        <p>Обтекание определяет, как текст располагается относительно изображения: только выше и ниже него или также сбоку. Благодаря обтеканию можно аккуратно разместить иллюстрацию справа от абзаца.</p>
+        <div class="document-demo">
+          <div class="doc-toolbar"><span>ПРИМЕР ФРАГМЕНТА ДОКУМЕНТА</span><span>ИЗОБРАЖЕНИЕ + ТЕКСТ</span></div>
+          <div class="doc-page">
+            <div class="doc-title">ШКОЛА КАК СИСТЕМА ОБЪЕКТОВ</div>
+            <figure class="doc-image"><img src="img-1.png" loading="lazy" alt="Здание школы"><figcaption class="doc-caption">Школьное здание</figcaption></figure>
+            <p>Школа — это смешанная система, объединяющая людей, помещения, оборудование и правила организации образовательного процесса. В её состав входят ученики, учителя, администрация, учебные кабинеты, библиотека и столовая.</p>
+            <p>Компоненты школы взаимосвязаны: учителя организуют обучение, ученики получают знания, библиотека предоставляет учебные материалы, а столовая обеспечивает питание.</p>
+            <p>Благодаря совместной работе всех компонентов школа выполняет свою основную функцию — организует обучение и воспитание.</p>
+          </div>
+        </div>
+        <p class="sub">Это учебный макет расположения картинки и текста. Он показывает принцип обтекания, но не является скриншотом Word или Writer.</p>
+        <div class="paths">
+          <div class="path"><b>Microsoft Word</b><p>Вставка → Рисунки. После выбора картинки открой «Параметры разметки» или «Формат рисунка → Обтекание текстом» и выбери подходящий режим, например «Квадрат».</p></div>
+          <div class="path"><b>LibreOffice Writer</b><p>Вставка → Изображение. Затем щёлкни по рисунку правой кнопкой мыши и открой «Обтекание» или «Свойства». Названия пунктов могут отличаться по версиям.</p></div>
+        </div>
+        <div class="art-sample" role="img" aria-label="Пример декоративной надписи МИР СИСТЕМ, похожей на WordArt или Fontwork"><strong>МИР СИСТЕМ</strong><small>СОСТАВ · СТРУКТУРА · СВЯЗИ</small></div>
+        <div class="paths">
+          <div class="path"><b>Word — WordArt</b><p>Вставка → WordArt → выбери стиль и введи текст «МИР СИСТЕМ». Затем настрой размер, цвет и положение объекта.</p></div>
+          <div class="path"><b>Writer — Fontwork</b><p>Вставка → Fontwork. Выбери вариант в галерее, вставь объект, дважды щёлкни по нему и замени стандартную надпись нужным текстом.</p></div>
+        </div>
+        <div class="note warm"><strong>Примечание:</strong> внешний вид меню зависит от версии текстового процессора. Если нужная команда находится в другом разделе или на панели рисования, используй поиск команд или подсказки интерфейса.</div>
+      </section>
+
+      <section class="section" id="practice1">
+        <div class="heading"><span class="num">05</span><div><h2>Практика № 1 · Создаём текстовую основу</h2><p class="sub">Тема документа — «Школа как система объектов».</p></div></div>
+        <span class="label">ЗАДАНИЕ 1 / ТЕКСТОВЫЙ ПРОЦЕССОР</span>
+        <ol class="steps">
+          <li>Открой новый документ в Microsoft Word или LibreOffice Writer.</li>
+          <li>Введи заголовок <strong>«Школа как система объектов»</strong>.</li>
+          <li>Набери два абзаца основного текста:</li>
+        </ol>
+        <div class="note">
+          <p><strong>Абзац 1.</strong> Школа — это смешанная система, объединяющая людей, помещения, оборудование и правила организации образовательного процесса. В её состав входят ученики, учителя, администрация, учебные кабинеты, библиотека и столовая.</p>
+          <p><strong>Абзац 2.</strong> Компоненты школы взаимосвязаны: учителя организуют обучение, ученики получают знания, библиотека предоставляет учебные материалы, а столовая обеспечивает питание. Благодаря совместной работе всех компонентов школа выполняет свою основную функцию — организует обучение и воспитание.</p>
+        </div>
+        <ol class="steps" start="4">
+          <li>Добавь подзаголовок <strong>«Состав системы»</strong>.</li>
+          <li>Создай маркированный список с тремя группами:</li>
+        </ol>
+        <div class="grid3">
+          <div class="tile"><h3>Люди</h3><p>Ученики, учителя, администрация.</p></div>
+          <div class="tile"><h3>Помещения</h3><p>Учебные кабинеты, библиотека, спортзал, столовая.</p></div>
+          <div class="tile"><h3>Оборудование и материалы</h3><p>Компьютеры, учебники, доски, мебель.</p></div>
+        </div>
+        <ol class="steps" start="6">
+          <li>Раздели текст на абзацы, оформи заголовки, проверь орфографию.</li>
+        </ol>
+        <div class="note green"><strong>Промежуточный результат:</strong> в документе есть заголовок, два содержательных абзаца и маркированный список компонентов системы «Школа».</div>
+      </section>
+
+      <section class="section" id="practice2">
+        <div class="heading"><span class="num">06</span><div><h2>Практика № 2 · Вставляем изображение</h2><p class="sub">Размещаем иллюстрацию и настраиваем обтекание текстом.</p></div></div>
+        <span class="label">ЗАДАНИЕ 2 / ИЛЛЮСТРАЦИЯ</span>
+        <ol class="steps">
+          <li>Найди в папке, подготовленной учителем, фотографию школьного здания. Также можно использовать изображение из <a href="https://commons.wikimedia.org/wiki/File:Building_of_school.jpg" target="_blank" rel="noopener noreferrer">этого примера на Wikimedia Commons</a> — при использовании укажи автора и лицензию.</li>
+          <li>Вставь изображение в документ: Word — «Вставка → Рисунки»; Writer — «Вставка → Изображение».</li>
+          <li>Уменьши изображение, перетаскивая угловой маркер, чтобы сохранить пропорции. В некоторых версиях Writer для сохранения пропорций при перетаскивании нужно удерживать Shift.</li>
+          <li>Выбери для изображения режим обтекания текстом, при котором текст располагается рядом с рисунком.</li>
+          <li>Перемести картинку в правую часть страницы рядом с основным текстом.</li>
+          <li>Добавь под рисунком подпись: <strong>«Школа — система взаимосвязанных объектов»</strong>.</li>
+          <li>Проверь, чтобы изображение не перекрывало текст и не мешало чтению.</li>
+        </ol>
+        <div class="note blue"><strong>На что обратить внимание:</strong> когда изображение выделено, вокруг него появляются маркеры изменения размера. Перетаскивай угловые маркеры, а не боковые, чтобы не исказить фотографию.</div>
+        <details><summary>Что делать, если текст не обтекает картинку?</summary><p>Возможно, выбрано размещение «В тексте» или «Как символ». Открой параметры обтекания и выбери режим, позволяющий тексту располагаться по сторонам рисунка. Точные названия режимов зависят от программы и её версии.</p></details>
+      </section>
+
+      <section class="section" id="practice3">
+        <div class="heading"><span class="num">07</span><div><h2>Практика № 3 · Создаём декоративную надпись</h2><p class="sub">Оформляем заголовок «МИР СИСТЕМ» средствами текстового процессора.</p></div></div>
+        <span class="label">ЗАДАНИЕ 3 / WORDART И FONTWORK</span>
+        <ol class="steps">
+          <li>Открой инструмент декоративных надписей: Word — «Вставка → WordArt»; Writer — «Вставка → Fontwork» или кнопку Fontwork на панели рисования.</li>
+          <li>Выбери стиль, который подходит к теме документа.</li>
+          <li>Введи текст <strong>«МИР СИСТЕМ»</strong>.</li>
+          <li>Измени размер и внешний вид надписи, выбери читаемое сочетание цветов.</li>
+          <li>Размести надпись в верхней части документа.</li>
+          <li>Проверь расположение рисунка, текста и декоративного заголовка на странице.</li>
+          <li>Сохрани документ под именем <strong>«Школа как система»</strong> в формате <code>.docx</code> или <code>.odt</code>.</li>
+        </ol>
+        <div class="art-sample"><strong>МИР СИСТЕМ</strong><small>ОБЪЕКТЫ · КОМПОНЕНТЫ · СВЯЗИ</small></div>
+        <div class="filebox" style="display:flex;gap:12px;align-items:center;padding:13px 15px;background:#edf5e8;border:1px solid #d6e4d1;border-radius:11px;font-size:14px"><span style="font-size:24px">💾</span><div><strong>Итоговый файл:</strong><br>Школа как система.docx или Школа как система.odt</div></div>
+      </section>
+
+      <section class="section" id="check">
+        <div class="heading"><span class="num">08</span><div><h2>Проверь готовую работу</h2><p class="sub">Отметь выполненные пункты перед сдачей документа.</p></div></div>
+        <div class="checklist">
+          <label class="check"><input type="checkbox">Есть основной заголовок и два абзаца текста</label>
+          <label class="check"><input type="checkbox">Создан маркированный список компонентов школы</label>
+          <label class="check"><input type="checkbox">В документ вставлена фотография школьного здания</label>
+          <label class="check"><input type="checkbox">Размер фотографии изменён без искажения</label>
+          <label class="check"><input type="checkbox">Настроено обтекание текстом</label>
+          <label class="check"><input type="checkbox">Изображение размещено справа и подписано</label>
+          <label class="check"><input type="checkbox">Добавлена декоративная надпись «МИР СИСТЕМ»</label>
+          <label class="check"><input type="checkbox">Документ сохранён в формате DOCX или ODT</label>
+        </div>
+        <details><summary>Изображение перекрывает текст</summary><p>Выдели изображение и проверь режим обтекания. Выбери вариант, при котором текст располагается вокруг изображения, затем перемести рисунок в правую часть страницы.</p></details>
+        <details><summary>Фотография стала вытянутой или сплющенной</summary><p>Отмени изменение размера и используй угловой маркер. В Writer при необходимости удерживай Shift во время изменения размера, чтобы сохранить исходные пропорции.</p></details>
+        <details><summary>Не получается переместить WordArt или Fontwork</summary><p>Щёлкни по внешней границе объекта, чтобы выделить его целиком. Если объект находится «в тексте», выбери другой вариант обтекания или размещения, а затем перетащи его.</p></details>
+        <div class="note warm"><strong>Для учащихся без компьютера:</strong> письменно ответь на вопросы в конце сайта, нарисуй схему системы «Школа», выдели её компоненты и покажи стрелками связи между ними. Отдельно набросай, как на странице будут расположены заголовок, текст и иллюстрация.</div>
+        <p><strong>Домашнее задание:</strong> выбери систему из окружающего мира, запиши её название, перечисли основные компоненты и кратко опиши связи между ними.</p>
+      </section>
+
+      <!-- Ровно 12 итоговых вопросов — завершающий учебный раздел. -->
+      <section class="section" id="questions">
+        <div class="heading"><span class="num">09</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Ответь устно или письменно в тетради.</p></div></div>
+        <ol class="questions">
+          <li>Что называют системой?</li>
+          <li>Что такое компоненты системы?</li>
+          <li>Что понимают под составом системы?</li>
+          <li>Что называют структурой системы?</li>
+          <li>Что такое системный подход?</li>
+          <li>Чем структура системы отличается от её состава?</li>
+          <li>Какие разновидности систем существуют по характеру компонентов?</li>
+          <li>Чем природные системы отличаются от технических?</li>
+          <li>Что такое смешанная система?</li>
+          <li>Что называют системным эффектом?</li>
+          <li>Для чего используются графические объекты в текстовом документе?</li>
+          <li>Какие возможности предоставляет текстовый процессор при работе с изображениями и декоративными надписями?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>Информатика · 6 класс · Системы объектов · Практическая работа № 6</footer>
+  </div>
+</body>
+</html>

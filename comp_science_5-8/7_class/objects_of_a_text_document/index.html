@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 7 класс. Объекты текстового документа и их параметры: раздел, абзац, строка, слово, символ, свойства символов, абзацев и страниц.">
+  <title>Типографическая лаборатория — Объекты текстового документа · 7 класс</title>
+  <style>
+    :root{
+      --bg:#f2eee6;--paper:#fffdf8;--ink:#282923;--muted:#6b6c61;
+      --dark:#292c2b;--olive:#707d51;--olive-light:#e8eddc;--gold:#d29a4a;
+      --rust:#b66b50;--blue:#dfe8eb;--line:#e1ddd2;
+      --shadow:0 12px 30px rgba(55,48,35,.075)
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif;overflow-wrap:break-word}
+    h1,h2,h3,p,figure{margin-top:0}
+    h1,h2,h3{line-height:1.16}
+    p{margin-bottom:13px}
+    a{color:#52683e}
+    a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d18b3a;outline-offset:3px}
+    code{font:700 .92em Consolas,"Liberation Mono",monospace;background:#eef0e7;color:#435433;border-radius:5px;padding:3px 6px}
+    .skip{position:absolute;top:-100px;left:8px;z-index:10;background:#fff;padding:9px 13px}
+    .skip:focus{top:8px}
+    .wrap{width:min(1120px,calc(100% - 26px));margin:auto;padding:15px 0 42px}
+
+    /* Обложка: редакционная полоса и типографический набор. */
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:var(--dark);color:#f9f6ed;box-shadow:0 20px 42px rgba(34,39,35,.22)}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(90deg,transparent 96%,#fff 97%),linear-gradient(transparent 96%,#fff 97%);background-size:28px 28px}
+    .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 89% 12%,#8d9a6966,transparent 32%),radial-gradient(circle at 7% 95%,#c08a4c32,transparent 35%)}
+    .hero-inner{display:grid;grid-template-columns:1.03fr .97fr;gap:30px;align-items:center;padding:43px 40px}
+    .eyebrow{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;color:#e6d9ad;font:900 11px/1.4 system-ui,sans-serif;letter-spacing:.1em;margin-bottom:18px}
+    .hero h1{font-size:clamp(43px,5.8vw,75px);letter-spacing:-.05em;line-height:.98;margin:0 0 18px;font-weight:700}
+    .hero h1 em{font-style:normal;color:#d9c28c}
+    .hero p{max-width:520px;color:#e3e0d5;font:16px/1.65 system-ui,sans-serif}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+    .pills span{padding:7px 10px;border:1px solid #ffffff45;border-radius:30px;background:#ffffff0e;font:800 11px system-ui,sans-serif}
+    .type-specimen{min-width:0;background:#f5f0e4;color:#32342e;border-radius:13px;padding:20px 21px 18px;box-shadow:12px 14px 0 #141a17a6;transform:rotate(1.5deg);border:1px solid #e6dec8}
+    .spec-top{display:flex;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid #d4cbb5;font:900 10px system-ui,sans-serif;letter-spacing:.12em;color:#77765e}
+    .spec-kicker{font:800 10px system-ui,sans-serif;letter-spacing:.16em;color:#7d795f;margin:19px 0 8px}
+    .spec-title{font-size:clamp(27px,3.6vw,43px);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin:0 0 12px}
+    .spec-rule{height:1px;background:#bdb69f;margin:12px 0}
+    .spec-line{height:7px;border-radius:5px;background:#d8d1bf;margin:8px 0}
+    .spec-line.short{width:61%}.spec-line.mid{width:83%}
+    .spec-footer{display:flex;justify-content:space-between;gap:9px;margin-top:18px;font:800 10px system-ui,sans-serif;color:#85806c}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}
+    .nav a{padding:8px 11px;border:1px solid #ddd8cb;border-radius:24px;background:#fffdf8;color:#536142;text-decoration:none;font:800 12px system-ui,sans-serif}
+    .nav a:hover{background:#e8eddc}
+
+    /* Основные блоки. */
+    .section{margin-top:19px;padding:30px 34px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);scroll-margin-top:14px}
+    .heading{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+    .num{flex:0 0 41px;height:41px;display:grid;place-items:center;border-radius:11px;background:#e8eddc;color:#4d6038;font:950 13px system-ui,sans-serif}
+    .section h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;margin:2px 0 5px}
+    .sub{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:0}
+    .lead{font-size:18px}
+    .grid2,.grid3,.grid4{display:grid;gap:12px;margin:17px 0}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .tile{min-width:0;padding:17px;border:1px solid #e3dfd3;border-radius:12px;background:#f8f7f0}
+    .tile:nth-child(3n+2){background:#f9f0e5}.tile:nth-child(3n+3){background:#eef3ed}
+    .tile .symbol{display:block;font-size:24px;margin-bottom:6px}
+    .tile h3{font-size:17px;margin:0 0 6px}
+    .tile p{font:13px/1.55 system-ui,sans-serif;color:#63685d;margin:0}
+    .note{padding:14px 18px;border-left:5px solid var(--olive);border-radius:0 10px 10px 0;background:#edf1e4;margin:17px 0}
+    .note.warm{background:#fbf0e3;border-color:var(--gold)}
+    .note.blue{background:#edf3f3;border-color:#78949a}
+    .label{display:inline-block;padding:5px 9px;border-radius:6px;background:#e9eddf;color:#52633e;font:950 10px system-ui,sans-serif;letter-spacing:.08em;margin-bottom:10px}
+
+    /* Схема структуры документа. */
+    .structure{padding:18px;border:1px solid #e0dfd2;border-radius:14px;background:#faf9f2;margin:18px 0}
+    .root{width:fit-content;max-width:100%;margin:0 auto;padding:12px 18px;border-radius:9px;background:#343a34;color:white;font:900 14px system-ui,sans-serif;text-align:center}
+    .stem{height:20px;width:2px;background:#9aa484;margin:auto}
+    .branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;position:relative}
+    .branch::before{content:"";position:absolute;top:0;left:25%;right:25%;border-top:2px solid #9aa484}
+    .branch-card{position:relative;padding:14px;border:1px solid #d9dfca;border-radius:10px;background:white;text-align:center;min-width:0}
+    .branch-card::before{content:"";position:absolute;top:-14px;left:50%;height:14px;border-left:2px solid #9aa484}
+    .branch-card strong{display:block;color:#52633e;font:900 14px system-ui,sans-serif}
+    .branch-card p{margin:7px 0 0;font:12px/1.5 system-ui,sans-serif;color:#667064}
+    .micro{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+    .micro span{border:1px solid #e2e3d7;background:#f7f8f1;padding:5px 8px;border-radius:20px;font:800 11px system-ui,sans-serif;color:#5a664e}
+    .structure-caption{font:12px system-ui,sans-serif;color:#73796e;margin:12px 0 0;text-align:center}
+    .page-distinction{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:center;margin:18px 0}
+    .page-distinction p{font-size:14px;color:#5f6a5e;margin:0}
+    .page-sketch{background:#eff1e8;border:1px solid #d9dfd0;border-radius:12px;padding:14px;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
+    .mini-page{width:90px;height:119px;background:#fff;border:1px solid #c8c8bd;box-shadow:3px 4px 0 #c9cbbd;position:relative;padding:13px 10px}
+    .mini-page.landscape{width:119px;height:90px;padding:10px 13px}
+    .mini-page::before{content:"";position:absolute;inset:14px 11px;border:1px dashed #b5bba5}
+    .mini-page.landscape::before{inset:11px 14px}
+    .mini-page span{position:absolute;left:0;right:0;bottom:-23px;text-align:center;font:800 10px system-ui,sans-serif;color:#5e6958}
+
+    /* Параметры символов: образцы типографики. */
+    .specimens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+    .specimen{min-width:0;padding:14px 10px;text-align:center;border:1px solid #e2dfd5;border-radius:11px;background:#faf9f4}
+    .specimen .sample{display:block;min-height:48px;font-size:27px;line-height:1.3;color:#333}
+    .specimen small{display:block;margin-top:7px;font:800 11px system-ui,sans-serif;color:#747467}
+    .font-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+    .font-card{border:1px solid #dedfd4;background:#f9f9f3;border-radius:11px;padding:13px;min-width:0}
+    .font-card .face{font-size:24px;display:block;margin:0 0 5px;line-height:1.2}
+    .font-card b{display:block;font:800 12px system-ui,sans-serif;color:#4e5c46;margin-bottom:4px}
+    .font-card p{font:12px/1.45 system-ui,sans-serif;color:#6b7166;margin:0}
+    .font-serif{font-family:Georgia,"Times New Roman",serif}
+    .font-sans{font-family:Arial,Helvetica,sans-serif}
+    .font-mono{font-family:Consolas,"Courier New",monospace}
+
+    /* Параметры абзацев. */
+    .align-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0}
+    .align-card{border:1px solid #e0ded4;background:#fbfaf6;border-radius:11px;padding:13px}
+    .align-card b{font:850 12px system-ui,sans-serif;color:#566347;display:block;margin-bottom:8px}
+    .align-sample{border:1px dashed #c9c9ba;background:white;padding:10px 12px;font-size:13px;line-height:1.55;min-height:72px}
+    .left{text-align:left}.center{text-align:center}.right{text-align:right}.justify{text-align:justify}
+    .indent-sample{border:1px solid #dddcd1;background:#fff;padding:12px 14px;margin:14px 0;border-radius:9px;font-size:13px}
+    .indent-sample .first{text-indent:28px}
+    .indent-sample .left-right{margin-left:23px;margin-right:20px}
+    .spacing-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+    .spacing-card{padding:13px;border:1px solid #dedfd4;background:#f9f9f3;border-radius:10px}
+    .spacing-card b{display:block;font:800 12px system-ui,sans-serif;color:#536345;margin-bottom:7px}
+    .spacing-card p{margin:0;font-size:12px;line-height:1.35}
+    .spacing-card.one p{line-height:1.25}.spacing-card.one p+p{margin-top:4px}
+    .spacing-card.five p{line-height:1.65}.spacing-card.five p+p{margin-top:7px}
+    .spacing-card.double p{line-height:2}.spacing-card.double p+p{margin-top:10px}
+
+    /* Параметры страницы. */
+    .page-diagram{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:center;margin:17px 0}
+    .page-svg{width:100%;height:auto;display:block;background:#f4f4ed;border:1px solid #e0e0d3;border-radius:13px}
+    .page-facts{display:grid;gap:9px}
+    .fact{padding:12px 14px;border:1px solid #e0e4d8;border-radius:10px;background:#f8faf4}
+    .fact b{display:block;font:850 13px system-ui,sans-serif;color:#516542;margin-bottom:3px}
+    .fact p{font:12px/1.5 system-ui,sans-serif;color:#646e60;margin:0}
+    .orientations{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+    .orientation{padding:14px;border-radius:11px;border:1px solid #dedfd4;background:#f8f8f1;display:flex;gap:13px;align-items:center}
+    .orientation .shape{width:51px;height:70px;border:2px solid #81936e;background:#fff;border-radius:2px;flex:0 0 auto;position:relative}
+    .orientation .shape::after{content:"";position:absolute;inset:8px;border:1px dashed #c1c9b5}
+    .orientation.land .shape{width:70px;height:51px}
+    .orientation b{font:850 12px system-ui,sans-serif;display:block;color:#4e6044}
+    .orientation small{font:11px/1.4 system-ui,sans-serif;color:#6b7267;display:block}
+
+    /* Скриншот интерфейса. */
+    .screenshot{margin:17px 0;border:1px solid #d8ddd4;border-radius:13px;overflow:hidden;background:#e8e9e3}
+    .screenshot img{display:block;width:100%;height:auto;max-height:500px;object-fit:contain;color:#47594a;font-size:13px}
+    .screenshot figcaption{padding:11px 14px;background:#fff;font:12px/1.55 system-ui,sans-serif;color:#667064}
+    .table-wrap{overflow-x:auto;border:1px solid #dedfd5;border-radius:11px;margin:15px 0}
+    table{border-collapse:collapse;width:100%;min-width:510px;font:13px/1.5 system-ui,sans-serif}
+    th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid #e4e5db}
+    thead th{background:#435c48;color:#fff}
+    tbody tr:nth-child(even){background:#f6f8f1}
+    tbody tr:last-child td{border-bottom:0}
+    .details{padding:11px 13px;margin:12px 0 0;border:1px solid #dedfd4;background:#fafaf4;border-radius:10px}
+    summary{cursor:pointer;color:#526744;font:850 13px system-ui,sans-serif}
+    .details p{font:13px/1.55 system-ui,sans-serif;margin:9px 0 0}
+    .question-list{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0 0}
+    .question-list li{counter-increment:q;position:relative;min-height:70px;padding:12px 12px 12px 52px;border:1px solid #e0e1d7;border-radius:10px;background:#fafaf5;font:13px/1.5 system-ui,sans-serif}
+    .question-list li::before{content:counter(q,decimal-leading-zero);position:absolute;left:10px;top:11px;width:31px;height:31px;border-radius:8px;background:#e6ecd8;color:#4f633d;display:grid;place-items:center;font-size:11px;font-weight:950}
+    footer{text-align:center;padding:23px 4px 0;color:#7a7a6e;font:11px/1.5 system-ui,sans-serif}
+
+    @media(max-width:930px){.hero-inner{grid-template-columns:1fr;padding:34px 28px}.type-specimen{max-width:570px;transform:none}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){
+      .wrap{width:calc(100% - 18px);padding-top:9px}.hero{border-radius:18px}.hero-inner{padding:27px 18px}.hero h1{font-size:clamp(42px,9vw,59px)}
+      .section{padding:22px 16px;margin-top:14px;border-radius:16px}.section h2{font-size:24px}.heading{gap:9px}.num{flex-basis:35px;height:35px}
+      .grid2,.grid3,.grid4,.page-distinction,.page-diagram,.question-list{grid-template-columns:1fr}
+      .specimens{grid-template-columns:repeat(2,minmax(0,1fr))}.font-types{grid-template-columns:1fr}.align-samples{grid-template-columns:1fr}.spacing-samples{grid-template-columns:1fr}
+      .type-specimen{padding:16px}.page-facts{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:390px){.hero-inner{padding:24px 13px}.section{padding:19px 12px}.type-specimen{padding:13px}.spec-title{font-size:29px}.page-facts{grid-template-columns:1fr}.specimens{gap:7px}.specimen{padding:11px 7px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:#fff}.wrap{width:100%;padding:0}.hero,.section{box-shadow:none}.nav{display:none}.section{break-inside:avoid}.screenshot img{max-height:220px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">ИНФОРМАТИКА · 7 КЛАСС · ТЕОРЕТИЧЕСКИЙ УРОК</span>
+          <h1>Типографическая <em>лаборатория</em></h1>
+          <p>Изучаем, из каких объектов состоит текстовый документ и какие параметры определяют внешний вид символов, абзацев и страниц.</p>
+          <div class="pills"><span>Символы</span><span>Абзацы</span><span>Страницы</span><span>Структура документа</span></div>
+        </div>
+        <div class="type-specimen" aria-label="Декоративный образец типографики: заголовок, строки и абзац">
+          <div class="spec-top"><span>РЕДАКЦИОННАЯ ПОЛОСА</span><span>№ 07 / TEXT</span></div>
+          <div class="spec-kicker">ОБЪЕКТЫ И ПАРАМЕТРЫ</div>
+          <div class="spec-title">У каждого<br>элемента —<br>свои свойства.</div>
+          <div class="spec-rule"></div>
+          <div class="spec-line"></div><div class="spec-line mid"></div><div class="spec-line short"></div>
+          <div class="spec-footer"><span>ШРИФТ · АБЗАЦ · СТРАНИЦА</span><span>01—03</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Содержание урока">
+      <a href="#recall">Повторение</a><a href="#structure">Структура документа</a>
+      <a href="#character">Символы</a><a href="#paragraph">Абзацы</a>
+      <a href="#page">Страницы</a><a href="#summary">Обобщение</a><a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main id="lesson">
+      <section class="section" id="recall">
+        <div class="heading"><span class="num">01</span><div><h2>Вспомним прошлый урок</h2><p class="sub">Мы уже знаем, что текстовые редакторы и процессоры помогают работать с документами.</p></div></div>
+        <p class="lead">Текстовый документ — это информация в текстовой форме, представленная на бумажном, электронном или другом материальном носителе.</p>
+        <div class="grid3">
+          <article class="tile"><span class="symbol">📄</span><h3>Создание</h3><p>Документ получает содержание и определённую структуру.</p></article>
+          <article class="tile"><span class="symbol">✍️</span><h3>Редактирование</h3><p>Содержание можно изменять: добавлять, удалять и заменять фрагменты.</p></article>
+          <article class="tile"><span class="symbol">🎨</span><h3>Форматирование</h3><p>Внешний вид документа меняют с помощью параметров его объектов.</p></article>
+        </div>
+        <div class="note"><strong>Сегодня выясним:</strong> какие структурные элементы есть в документе и почему для символа, абзаца и страницы предусмотрены разные группы параметров.</div>
+      </section>
+
+      <section class="section" id="structure">
+        <div class="heading"><span class="num">02</span><div><h2>Из чего состоит текстовый документ?</h2><p class="sub">Рассмотрим структуру от крупных частей к небольшим элементам.</p></div></div>
+        <p>Документы могут быть большими и сложными. Чтобы упорядочить информацию, их делят на части. В учебнике, например, есть главы, параграфы, пункты, абзацы и отдельные строки текста.</p>
+        <div class="structure" role="img" aria-label="Схема структуры документа: документ включает разделы, текст раздела делится на абзацы, а в абзаце можно выделить строки, слова и символы">
+          <div class="root">ТЕКСТОВЫЙ ДОКУМЕНТ</div>
+          <div class="stem"></div>
+          <div class="branch">
+            <div class="branch-card"><strong>Разделы</strong><p>Крупные смысловые части документа: глава, параграф, пункт.</p><div class="micro"><span>Глава</span><span>Параграф</span><span>Пункт</span></div></div>
+            <div class="branch-card"><strong>Текст раздела</strong><p>Смысловые фрагменты, которые образуют последовательное изложение.</p><div class="micro"><span>Абзац</span><span>Абзац</span><span>Абзац</span></div></div>
+          </div>
+          <div class="stem"></div>
+          <div class="root" style="background:#718057">АБЗАЦ</div>
+          <div class="stem"></div>
+          <div class="branch">
+            <div class="branch-card"><strong>Строки</strong><p>Ряды текста, которые видны в рабочей области или на странице.</p></div>
+            <div class="branch-card"><strong>Символьные элементы</strong><p>Более мелкие единицы текста.</p><div class="micro"><span>Слова</span><span>Символы</span></div></div>
+          </div>
+          <p class="structure-caption">Упрощённая схема: разделы организуют содержание, а символы образуют слова и строки внутри абзацев.</p>
+        </div>
+        <div class="grid3">
+          <article class="tile"><span class="symbol">▤</span><h3>Раздел</h3><p>Крупная смысловая часть. Обычно имеет заголовок: глава, параграф или пункт.</p></article>
+          <article class="tile"><span class="symbol">¶</span><h3>Абзац</h3><p>Фрагмент текста, объединённый общей мыслью. В текстовом процессоре новый абзац обычно начинается после нажатия Enter.</p></article>
+          <article class="tile"><span class="symbol">☷</span><h3>Строка</h3><p>Последовательность символов, размещённая в одной горизонтальной строке документа.</p></article>
+          <article class="tile"><span class="symbol">🔤</span><h3>Слово</h3><p>Последовательность символов, имеющая смысловое значение.</p></article>
+          <article class="tile"><span class="symbol">A</span><h3>Символ</h3><p>Отдельная буква, цифра, знак препинания или другой знак.</p></article>
+          <article class="tile"><span class="symbol">▧</span><h3>Страница</h3><p>Область документа, соответствующая листу при печати или странице электронного документа.</p></article>
+        </div>
+        <div class="note warm"><strong>Обрати внимание:</strong> строка на экране может переноситься на следующую строку автоматически, когда заканчивается место. Если изменить шрифт или ширину области текста, переносы могут измениться. Абзац при этом остаётся тем же.</div>
+        <div class="page-distinction">
+          <p><strong>Страница и структура текста — не одно и то же.</strong> Разделы и абзацы организуют содержание, а страницы показывают, как это содержание распределено для просмотра или печати. Один абзац может продолжаться на следующей странице.</p>
+          <div class="page-sketch" aria-label="Миниатюры книжной и альбомной страницы"><div class="mini-page"><span>Книжная</span></div><div class="mini-page landscape"><span>Альбомная</span></div></div>
+        </div>
+        <h3>Документ может содержать не только текст</h3>
+        <p>Кроме символов и абзацев, текстовый документ может включать рисунки, таблицы, схемы и другие объекты. Они дополняют содержание и помогают представить информацию наглядно.</p>
+      </section>
+
+      <section class="section" id="character">
+        <div class="heading"><span class="num">03</span><div><h2>Параметры символов</h2><p class="sub">Свойства, которые определяют внешний вид букв, цифр и знаков.</p></div></div>
+        <p><strong>Параметры объекта</strong> — это его свойства, которые можно задавать или изменять. Для символов главными являются шрифт, размер, начертание и цвет.</p>
+        <div class="grid2">
+          <article class="tile"><h3>Шрифт</h3><p>Определяет рисунок букв, цифр и знаков. Разные шрифты имеют разный внешний вид.</p></article>
+          <article class="tile"><h3>Размер шрифта (кегль)</h3><p>Определяет размер символов. Обычно измеряется в пунктах (пт).</p></article>
+          <article class="tile"><h3>Начертание</h3><p>Определяет особенности изображения символа: обычное, полужирное, курсивное, подчёркнутое.</p></article>
+          <article class="tile"><h3>Цвет</h3><p>Определяет цвет, которым отображаются символы.</p></article>
+        </div>
+        <h3>Сравним начертания</h3>
+        <div class="specimens">
+          <div class="specimen"><span class="sample" style="font-weight:400">Текст</span><small>Обычное</small></div>
+          <div class="specimen"><span class="sample" style="font-weight:800">Текст</span><small>Полужирное</small></div>
+          <div class="specimen"><span class="sample" style="font-style:italic">Текст</span><small>Курсивное</small></div>
+          <div class="specimen"><span class="sample" style="text-decoration:underline;text-decoration-thickness:2px">Текст</span><small>Подчёркнутое</small></div>
+        </div>
+        <h3>Виды шрифтов</h3>
+        <div class="font-types">
+          <div class="font-card"><span class="face font-serif">Аа Бб 123</span><b>С засечками</b><p>У букв есть небольшие завершающие элементы. Пример: Georgia, Times New Roman.</p></div>
+          <div class="font-card"><span class="face font-sans">Аа Бб 123</span><b>Рубленые (без засечек)</b><p>Формы букв более простые. Пример: Arial, Verdana.</p></div>
+          <div class="font-card"><span class="face font-mono">Аа Бб 123</span><b>Моноширинные</b><p>Каждый символ занимает одинаковую ширину. Пример: Consolas, Courier New.</p></div>
+        </div>
+        <div class="note"><strong>Важно:</strong> параметры символов можно применять не только к одной букве, но и к выделенному слову, строке или целому фрагменту текста.</div>
+      </section>
+
+      <section class="section" id="paragraph">
+        <div class="heading"><span class="num">04</span><div><h2>Параметры абзацев</h2><p class="sub">Они определяют расположение строк и расстояния внутри текста.</p></div></div>
+        <p><strong>Параметры абзаца</strong> — свойства, которые определяют выравнивание, отступы и интервалы между строками и соседними абзацами.</p>
+        <h3>Четыре способа выравнивания</h3>
+        <div class="align-samples">
+          <div class="align-card"><b>По левому краю</b><div class="align-sample left">Текст начинается от левой границы. Правый край получается неровным.</div></div>
+          <div class="align-card"><b>По центру</b><div class="align-sample center">Текст располагается посередине между левым и правым краями.</div></div>
+          <div class="align-card"><b>По правому краю</b><div class="align-sample right">Правый край ровный, левый — неровный.</div></div>
+          <div class="align-card"><b>По ширине</b><div class="align-sample justify">Текст выравнивается одновременно по левому и правому краям. Промежутки между словами могут изменяться.</div></div>
+        </div>
+        <h3>Отступы абзаца</h3>
+        <div class="indent-sample">
+          <p class="first">Первая строка этого абзаца начинается правее остальных. Такой отступ часто называют красной строкой или отступом первой строки.</p>
+          <p class="left-right">В этом примере весь абзац имеет отступы слева и справа относительно основной текстовой области.</p>
+        </div>
+        <div class="grid3">
+          <div class="tile"><h3>Первая строка</h3><p>Отступ только в начале абзаца — традиционная красная строка.</p></div>
+          <div class="tile"><h3>Слева и справа</h3><p>Расстояние между границами абзаца и краями текстовой области.</p></div>
+          <div class="tile"><h3>Интервалы</h3><p>Расстояния перед абзацем и после него.</p></div>
+        </div>
+        <h3>Междустрочный интервал</h3>
+        <p>Это расстояние между соседними строками внутри абзаца. Сравни примеры: при увеличении интервала текст занимает больше места по вертикали.</p>
+        <div class="spacing-samples">
+          <div class="spacing-card one"><b>Одинарный</b><p>Первая строка текста.</p><p>Вторая строка текста.</p><p>Третья строка текста.</p></div>
+          <div class="spacing-card five"><b>Полуторный</b><p>Первая строка текста.</p><p>Вторая строка текста.</p><p>Третья строка текста.</p></div>
+          <div class="spacing-card double"><b>Двойной</b><p>Первая строка текста.</p><p>Вторая строка текста.</p><p>Третья строка текста.</p></div>
+        </div>
+        <div class="note warm"><strong>Запомни:</strong> изменение размера шрифта влияет на символы. Изменение выравнивания или отступа первой строки — на абзац. Поэтому параметры разных объектов не следует путать.</div>
+      </section>
+
+      <section class="section" id="page">
+        <div class="heading"><span class="num">05</span><div><h2>Параметры страницы</h2><p class="sub">Они определяют, как документ располагается на листе.</p></div></div>
+        <p>Основные параметры страницы — размер бумаги, ориентация и поля. Для школьных документов часто используется лист формата А4.</p>
+        <div class="page-diagram">
+          <svg class="page-svg" viewBox="0 0 430 390" role="img" aria-label="Схема страницы формата А4 с верхним, нижним, левым и правым полями и областью текста">
+            <rect x="105" y="22" width="220" height="344" rx="3" fill="#ffffff" stroke="#9ba08e" stroke-width="2"/>
+            <rect x="136" y="58" width="158" height="272" fill="#edf2e5" stroke="#9baa83" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M148 88H282M148 101H270M148 114H282M148 127H254M148 160H282M148 173H273M148 186H282M148 199H263M148 232H282M148 245H275" stroke="#9da58f" stroke-width="3" stroke-linecap="round"/>
+            <text x="215" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#67755a">ВЕРХНЕЕ ПОЛЕ</text>
+            <text x="215" y="350" text-anchor="middle" font-size="12" font-weight="800" fill="#67755a">НИЖНЕЕ ПОЛЕ</text>
+            <text x="215" y="145" text-anchor="middle" font-size="14" font-weight="900" fill="#536846">ОБЛАСТЬ ТЕКСТА</text>
+            <text x="92" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#67755a" transform="rotate(-90 92 194)">ЛЕВОЕ ПОЛЕ</text>
+            <text x="339" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#67755a" transform="rotate(90 339 194)">ПРАВОЕ ПОЛЕ</text>
+            <path d="M105 12H325M105 8V16M325 8V16" stroke="#bd8f4a" stroke-width="2"/>
+            <text x="215" y="9" text-anchor="middle" font-size="10" fill="#986d32">21 см</text>
+            <text x="341" y="195" font-size="10" fill="#986d32">29,7 см</text>
+          </svg>
+          <div class="page-facts">
+            <div class="fact"><b>Размер страницы</b><p>Например, А4: 21 × 29,7 см.</p></div>
+            <div class="fact"><b>Ориентация</b><p>Книжная — лист выше, чем шире. Альбомная — шире, чем выше.</p></div>
+            <div class="fact"><b>Поля</b><p>Свободное пространство по краям листа: верхнее, нижнее, левое и правое.</p></div>
+            <div class="fact"><b>Область текста</b><p>Место внутри полей, где размещается основное содержание страницы.</p></div>
+          </div>
+        </div>
+        <h3>Книжная и альбомная ориентация</h3>
+        <div class="orientations">
+          <div class="orientation"><div class="shape"></div><div><b>Книжная</b><small>Высота больше ширины. Удобна для большинства текстовых документов.</small></div></div>
+          <div class="orientation land"><div class="shape"></div><div><b>Альбомная</b><small>Ширина больше высоты. Удобна для широких таблиц и схем.</small></div></div>
+        </div>
+        <div class="note blue"><strong>Зачем нужны поля?</strong> Они оставляют свободное место вокруг текста, помогают сохранить удобочитаемость и учитывают особенности печати и переплёта.</div>
+      </section>
+
+      <section class="section" id="summary">
+        <div class="heading"><span class="num">06</span><div><h2>Соберём знания в одну схему</h2><p class="sub">Каждому объекту соответствует своя группа параметров.</p></div></div>
+        <div class="table-wrap" role="region" aria-label="Таблица объектов документа и их параметров" tabindex="0">
+          <table>
+            <thead><tr><th>Объект</th><th>Главный вопрос</th><th>Параметры</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Символ</strong></td><td>Как выглядит знак?</td><td>Шрифт, размер, начертание, цвет.</td></tr>
+              <tr><td><strong>Абзац</strong></td><td>Как расположен фрагмент текста?</td><td>Выравнивание, отступы, междустрочный интервал, интервалы до и после.</td></tr>
+              <tr><td><strong>Страница</strong></td><td>Как содержимое размещено на листе?</td><td>Размер бумаги, ориентация, поля.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Что такое стиль?</h3>
+        <p><strong>Стиль</strong> — заранее заданный набор параметров оформления, который применяют к однотипным элементам документа. Например, стиль заголовка помогает оформлять заголовки одинаково по всему документу.</p>
+        <figure class="screenshot">
+          <img src="img-1.png" loading="lazy" alt="Скриншот LibreOffice Writer 7.5: окно редактора, панели форматирования, строка меню, линейка и страница документа">
+          <figcaption>Реальный интерфейс LibreOffice Writer 7.5.0 в Windows 10: видны строка меню, панели инструментов, поле шрифта и размера, область страницы. Автор: Hérisson grognon / Wikimedia Commons, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:LibreOffice_Writer_7.5.0_Windows10.png" target="_blank" rel="noopener noreferrer">Страница изображения и условия использования</a>. Интерфейс в разных версиях программы может отличаться.</figcaption>
+        </figure>
+        <div class="note"><strong>Главный вывод:</strong> текстовый документ состоит из структурных элементов. Символы, абзацы и страницы обладают разными параметрами. Понимание этих свойств помогает правильно описывать и оформлять документ.</div>
+        <h3>Проверь себя: к какому объекту относится параметр?</h3>
+        <div class="grid3">
+          <div class="tile"><h3>14 пт</h3><p>Размер шрифта — параметр символов.</p></div>
+          <div class="tile"><h3>По центру</h3><p>Выравнивание — параметр абзаца.</p></div>
+          <div class="tile"><h3>Альбомная</h3><p>Ориентация — параметр страницы.</p></div>
+        </div>
+        <details class="details"><summary>Разбор короткого задания: распределить свойства</summary>
+          <p><strong>Символы:</strong> Arial, 14 пт, курсив, синий цвет. <strong>Абзацы:</strong> по ширине, отступ первой строки, полуторный интервал. <strong>Страница:</strong> А4, книжная ориентация, поля по 2 см.</p>
+        </details>
+        <p><strong>Домашнее задание:</strong> составь схему «Структура текстового документа», запиши параметры символов, абзацев и страниц и приведи по два примера для каждой группы.</p>
+      </section>
+
+      <!-- Последний раздел сайта: ровно 12 вопросов. -->
+      <section class="section" id="questions">
+        <div class="heading"><span class="num">07</span><div><h2>12 вопросов для закрепления</h2><p class="sub">Ответь устно или письменно в тетради.</p></div></div>
+        <ol class="question-list">
+          <li>Что называют текстовым документом?</li>
+          <li>Какие основные структурные элементы текстового документа ты знаешь?</li>
+          <li>Чем раздел отличается от абзаца?</li>
+          <li>Что называют строкой?</li>
+          <li>Что такое символ и из чего состоит слово?</li>
+          <li>Какие параметры определяют внешний вид символа?</li>
+          <li>Что называют шрифтом и кеглем?</li>
+          <li>Какие виды начертания символов существуют?</li>
+          <li>Какие основные параметры имеет абзац?</li>
+          <li>Какие способы выравнивания текста существуют?</li>
+          <li>Какие параметры определяют внешний вид страницы?</li>
+          <li>Чем параметры символов отличаются от параметров абзацев и страниц?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>Информатика · 7 класс · Объекты текстового документа и их параметры · Теоретический урок</footer>
+  </div>
+</body>
+</html>
