@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 5 класс. Практическая работа в Scratch: вложенные циклы и создание узора из квадратов.">
+  <title>ЦиклоМастерская — Вложенные циклы · 5 класс</title>
+  <style>
+    :root {
+      --bg: #f5f2e9;
+      --paper: #fffdf7;
+      --ink: #202b3c;
+      --muted: #647083;
+      --navy: #202e49;
+      --navy-2: #2b3c5a;
+      --blue: #4774d9;
+      --blue-soft: #e7edff;
+      --coral: #ed765e;
+      --coral-soft: #fff0e9;
+      --yellow: #f2c94c;
+      --yellow-soft: #fff7d9;
+      --mint: #55bca4;
+      --mint-soft: #e5f6ef;
+      --line: #e5dfd1;
+      --shadow: 0 14px 35px rgba(32, 46, 73, .08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      overflow-wrap: break-word;
+    }
+    h1, h2, h3, p, figure { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    p { margin-bottom: 13px; }
+    a { color: #355fc0; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+    }
+    code, kbd {
+      padding: 2px 6px;
+      border: 1px solid #d5dced;
+      border-radius: 5px;
+      background: #edf1fa;
+      color: #294d9b;
+      font: 700 .92em Consolas, "Liberation Mono", monospace;
+    }
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 10px;
+      z-index: 20;
+      padding: 9px 13px;
+      border-radius: 6px;
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .skip:focus { top: 10px; }
+    .wrap { width: min(1120px, calc(100% - 28px)); margin: auto; padding: 16px 0 45px; }
+
+    /* Обложка с геометрическим мотивом */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 25px;
+      background: var(--navy);
+      color: #fffdf5;
+      box-shadow: 0 22px 45px rgba(32, 46, 73, .19);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .14;
+      background-image: linear-gradient(90deg, transparent 95%, #dce5ff 96%), linear-gradient(transparent 95%, #dce5ff 96%);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(90deg, transparent, #000 65%);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr .95fr;
+      gap: 30px;
+      align-items: center;
+      padding: 42px 38px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 17px;
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 3px; background: var(--yellow); }
+    .hero h1 {
+      max-width: 610px;
+      margin: 0 0 16px;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: .98;
+      letter-spacing: -.06em;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p { max-width: 570px; color: #d7dfef; font-size: 16px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .hero-tags span {
+      padding: 6px 10px;
+      border: 1px solid #66738f;
+      border-radius: 20px;
+      color: #f5f5ec;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pattern-card {
+      padding: 17px;
+      border: 1px solid #596986;
+      border-radius: 15px;
+      background: #17243b;
+    }
+    .pattern-head { display: flex; justify-content: space-between; gap: 10px; color: #b7c5df; font: 800 10px Consolas, monospace; letter-spacing: .13em; }
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 330px;
+      margin: 20px auto 16px;
+      padding: 13px;
+      border: 1px dashed #7786a2;
+      border-radius: 10px;
+      background: #24334e;
+      transform: rotate(-2deg);
+    }
+    .pattern-grid span {
+      aspect-ratio: 1;
+      border: 3px solid #fff9e9;
+      border-radius: 5px;
+      background: var(--blue);
+      box-shadow: 3px 3px 0 rgba(0,0,0,.2);
+    }
+    .pattern-grid span:nth-child(4n+2) { background: var(--coral); }
+    .pattern-grid span:nth-child(4n+3) { background: var(--mint); }
+    .pattern-grid span:nth-child(4n) { background: var(--yellow); }
+    .pattern-grid span:nth-child(5), .pattern-grid span:nth-child(11) { transform: rotate(5deg); }
+    .pattern-caption { display: flex; justify-content: space-between; gap: 10px; color: #b7c5df; font: 800 10px Consolas, monospace; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+    .nav a {
+      padding: 8px 11px;
+      border: 1px solid #e3dccd;
+      border-radius: 20px;
+      background: var(--paper);
+      color: #354c7b;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .nav a:hover { border-color: var(--blue); background: var(--blue-soft); }
+
+    /* Универсальные секции */
+    .section {
+      margin-top: 17px;
+      padding: 29px 32px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 14px;
+    }
+    .section-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+    .num {
+      display: grid;
+      flex: 0 0 41px;
+      height: 41px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: #3459aa;
+      font: 950 12px Consolas, monospace;
+    }
+    .section h2 { margin: 1px 0 5px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.035em; }
+    .section h3 { margin: 17px 0 8px; font-size: 18px; }
+    .sub { margin: 0; color: var(--muted); font-size: 13px; }
+    .lead { font-size: 18px; }
+    .grid2, .grid3, .grid4 { display: grid; gap: 12px; margin: 17px 0; }
+    .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tile {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid #e0e4eb;
+      border-radius: 11px;
+      background: #f5f7fc;
+    }
+    .tile.coral { background: var(--coral-soft); border-color: #f4d9cc; }
+    .tile.mint { background: var(--mint-soft); border-color: #d0e9df; }
+    .tile.yellow { background: var(--yellow-soft); border-color: #eee1b6; }
+    .tile .icon { display: block; margin-bottom: 7px; color: var(--blue); font-size: 24px; }
+    .tile h3 { margin: 0 0 6px; font-size: 16px; }
+    .tile p { margin: 0; color: #5c6879; font-size: 13px; }
+    .callout {
+      margin: 17px 0;
+      padding: 14px 17px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 9px 9px 0;
+      background: var(--blue-soft);
+      color: #263d70;
+    }
+    .callout.coral { border-color: var(--coral); background: var(--coral-soft); color: #704333; }
+    .callout.mint { border-color: var(--mint); background: var(--mint-soft); color: #275b4e; }
+    .callout.yellow { border-color: var(--yellow); background: var(--yellow-soft); color: #64501a; }
+
+    /* Блоки, напоминающие Scratch */
+    .block-demo {
+      padding: 18px;
+      border: 1px solid #dce1e8;
+      border-radius: 13px;
+      background: #f3f5f8;
+      overflow-x: auto;
+    }
+    .block-stack { min-width: 390px; width: fit-content; max-width: 100%; margin: auto; }
+    .block {
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 13px;
+      border-radius: 8px;
+      color: white;
+      font: 800 13px/1.35 system-ui, sans-serif;
+      box-shadow: 0 2px 0 rgba(0,0,0,.12);
+    }
+    .block.event { background: #d99a32; color: #292b2e; border-radius: 18px 18px 7px 7px; }
+    .block.motion { background: #477bd5; }
+    .block.pen { background: #239c7d; }
+    .block.control { background: #e6a52d; color: #282b30; }
+    .block.control .block.control { background: #d99822; }
+    .block.control .block.control .block.control { background: #c98519; }
+    .block-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 5px 0 0 17px; }
+    .block-body {
+      width: fit-content;
+      max-width: 100%;
+      min-width: min(355px, 100%);
+      margin: 0 0 0 17px;
+      padding: 7px 10px 10px;
+      border: 2px solid #d99a25;
+      border-top: 0;
+      border-radius: 0 0 9px 9px;
+      background: #fff3cf;
+    }
+    .block-body.level2 { border-color: #c78319; background: #ffebba; margin-left: 12px; }
+    .block-body.level3 { border-color: #b87412; background: #ffe3a0; margin-left: 12px; }
+    .block-foot { width: 35px; height: 10px; margin-left: 17px; border-radius: 0 0 7px 7px; background: #d99a25; }
+    .block-label { margin: 5px 0 5px 17px; color: #8a641c; font: 900 10px Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .block-note { margin: 12px 0 0; color: #637082; font-size: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; color: #536174; font-size: 11px; font-weight: 800; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; background: #477bd5; }
+    .dot.outer { background: #e6a52d; }
+    .dot.middle { background: #d99822; }
+    .dot.inner { background: #c98519; }
+
+    .algorithm {
+      overflow-x: auto;
+      padding: 18px;
+      border-radius: 12px;
+      background: #202e49;
+      color: #f8f6e8;
+    }
+    .algorithm pre {
+      min-width: 480px;
+      margin: 0;
+      white-space: pre;
+      font: 13px/1.8 Consolas, "Liberation Mono", monospace;
+    }
+    .algorithm .comment { color: #f2d46e; }
+    .algorithm .outer { color: #ffb27e; }
+    .algorithm .middle { color: #8ee4d1; }
+    .algorithm .inner { color: #a9c5ff; }
+
+    /* Визуализация координат и готового результата */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: 17px 0;
+    }
+    .stage {
+      padding: 16px;
+      border: 1px solid #d9e0ed;
+      border-radius: 12px;
+      background: #eaf0fb;
+    }
+    .stage-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      width: min(100%, 300px);
+      margin: auto;
+      padding: 12px;
+      border: 1px dashed #a7b6d2;
+      border-radius: 8px;
+      background: #d9e3f4;
+    }
+    .stage-inner span {
+      aspect-ratio: 1;
+      border: 3px solid #fff;
+      border-radius: 3px;
+      background: var(--blue);
+      box-shadow: 2px 2px 0 #314d82;
+    }
+    .stage-inner span:nth-child(4n+2) { background: var(--coral); }
+    .stage-inner span:nth-child(4n+3) { background: var(--mint); }
+    .stage-inner span:nth-child(4n) { background: var(--yellow); }
+    .stage-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: #5c6e8e; font: 800 10px Consolas, monospace; }
+    .grid-info { display: grid; gap: 9px; }
+    .info-row { padding: 11px 13px; border: 1px solid #e0e4eb; border-radius: 9px; background: #fafbfe; }
+    .info-row b { display: block; margin-bottom: 2px; color: #3559a3; font-size: 13px; }
+    .info-row span { color: #5e6d80; font-size: 12px; }
+
+    /* Практические задания */
+    .task {
+      position: relative;
+      margin-top: 13px;
+      padding: 19px;
+      border: 1px solid #dfe3eb;
+      border-radius: 12px;
+      background: #fafbfe;
+    }
+    .task:first-of-type { margin-top: 16px; }
+    .task-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 8px; }
+    .task-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font: 950 12px Consolas, monospace;
+    }
+    .task:nth-of-type(3) .task-number { background: var(--coral); }
+    .task:nth-of-type(4) .task-number { background: var(--mint); }
+    .task h3 { margin: 0; font-size: 18px; }
+    .task p { color: #58667a; font-size: 13px; }
+    .task-result {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border: 1px dashed #9ab7aa;
+      border-radius: 8px;
+      background: #e9f5ee;
+      color: #285d4a;
+      font-size: 12px;
+    }
+    .filename { display: inline-block; margin-top: 9px; color: #345bb1; font: 800 12px Consolas, monospace; }
+    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 15px 0; }
+    .check-item { display: flex; gap: 9px; align-items: flex-start; padding: 11px 12px; border: 1px solid #e0e4eb; border-radius: 8px; background: #fafbfe; color: #48566a; font-size: 13px; }
+    .check-item::before { content: "✓"; display: grid; flex: 0 0 21px; height: 21px; place-items: center; border-radius: 50%; background: var(--mint-soft); color: #278267; font-weight: 950; }
+    .mistakes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 15px 0; }
+    .mistake { padding: 13px 14px; border: 1px solid #f0dfc8; border-radius: 9px; background: #fff8ec; }
+    .mistake b { display: block; margin-bottom: 4px; color: #a45b35; font-size: 13px; }
+    .mistake p { margin: 0; color: #6b6259; font-size: 12px; }
+    .questions {
+      margin-top: 17px;
+      padding: 29px 32px;
+      border: 1px solid #34466b;
+      border-radius: 17px;
+      background: var(--navy);
+      color: #fffdf4;
+    }
+    .questions .num { background: #354b77; color: var(--yellow); }
+    .questions .sub { color: #c0cce0; }
+    .question-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 17px 0 0; padding: 0; list-style: none; counter-reset: q; }
+    .question-list li { position: relative; counter-increment: q; min-height: 64px; padding: 11px 12px 11px 49px; border: 1px solid #516181; border-radius: 8px; background: #293a5a; color: #edf1f8; font-size: 13px; }
+    .question-list li::before { content: counter(q, decimal-leading-zero); position: absolute; top: 10px; left: 10px; display: grid; width: 27px; height: 27px; place-items: center; border-radius: 6px; background: var(--yellow); color: #29324a; font: 950 10px Consolas, monospace; }
+    footer { padding: 22px 4px 0; color: #748093; text-align: center; font-size: 11px; }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 34px 28px; }
+      .pattern-card { max-width: 560px; }
+      .grid4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 18px); padding-top: 9px; }
+      .hero { border-radius: 18px; }
+      .hero-inner { padding: 25px 17px; }
+      .hero h1 { font-size: clamp(42px, 10vw, 60px); }
+      .section, .questions { padding: 22px 16px; border-radius: 14px; }
+      .section-head { gap: 9px; }
+      .num { flex-basis: 35px; height: 35px; }
+      .grid2, .grid3, .grid4, .grid-demo, .check-grid, .mistakes, .question-list { grid-template-columns: 1fr; }
+      .nav { gap: 6px; }
+      .nav a { padding: 7px 9px; font-size: 11px; }
+      .pattern-grid { max-width: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; color: #111; }
+      .wrap { width: 100%; padding: 0; }
+      .hero, .section, .questions { box-shadow: none; break-inside: avoid; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Перейти к уроку</a>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">ИНФОРМАТИКА · 5 КЛАСС · ПРАКТИЧЕСКАЯ РАБОТА</div>
+          <h1>Цикло<span>Мастерская</span></h1>
+          <p>
+            Учимся вкладывать один цикл в другой и создавать геометрические узоры.
+            Сегодня из одной программы рисования квадрата соберём целую мозаику!
+          </p>
+          <div class="hero-tags">
+            <span>SCRATCH</span><span>РАСШИРЕНИЕ «ПЕРО»</span><span>ВЛОЖЕННЫЕ ЦИКЛЫ</span>
+          </div>
+        </div>
+        <div class="pattern-card" role="img" aria-label="Узор из шестнадцати разноцветных квадратов в четыре ряда и четыре столбца">
+          <div class="pattern-head"><span>МОЗАИКА / 04 × 04</span><span>REPEAT × 3</span></div>
+          <div class="pattern-grid">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="pattern-caption"><span>ОДИН КВАДРАТ → РЯД → УЗОР</span><span>16 FIGURES</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Содержание урока">
+      <a href="#recall">Повторение</a>
+      <a href="#nested">Вложенные циклы</a>
+      <a href="#demo">Пример программы</a>
+      <a href="#practice">Практика</a>
+      <a href="#check">Проверка</a>
+      <a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main id="lesson">
+      <section class="section" id="recall">
+        <div class="section-head">
+          <span class="num">01</span>
+          <div>
+            <h2>Вспомним, что мы уже умеем</h2>
+            <p class="sub">На прошлых занятиях мы рисовали геометрические фигуры при помощи цикла.</p>
+          </div>
+        </div>
+        <p class="lead">
+          Цикл помогает не записывать одинаковые команды много раз.
+          Например, чтобы нарисовать квадрат, достаточно четыре раза повторить
+          движение вперёд и поворот.
+        </p>
+        <div class="grid3">
+          <article class="tile">
+            <span class="icon">□</span>
+            <h3>Квадрат</h3>
+            <p>Четыре одинаковые стороны и четыре поворота на 90 градусов.</p>
+          </article>
+          <article class="tile coral">
+            <span class="icon">△</span>
+            <h3>Треугольник</h3>
+            <p>Три повторения движения и поворота на 120 градусов.</p>
+          </article>
+          <article class="tile mint">
+            <span class="icon">▭</span>
+            <h3>Прямоугольник</h3>
+            <p>Два раза повторяется пара сторон разной длины с поворотами.</p>
+          </article>
+        </div>
+        <div class="block-demo" aria-label="Схематичное изображение цикла рисования квадрата в Scratch">
+          <div class="block-stack">
+            <div class="block event">когда нажат зелёный флаг</div>
+            <div class="block control" style="margin-top:5px">повторить 4 раза</div>
+            <div class="block-body">
+              <div class="block motion">идти 40 шагов</div>
+              <div class="block motion" style="margin-top:5px">повернуть ↻ на 90 градусов</div>
+            </div>
+            <div class="block-foot"></div>
+          </div>
+          <p class="block-note">Две команды внутри цикла выполняются четыре раза. В результате получается квадрат.</p>
+        </div>
+        <div class="callout yellow">
+          <strong>Вопрос для разминки:</strong> что нужно сделать, если мы хотим нарисовать не один квадрат, а четыре квадрата в ряд? А если таких рядов тоже четыре?
+        </div>
+      </section>
+
+      <section class="section" id="nested">
+        <div class="section-head">
+          <span class="num">02</span>
+          <div>
+            <h2>Что такое вложенный цикл?</h2>
+            <p class="sub">Один цикл может находиться внутри другого.</p>
+          </div>
+        </div>
+        <p>
+          <strong>Вложенный цикл</strong> — это цикл, расположенный внутри другого цикла.
+          При каждом повторении внешнего цикла внутренний цикл полностью выполняет
+          все свои повторения.
+        </p>
+        <div class="grid3">
+          <article class="tile yellow">
+            <span class="icon">↻</span>
+            <h3>Внутренний цикл</h3>
+            <p>Рисует один квадрат, повторяя команды для четырёх его сторон.</p>
+          </article>
+          <article class="tile coral">
+            <span class="icon">▦</span>
+            <h3>Средний цикл</h3>
+            <p>Повторяет рисование квадрата и размещает несколько фигур в одном ряду.</p>
+          </article>
+          <article class="tile mint">
+            <span class="icon">▤</span>
+            <h3>Внешний цикл</h3>
+            <p>Повторяет создание ряда и перемещает исполнителя к следующему ряду.</p>
+          </article>
+        </div>
+        <h3>Как циклы располагаются друг в друге?</h3>
+        <div class="block-demo" role="img" aria-label="Схема трёх уровней вложенных циклов: внешний цикл повторяет ряды, средний повторяет квадраты в ряду, внутренний рисует стороны квадрата">
+          <div class="block-stack">
+            <div class="block control">повторить 4 раза <span style="font-weight:500">— внешний цикл: ряды</span></div>
+            <div class="block-body">
+              <div class="block-label">внутри внешнего цикла</div>
+              <div class="block control">повторить 4 раза <span style="font-weight:500">— средний цикл: квадраты</span></div>
+              <div class="block-body level2">
+                <div class="block-label">внутри среднего цикла</div>
+                <div class="block control">повторить 4 раза <span style="font-weight:500">— внутренний цикл: стороны</span></div>
+                <div class="block-body level3">
+                  <div class="block-label">команды рисования одной стороны</div>
+                  <div class="block motion">идти 40 шагов</div>
+                  <div class="block motion" style="margin-top:5px">повернуть ↻ на 90 градусов</div>
+                </div>
+                <div class="block-foot" style="background:#c98519"></div>
+                <div class="block pen" style="margin-top:8px">поднять перо</div>
+                <div class="block motion" style="margin-top:5px">идти 50 шагов</div>
+                <div class="block pen" style="margin-top:5px">опустить перо</div>
+              </div>
+              <div class="block-foot" style="background:#d99822"></div>
+              <div class="block pen" style="margin-top:8px">поднять перо</div>
+              <div class="block motion" style="margin-top:5px">установить x в −100</div>
+              <div class="block motion" style="margin-top:5px">изменить y на −50</div>
+              <div class="block motion" style="margin-top:5px">установить направление 90°</div>
+              <div class="block pen" style="margin-top:5px">опустить перо</div>
+            </div>
+            <div class="block-foot"></div>
+          </div>
+          <div class="legend">
+            <span><i class="dot outer"></i> внешний цикл</span>
+            <span><i class="dot middle"></i> средний цикл</span>
+            <span><i class="dot inner"></i> внутренний цикл</span>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Главное правило:</strong> сначала полностью выполняется внутренний цикл,
+          затем программа возвращается к следующему повторению цикла, в который он вложен.
+        </div>
+      </section>
+
+      <section class="section" id="demo">
+        <div class="section-head">
+          <span class="num">03</span>
+          <div>
+            <h2>Разберём программу «Квадрат из квадратов»</h2>
+            <p class="sub">Сначала один квадрат, затем ряд, после него — вся мозаика.</p>
+          </div>
+        </div>
+        <h3>1. Один квадрат</h3>
+        <p>Внутренний цикл отвечает за четыре стороны одной фигуры:</p>
+        <div class="block-demo">
+          <div class="block-stack">
+            <div class="block control">повторить 4 раза</div>
+            <div class="block-body">
+              <div class="block motion">идти 40 шагов</div>
+              <div class="block motion" style="margin-top:5px">повернуть ↻ на 90 градусов</div>
+            </div>
+            <div class="block-foot"></div>
+          </div>
+        </div>
+        <h3>2. Четыре квадрата в одном ряду</h3>
+        <p>
+          Средний цикл четыре раза запускает рисование квадрата. После каждой фигуры
+          исполнитель поднимает перо, проходит 50 шагов к началу следующего квадрата
+          и снова опускает перо.
+        </p>
+        <div class="block-demo">
+          <div class="block-stack">
+            <div class="block control">повторить 4 раза</div>
+            <div class="block-body">
+              <div class="block-label">вложенный цикл рисования квадрата</div>
+              <div class="block control">повторить 4 раза</div>
+              <div class="block-body level2">
+                <div class="block motion">идти 40 шагов</div>
+                <div class="block motion" style="margin-top:5px">повернуть ↻ на 90 градусов</div>
+              </div>
+              <div class="block-foot" style="background:#c98519"></div>
+              <div class="block pen" style="margin-top:8px">поднять перо</div>
+              <div class="block motion" style="margin-top:5px">идти 50 шагов</div>
+              <div class="block pen" style="margin-top:5px">опустить перо</div>
+            </div>
+            <div class="block-foot"></div>
+          </div>
+        </div>
+        <h3>3. Четыре ряда</h3>
+        <p>
+          Внешний цикл повторяет создание ряда. После завершения ряда исполнитель
+          поднимает перо, возвращается по горизонтали к начальной координате X,
+          опускается на 50 шагов по оси Y и готов рисовать следующий ряд.
+        </p>
+        <div class="algorithm">
+<pre><span class="comment">когда нажат зелёный флаг</span>
+стереть всё
+перейти в x: -100  y: 100
+установить направление 90°
+опустить перо
+
+<span class="outer">повторить 4 раза:  // внешний цикл — ряды</span>
+    <span class="middle">повторить 4 раза:  // средний цикл — квадраты</span>
+        <span class="inner">повторить 4 раза:  // внутренний цикл — стороны</span>
+            идти 40 шагов
+            повернуть ↻ на 90°
+        поднять перо
+        идти 50 шагов
+        опустить перо
+    поднять перо
+    установить x в -100
+    изменить y на -50
+    установить направление 90°
+    опустить перо</pre>
+        </div>
+        <div class="grid-demo">
+          <div class="stage" role="img" aria-label="Пример ожидаемого результата: шестнадцать квадратов четыре на четыре">
+            <div class="stage-inner">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="stage-meta"><span>SCRATCH STAGE</span><span>4 × 4 = 16</span></div>
+          </div>
+          <div class="grid-info">
+            <div class="info-row"><b>Начальная точка</b><span>X = −100, Y = 100</span></div>
+            <div class="info-row"><b>Размер стороны</b><span>40 шагов</span></div>
+            <div class="info-row"><b>Расстояние между началами квадратов</b><span>50 шагов (40 + промежуток 10)</span></div>
+            <div class="info-row"><b>Количество повторений</b><span>4 ряда × 4 квадрата = 16 фигур</span></div>
+          </div>
+        </div>
+        <div class="callout coral">
+          <strong>Важно при перемещении:</strong> перед переходом к следующему квадрату
+          или ряду поднимай перо. Иначе Scratch нарисует соединительную линию.
+          После перемещения не забудь снова опустить перо.
+        </div>
+      </section>
+
+      <section class="section" id="practice">
+        <div class="section-head">
+          <span class="num">04</span>
+          <div>
+            <h2>Практическая работа</h2>
+            <p class="sub">Проект «Квадрат из квадратов» · выполни задания последовательно.</p>
+          </div>
+        </div>
+        <div class="callout yellow">
+          <strong>Подготовка:</strong> открой Scratch, создай новый проект, добавь расширение
+          «Перо». Для начала очисти сцену командой «Стереть всё». Если нужно, спрячь спрайт
+          после завершения рисования, чтобы он не закрывал узор.
+        </div>
+        <article class="task">
+          <div class="task-head"><span class="task-number">01</span><h3>Создай один квадрат</h3></div>
+          <p>Собери цикл из двух команд и проверь, что исполнитель рисует фигуру с четырьмя равными сторонами.</p>
+          <ol>
+            <li>Добавь блок «Повторить 4 раза».</li>
+            <li>Внутрь помести команды «Идти 40 шагов» и «Повернуть на 90 градусов».</li>
+            <li>Запусти программу и оцени результат.</li>
+          </ol>
+          <div class="task-result"><strong>Ожидаемый результат:</strong> на сцене появляется один квадрат.</div>
+          <span class="filename">Пока сохранять отдельно не требуется.</span>
+        </article>
+        <article class="task">
+          <div class="task-head"><span class="task-number">02</span><h3>Построй ряд из четырёх квадратов</h3></div>
+          <p>Помести готовый цикл рисования квадрата внутрь нового цикла. После каждого квадрата перемещай исполнителя на 50 шагов без рисования.</p>
+          <ol>
+            <li>Создай внешний для ряда блок «Повторить 4 раза».</li>
+            <li>Внутрь вставь цикл рисования квадрата.</li>
+            <li>После внутреннего цикла добавь «Поднять перо».</li>
+            <li>Добавь движение на 50 шагов и команду «Опустить перо».</li>
+            <li>Запусти программу и проверь промежутки между фигурами.</li>
+          </ol>
+          <div class="task-result"><strong>Ожидаемый результат:</strong> четыре одинаковых квадрата расположены в один горизонтальный ряд.</div>
+          <span class="filename">Фамилия_РядКвадратов.sb3</span>
+        </article>
+        <article class="task">
+          <div class="task-head"><span class="task-number">03</span><h3>Собери узор из четырёх рядов</h3></div>
+          <p>Помести программу создания ряда внутрь ещё одного цикла. Настрой переход к началу следующего ряда.</p>
+          <ol>
+            <li>Установи начальные координаты: X = −100, Y = 100; направление — 90°.</li>
+            <li>Создай внешний блок «Повторить 4 раза» и вложи в него программу создания ряда.</li>
+            <li>После создания ряда подними перо.</li>
+            <li>Установи X в −100 и измени Y на −50.</li>
+            <li>Установи направление 90° и опусти перо.</li>
+            <li>Запусти программу и проверь весь узор.</li>
+          </ol>
+          <div class="task-result"><strong>Ожидаемый результат:</strong> на сцене появляется узор из 16 квадратов, расположенных в четыре ряда и четыре столбца.</div>
+          <span class="filename">Фамилия_КвадратИзКвадратов.sb3</span>
+        </article>
+        <div class="callout mint">
+          <strong>Дополнительное задание:</strong> измени программу, чтобы получить 25 квадратов — пять рядов по пять фигур. Установи повторение обоих внешних циклов равным 5, длину стороны — 25 шагов, перемещение между началами квадратов — 35 шагов. Выбери начальную точку так, чтобы узор поместился на сцене. Поэкспериментируй с цветом и размером пера.
+        </div>
+      </section>
+
+      <section class="section" id="check">
+        <div class="section-head">
+          <span class="num">05</span>
+          <div>
+            <h2>Проверка результата</h2>
+            <p class="sub">Перед сохранением убедись, что все части программы работают правильно.</p>
+          </div>
+        </div>
+        <div class="check-grid">
+          <div class="check-item">Внутренний цикл рисует один квадрат из четырёх сторон.</div>
+          <div class="check-item">Средний цикл создаёт четыре квадрата в одном ряду.</div>
+          <div class="check-item">Внешний цикл повторяет построение четырёх рядов.</div>
+          <div class="check-item">При перемещениях перо поднято, соединительных линий нет.</div>
+          <div class="check-item">Перед каждым новым рядом X возвращается к −100.</div>
+          <div class="check-item">Проект сохранён в формате SB3.</div>
+        </div>
+        <h3>Типичные ошибки</h3>
+        <div class="mistakes">
+          <div class="mistake"><b>Циклы вложены неправильно</b><p>Проверь, что цикл рисования квадрата находится внутри цикла ряда, а цикл ряда — внутри внешнего цикла.</p></div>
+          <div class="mistake"><b>Появились лишние линии</b><p>Перед перемещением к следующей фигуре или строке подними перо.</p></div>
+          <div class="mistake"><b>Ряды смещаются в сторону</b><p>После каждого ряда восстанови начальную координату X.</p></div>
+          <div class="mistake"><b>Рисунок не похож на сетку</b><p>Проверь значение шага перемещения, поворот на 90° и направление вправо.</p></div>
+        </div>
+        <div class="callout coral"><strong>Как оценивается работа:</strong> правильная вложенность циклов, точность построения, отсутствие лишних линий, соответствие узора заданию и сохранение проекта.</div>
+      </section>
+
+      <section class="section" id="offline">
+        <div class="section-head">
+          <span class="num">06</span>
+          <div>
+            <h2>Если нет компьютера</h2>
+            <p class="sub">Альтернативное закрепление материала.</p>
+          </div>
+        </div>
+        <div class="callout yellow">
+          Запиши в тетрадь ответы на 12 вопросов в конце сайта. Особое внимание удели тому, как взаимодействуют внутренний, средний и внешний циклы.
+        </div>
+      </section>
+
+      <section class="questions" id="questions">
+        <div class="section-head">
+          <span class="num">12×</span>
+          <div>
+            <h2>12 вопросов для закрепления</h2>
+            <p class="sub">Ответь устно или письменно в тетради.</p>
+          </div>
+        </div>
+        <ol class="question-list">
+          <li>Что такое циклический алгоритм?</li>
+          <li>Для чего используется команда «Повторить ... раз»?</li>
+          <li>Что называют вложенным циклом?</li>
+          <li>Чем внутренний цикл отличается от внешнего?</li>
+          <li>Может ли один цикл содержать другой цикл?</li>
+          <li>Какую задачу выполнял внутренний цикл в созданной программе?</li>
+          <li>Для чего потребовался цикл, размещённый внутри другого цикла?</li>
+          <li>Сколько раз выполняется внутренний цикл при одном повторении внешнего, если задано 4 повторения?</li>
+          <li>Сколько квадратов получится при четырёх повторениях цикла создания ряда и четырёх квадратах в каждом ряду?</li>
+          <li>Для чего используется команда «Поднять перо» при перемещении исполнителя?</li>
+          <li>Почему при создании следующего ряда необходимо восстановить начальную координату X?</li>
+          <li>Где в окружающей жизни можно встретить процессы или изображения, которые удобно описывать с помощью вложенных циклов?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>Информатика · 5 класс · Циклические алгоритмы · Часть 3/4 · Практическая работа · HTML + CSS, без JavaScript.</footer>
+  </div>
+</body>
+</html>

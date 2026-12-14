@@ -1,0 +1,1457 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 8 класс: следование, ветвление и циклы в Scratch. Часть 2 из 4.">
+  <title>Алгоритм / Scratch — 8 класс</title>
+
+  <style>
+    :root {
+      --bg: #edf0fa;
+      --paper: #fff;
+      --ink: #24243e;
+      --muted: #626680;
+      --violet: #6547c7;
+      --purple: #38266b;
+      --line: #dfe2ef;
+      --motion: #2864bc;
+      --looks: #8051b9;
+      --control: #f2b64b;
+      --sensing: #247b9b;
+      --operator: #25854c;
+      --event: #ffdb65;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    h1, h2, h3, p, figure {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+
+    a {
+      color: var(--violet);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #e6a32b;
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 28px));
+      margin: auto;
+      padding: 24px 0 42px;
+    }
+
+    /* Обложка */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(135deg, #312456, #6547c7);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      color: #ffe7a0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .hero h1 {
+      margin: 16px 0;
+      font-size: clamp(38px, 6vw, 68px);
+      letter-spacing: -.055em;
+    }
+
+    .hero h1 span {
+      color: #ffdc76;
+    }
+
+    .hero p {
+      color: #eee9ff;
+      max-width: 620px;
+    }
+
+    .hero-art {
+      border: 1px solid #ffffff50;
+      border-radius: 16px;
+      padding: 18px;
+      background: #241b48;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-art figcaption {
+      color: #e4d9ff;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Навигация */
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    nav a {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    nav a:hover {
+      background: #eee8ff;
+    }
+
+    /* Основные разделы */
+
+    section {
+      padding: 28px 32px;
+      margin-top: 17px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: 0 10px 24px #30245609;
+      scroll-margin-top: 12px;
+    }
+
+    .heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #eee8ff;
+      color: var(--violet);
+      font-weight: 900;
+    }
+
+    h2 {
+      font-size: clamp(23px, 3vw, 31px);
+      margin: 0 0 6px;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 20px 0 10px;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f7f7fd;
+    }
+
+    .card h3 {
+      margin: 0 0 7px;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .card .symbol {
+      font-size: 26px;
+      font-weight: 900;
+      display: block;
+      color: var(--violet);
+      margin-bottom: 9px;
+    }
+
+    .card.amber {
+      background: #fff6e2;
+      border-color: #f1dfb8;
+    }
+
+    .card.green {
+      background: #eaf7ef;
+      border-color: #cfe7d7;
+    }
+
+    .note {
+      padding: 13px 16px;
+      margin: 16px 0 0;
+      border-left: 4px solid var(--violet);
+      border-radius: 0 8px 8px 0;
+      background: #f1ecff;
+    }
+
+    .note.amber {
+      background: #fff4db;
+      border-color: #d79727;
+    }
+
+    .note.green {
+      background: #e9f7ee;
+      border-color: #389567;
+    }
+
+    /* Примеры программ */
+
+    .example {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 18px;
+      align-items: start;
+      margin: 15px 0;
+    }
+
+    .workspace {
+      background: #f3f5fa;
+      border: 1px solid #dfe3ed;
+      border-radius: 12px;
+      padding: 15px;
+      overflow-x: auto;
+    }
+
+    .workspace-label {
+      font: 750 11px/1.5 Consolas, monospace;
+      color: #676984;
+      letter-spacing: .07em;
+      margin-bottom: 10px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 260px;
+    }
+
+    /* Визуальные блоки Scratch */
+
+    .block {
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 6px;
+      padding: 8px 11px;
+      color: white;
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.55;
+      box-shadow: 0 2px 0 #0002;
+    }
+
+    .event {
+      background: var(--event);
+      color: #402d0e;
+      border-radius: 14px 14px 6px 6px;
+    }
+
+    .motion {
+      background: var(--motion);
+    }
+
+    .looks {
+      background: var(--looks);
+    }
+
+    .sensing {
+      background: var(--sensing);
+    }
+
+    .loop, .branch {
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 8px 8px 11px;
+      border-radius: 7px;
+      background: var(--control);
+      color: #392709;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 2px 0 #0002;
+    }
+
+    .inside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      background: #f9f8f2;
+      border-radius: 5px;
+      padding: 7px;
+      margin: 7px 0 0 13px;
+    }
+
+    .else {
+      display: block;
+      margin-top: 6px;
+    }
+
+    .condition {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 13px;
+      background: var(--operator);
+      color: white;
+      font-size: 12px;
+    }
+
+    .condition.sensor {
+      background: var(--sensing);
+    }
+
+    .value {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 0 6px;
+      color: #27304b;
+      background: white;
+      font-weight: 700;
+    }
+
+    /* Результаты выполнения программ */
+
+    .result {
+      border: 1px solid var(--line);
+      background: #fafaff;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .result h3 {
+      margin: 0 0 10px;
+    }
+
+    .result p:last-child {
+      margin-bottom: 0;
+    }
+
+    .result svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .result small {
+      display: block;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .response {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      background: #e7f6ec;
+      color: #245d3c;
+    }
+
+    .response.wrong {
+      background: #ffede9;
+      color: #903d35;
+    }
+
+    /* Схема управления клавиатурой */
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 44px);
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .key {
+      display: grid;
+      place-items: center;
+      height: 44px;
+      border: 1px solid #ccd1e2;
+      border-bottom: 4px solid #ccd1e2;
+      border-radius: 8px;
+      background: white;
+      color: var(--purple);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .up {
+      grid-column: 2;
+    }
+
+    .left {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .down {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .right {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    /* Сравнительная таблица */
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--purple);
+      color: white;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Вопросы для закрепления */
+
+    .questions {
+      background: #30254f;
+      color: white;
+      border: 0;
+    }
+
+    .questions .number {
+      color: #ffe08b;
+      background: #53427f;
+    }
+
+    .questions .sub {
+      color: #d5cdec;
+    }
+
+    .questions ol {
+      list-style: none;
+      counter-reset: q;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+
+    .questions li {
+      counter-increment: q;
+      position: relative;
+      padding: 12px 12px 12px 48px;
+      border: 1px solid #6c5a93;
+      background: #403162;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .questions li::before {
+      content: counter(q, decimal-leading-zero);
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      color: #30254f;
+      background: #ffda76;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 0 0;
+      font-size: 12px;
+    }
+
+    /* Адаптация для мобильных устройств */
+
+    @media (max-width: 760px) {
+      .hero, .example {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 25px;
+      }
+
+      .hero-art {
+        max-width: 480px;
+      }
+
+      .grid, .questions ol {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 21px 17px;
+      }
+
+      .wrap {
+        width: calc(100% - 18px);
+        padding-top: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .wrap {
+        width: 100%;
+        padding: 0;
+      }
+
+      section {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Обложка -->
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">
+          ИНФОРМАТИКА · 8 КЛАСС · ЧАСТЬ 2 ИЗ 4
+        </p>
+
+        <h1>Алгоритм<span> / Scratch</span></h1>
+
+        <p>
+          Как программа принимает решения, повторяет действия
+          и управляет персонажем? Изучаем три основные
+          алгоритмические конструкции.
+        </p>
+      </div>
+
+      <figure class="hero-art">
+        <svg viewBox="0 0 340 220"
+             role="img"
+             aria-label="Три конструкции: следование, ветвление и повторение">
+
+          <g fill="none"
+             stroke="#bdb0f3"
+             stroke-width="2.5"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M50 57V76m-5-5 5 5 5-5M50 104v19m-5-5 5 5 5-5"/>
+            <path d="M170 85v22H130v18m-5-5 5 5 5-5M170 107h40v18m-5-5 5 5 5-5"/>
+            <path d="M280 77v27m-5-5 5 5 5-5M280 140v18h44V60h-13m5-5-5 5 5 5"/>
+          </g>
+
+          <g font-family="Arial,sans-serif"
+             text-anchor="middle"
+             font-size="11"
+             font-weight="bold">
+
+            <rect x="13" y="29" width="74" height="28"
+                  rx="6" fill="#ffda76"/>
+            <text x="50" y="47" fill="#30254f">Начало</text>
+
+            <rect x="13" y="76" width="74" height="28"
+                  rx="6" fill="#477de0"/>
+            <text x="50" y="94" fill="white">Шаг 1</text>
+
+            <rect x="13" y="123" width="74" height="28"
+                  rx="6" fill="#477de0"/>
+            <text x="50" y="141" fill="white">Шаг 2</text>
+
+            <path d="M170 29 214 57 170 85 126 57Z"
+                  fill="#51bb88"/>
+            <text x="170" y="61" fill="#142e26">Условие</text>
+
+            <rect x="101" y="125" width="58" height="27"
+                  rx="5" fill="#477de0"/>
+            <text x="130" y="142" fill="white">Да</text>
+
+            <rect x="181" y="125" width="58" height="27"
+                  rx="5" fill="#a687df"/>
+            <text x="210" y="142" fill="#241b48">Нет</text>
+
+            <rect x="249" y="44" width="62" height="33"
+                  rx="6" fill="#ffda76"/>
+            <text x="280" y="64" fill="#30254f">Цикл</text>
+
+            <rect x="249" y="104" width="62" height="36"
+                  rx="6" fill="#477de0"/>
+            <text x="280" y="126" fill="white">Действие</text>
+
+            <text x="50" y="190" fill="#eee9ff">Следование</text>
+            <text x="170" y="190" fill="#eee9ff">Ветвление</text>
+            <text x="280" y="190" fill="#eee9ff">Повторение</text>
+          </g>
+        </svg>
+
+        <figcaption>
+          Схематическое представление трёх конструкций
+        </figcaption>
+      </figure>
+    </header>
+
+    <!-- Навигация -->
+
+    <nav aria-label="Содержание урока">
+      <a href="#recall">Повторение</a>
+      <a href="#types">Конструкции</a>
+      <a href="#sequence">Следование</a>
+      <a href="#branch">Ветвление</a>
+      <a href="#loops">Циклы</a>
+      <a href="#keyboard">Управление</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main>
+
+      <!-- 1. Повторение -->
+
+      <section id="recall">
+        <div class="heading">
+          <span class="number">01</span>
+          <div>
+            <h2>Вспомним Scratch</h2>
+            <p class="sub">
+              Что мы изучали на предыдущем занятии?
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Программа</strong> — последовательность команд,
+          предназначенная для выполнения компьютером.
+          <strong>Программирование</strong> — процесс создания программ.
+          Scratch — визуальный язык и среда программирования,
+          в которой команды представлены блоками.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <span class="symbol">▣</span>
+            <h3>Сцена и спрайты</h3>
+            <p>
+              Сцена — область выполнения проекта.
+              Спрайт — программируемый объект, например персонаж игры.
+            </p>
+          </article>
+
+          <article class="card amber">
+            <span class="symbol">▤</span>
+            <h3>Палитра блоков</h3>
+            <p>
+              Команды распределены по категориям: движение,
+              внешний вид, события, управление, сенсоры,
+              операторы и другие.
+            </p>
+          </article>
+
+          <article class="card green">
+            <span class="symbol">↳</span>
+            <h3>Скрипт</h3>
+            <p>
+              Соединённая последовательность блоков.
+              Скрипт может запускаться при нажатии зелёного
+              флага или при другом событии.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Алгоритмические конструкции -->
+
+      <section id="types">
+        <div class="heading">
+          <span class="number">02</span>
+          <div>
+            <h2>Три алгоритмические конструкции</h2>
+            <p class="sub">
+              Способы организации действий в алгоритме.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="symbol">1 → 2 → 3</span>
+            <h3>Следование</h3>
+            <p>
+              Действия выполняются одно за другим.
+              Пример: открыть учебник, найти параграф,
+              прочитать текст.
+            </p>
+          </article>
+
+          <article class="card green">
+            <span class="symbol">Да / Нет</span>
+            <h3>Ветвление</h3>
+            <p>
+              Действие выбирается по условию.
+              Пример: если идёт дождь, взять зонт;
+              иначе выйти без зонта.
+            </p>
+          </article>
+
+          <article class="card amber">
+            <span class="symbol">↻ × 10</span>
+            <h3>Повторение</h3>
+            <p>
+              Группа действий выполняется многократно.
+              Пример: выполнить десять приседаний.
+            </p>
+          </article>
+        </div>
+
+        <p class="note">
+          <strong>Важно:</strong> в одной программе можно сочетать
+          все три конструкции. Например, игра может постоянно
+          проверять условие и выполнять разные команды.
+        </p>
+      </section>
+
+      <!-- 3. Линейные алгоритмы -->
+
+      <section id="sequence">
+        <div class="heading">
+          <span class="number">03</span>
+          <div>
+            <h2>Линейный алгоритм</h2>
+            <p class="sub">
+              Команды выполняются последовательно.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Порядок блоков определяет результат.
+          Если поменять местами движение и поворот,
+          маршрут персонажа может измениться.
+        </p>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              ПРИМЕР 01 · МАРШРУТ
+            </div>
+
+            <div class="stack">
+              <div class="block event">
+                когда нажат зелёный флаг
+              </div>
+
+              <div class="block motion">
+                перейти в x: <span class="value">0</span>
+                y: <span class="value">0</span>
+              </div>
+
+              <div class="block motion">
+                повернуться в направлении
+                <span class="value">90°</span>
+              </div>
+
+              <div class="block looks">
+                говорить «Начинаю движение!»
+                <span class="value">2</span> сек.
+              </div>
+
+              <div class="block motion">
+                идти <span class="value">100</span> шагов
+              </div>
+
+              <div class="block motion">
+                повернуть ↻ на
+                <span class="value">90</span> градусов
+              </div>
+
+              <div class="block motion">
+                идти <span class="value">50</span> шагов
+              </div>
+
+              <div class="block looks">
+                говорить «Маршрут завершён!»
+                <span class="value">2</span> сек.
+              </div>
+            </div>
+          </div>
+
+          <figure class="result">
+            <h3>Результат программы</h3>
+
+            <svg viewBox="0 0 320 210"
+                 role="img"
+                 aria-label="Маршрут от точки 0,0 вправо на 100 шагов, затем вниз на 50 шагов">
+
+              <rect x="1" y="1" width="318" height="208"
+                    rx="9" fill="#f1f3fc" stroke="#d5d9ec"/>
+
+              <path d="M20 85H300M110 15V195"
+                    stroke="#a9b0c9"
+                    stroke-dasharray="4 4"/>
+
+              <path d="M110 85H230V145"
+                    fill="none"
+                    stroke="#6547c7"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+
+              <path d="M222 136l8 9 8-9"
+                    fill="none"
+                    stroke="#6547c7"
+                    stroke-width="4"
+                    stroke-linecap="round"/>
+
+              <circle cx="110" cy="85" r="6"
+                      fill="#25854c"/>
+
+              <g font-family="Arial,sans-serif"
+                 font-size="12" fill="#383657">
+
+                <text x="76" y="75">(0, 0)</text>
+                <text x="145" y="73">100 шагов</text>
+                <text x="240" y="113">50</text>
+                <text x="240" y="128">шагов</text>
+                <text x="177" y="169">(100, −50)</text>
+              </g>
+            </svg>
+
+            <small>
+              Поворот по часовой стрелке из направления 90°
+              ведёт вниз. Линия на схеме показывает путь,
+              а не рисунок пера.
+            </small>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4. Разветвляющиеся алгоритмы -->
+
+      <section id="branch">
+        <div class="heading">
+          <span class="number">04</span>
+          <div>
+            <h2>Разветвляющийся алгоритм</h2>
+            <p class="sub">
+              Программа выбирает действия в зависимости от условия.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Логическое условие</strong> — выражение,
+          которое может быть истинным или ложным.
+          Для проверки условий в Scratch используются,
+          в частности, блоки категорий «Сенсоры» и «Операторы».
+        </p>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              НЕПОЛНОЕ ВЕТВЛЕНИЕ
+            </div>
+
+            <div class="stack">
+              <div class="branch">
+                если
+                <span class="condition sensor">
+                  клавиша пробел нажата?
+                </span>
+                то
+
+                <div class="inside">
+                  <div class="block looks">
+                    говорить «Привет!» 2 сек.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3>Если … то</h3>
+            <p>
+              При истинном условии выполняются команды
+              внутри блока. Если условие ложно,
+              эти команды пропускаются.
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              ПРИМЕР 02 · ПОЛНОЕ ВЕТВЛЕНИЕ
+            </div>
+
+            <div class="stack">
+              <div class="block event">
+                когда нажат зелёный флаг
+              </div>
+
+              <div class="block sensing">
+                спросить «Сколько будет 5 + 3?» и ждать
+              </div>
+
+              <div class="branch">
+                если
+                <span class="condition">ответ = 8</span>
+                то
+
+                <div class="inside">
+                  <div class="block looks">
+                    говорить «Правильно!» 2 сек.
+                  </div>
+                </div>
+
+                <span class="else">иначе</span>
+
+                <div class="inside">
+                  <div class="block looks">
+                    говорить «Неверный ответ!» 2 сек.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3>Если … то … иначе</h3>
+            <p>
+              Выполняется одна из двух ветвей.
+              Блок «ответ» содержит введённый
+              пользователем ответ.
+            </p>
+
+            <div class="response">
+              Ответ: 8 → «Правильно!»
+            </div>
+
+            <div class="response wrong">
+              Ответ: 7 → «Неверный ответ!»
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Циклические алгоритмы -->
+
+      <section id="loops">
+        <div class="heading">
+          <span class="number">05</span>
+          <div>
+            <h2>Циклический алгоритм</h2>
+            <p class="sub">
+              Повторяем группу команд без их дублирования.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Тело цикла</strong> — команды, выполняемые
+          при каждом повторении. В Scratch существуют циклы
+          с заданным числом повторений, бесконечные циклы
+          и циклы до выполнения условия.
+        </p>
+
+        <h3>Цикл с заданным количеством повторений</h3>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              ПРИМЕР 03 · 10 ПОВТОРЕНИЙ
+            </div>
+
+            <div class="stack">
+              <div class="block event">
+                когда нажат зелёный флаг
+              </div>
+
+              <div class="loop">
+                повторить <span class="value">10</span> раз
+
+                <div class="inside">
+                  <div class="block motion">
+                    идти 10 шагов
+                  </div>
+
+                  <div class="block"
+                       style="background:var(--control);color:#392709">
+                    ждать 0,2 секунды
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3>10 × 10 = 100 шагов</h3>
+            <p>
+              Если на пути достаточно места и направление
+              не меняется, спрайт пройдёт 100 шагов.
+              После десятого повторения цикл завершится.
+            </p>
+          </div>
+        </div>
+
+        <h3>Бесконечный цикл</h3>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              ПРИМЕР 04 · НЕПРЕРЫВНОЕ ДВИЖЕНИЕ
+            </div>
+
+            <div class="stack">
+              <div class="block event">
+                когда нажат зелёный флаг
+              </div>
+
+              <div class="loop">
+                повторять всегда
+
+                <div class="inside">
+                  <div class="block motion">
+                    идти 5 шагов
+                  </div>
+
+                  <div class="block motion">
+                    если касается края, оттолкнуться
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3>Повторять всегда</h3>
+            <p>
+              Спрайт продолжает движение и отскакивает
+              от границ сцены до остановки скрипта
+              или проекта.
+            </p>
+          </div>
+        </div>
+
+        <h3>Цикл до выполнения условия</h3>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              СХЕМА БЛОКА
+            </div>
+
+            <div class="stack">
+              <div class="loop">
+                повторять пока не
+                <span class="condition">условие</span>
+
+                <div class="inside">
+                  <div class="block motion">
+                    команды тела цикла
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3>Повторять пока не …</h3>
+            <p>
+              Перед очередным повторением проверяется
+              условие. Пока оно ложно, выполняется тело
+              цикла. Когда оно истинно, цикл завершается.
+              Если оно истинно сразу, тело не выполняется
+              ни разу.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Совместное использование конструкций -->
+
+      <section id="keyboard">
+        <div class="heading">
+          <span class="number">06</span>
+          <div>
+            <h2>Объединяем цикл и ветвление</h2>
+            <p class="sub">
+              Пример управления персонажем с клавиатуры.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Чтобы персонаж реагировал на нажатия клавиш
+          на протяжении всей игры, поместим четыре
+          независимые проверки условий внутрь
+          бесконечного цикла.
+        </p>
+
+        <div class="example">
+          <div class="workspace">
+            <div class="workspace-label">
+              ПРИМЕР 05 · УПРАВЛЕНИЕ СПРАЙТОМ
+            </div>
+
+            <div class="stack">
+              <div class="block event">
+                когда нажат зелёный флаг
+              </div>
+
+              <div class="loop">
+                повторять всегда
+
+                <div class="inside">
+
+                  <div class="branch">
+                    если
+                    <span class="condition sensor">
+                      клавиша → нажата?
+                    </span>
+                    то
+
+                    <div class="inside">
+                      <div class="block motion">
+                        изменить x на 5
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="branch">
+                    если
+                    <span class="condition sensor">
+                      клавиша ← нажата?
+                    </span>
+                    то
+
+                    <div class="inside">
+                      <div class="block motion">
+                        изменить x на −5
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="branch">
+                    если
+                    <span class="condition sensor">
+                      клавиша ↑ нажата?
+                    </span>
+                    то
+
+                    <div class="inside">
+                      <div class="block motion">
+                        изменить y на 5
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="branch">
+                    если
+                    <span class="condition sensor">
+                      клавиша ↓ нажата?
+                    </span>
+                    то
+
+                    <div class="inside">
+                      <div class="block motion">
+                        изменить y на −5
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3>Координаты и направление</h3>
+
+            <div class="keypad"
+                 aria-label="Схема клавиш со стрелками">
+              <span class="key up">↑</span>
+              <span class="key left">←</span>
+              <span class="key down">↓</span>
+              <span class="key right">→</span>
+            </div>
+
+            <svg viewBox="0 0 260 195"
+                 role="img"
+                 aria-label="Положительное направление X вправо, положительное направление Y вверх">
+
+              <rect x="1" y="1" width="258" height="193"
+                    rx="8" fill="#f1f3fc" stroke="#d5d9ec"/>
+
+              <g stroke="#6547c7"
+                 stroke-width="2"
+                 fill="none">
+                <path d="M20 98H240m-7-5 7 5-7 5M130 176V19m-5 7 5-7 5 7"/>
+              </g>
+
+              <circle cx="130" cy="98" r="7"
+                      fill="#e6a32b"/>
+
+              <g font-family="Arial,sans-serif"
+                 font-size="12"
+                 fill="#383657"
+                 text-anchor="middle">
+                <text x="220" y="87">+X</text>
+                <text x="40" y="87">−X</text>
+                <text x="147" y="34">+Y</text>
+                <text x="147" y="169">−Y</text>
+                <text x="110" y="117">0</text>
+              </g>
+            </svg>
+
+            <p>
+              Координата X определяет положение
+              по горизонтали, Y — по вертикали.
+              Цикл постоянно проверяет все четыре условия.
+            </p>
+          </div>
+        </div>
+
+        <p class="note green">
+          <strong>Применение:</strong> подобные программы лежат
+          в основе игр, интерактивных моделей и анимаций.
+          Схемы блоков на сайте служат для изучения;
+          выполнение программы демонстрирует учитель в Scratch.
+        </p>
+      </section>
+
+      <!-- 7. Сравнение конструкций -->
+
+      <section id="compare">
+        <div class="heading">
+          <span class="number">07</span>
+          <div>
+            <h2>Сравним конструкции</h2>
+            <p class="sub">
+              Выбираем способ организации алгоритма
+              в зависимости от задачи.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Конструкция</th>
+                <th>Принцип работы</th>
+                <th>Средства Scratch</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Следование</td>
+                <td>Команды выполняются последовательно.</td>
+                <td>Последовательно соединённые блоки.</td>
+              </tr>
+
+              <tr>
+                <td>Ветвление</td>
+                <td>Выбор действий по условию.</td>
+                <td>
+                  «Если … то»,
+                  «Если … то … иначе».
+                </td>
+              </tr>
+
+              <tr>
+                <td>Повторение</td>
+                <td>Многократное выполнение команд.</td>
+                <td>
+                  «Повторить … раз»,
+                  «Повторять всегда»,
+                  «Повторять пока не …».
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note amber">
+          <strong>Вывод:</strong> следование определяет порядок
+          действий, ветвление позволяет программе принимать
+          решения, а циклы — многократно выполнять действия.
+          Вместе они дают возможность создавать сложные программы.
+        </p>
+
+        <p style="margin:16px 0 0;font-size:13px;color:var(--muted)">
+          Среда программирования:
+          <a href="https://scratch.mit.edu/"
+             target="_blank"
+             rel="noopener noreferrer">
+            официальный сайт Scratch
+          </a>.
+          Все схемы блоков и координат в этом материале
+          выполнены средствами HTML, CSS и SVG.
+        </p>
+      </section>
+
+      <!-- 8. Ровно 12 вопросов для закрепления -->
+
+      <section class="questions" id="questions">
+        <div class="heading">
+          <span class="number">12</span>
+          <div>
+            <h2>12 вопросов для закрепления</h2>
+            <p class="sub">
+              Ответь устно или письменно в тетради.
+            </p>
+          </div>
+        </div>
+
+        <ol>
+          <li>
+            Какие основные алгоритмические конструкции существуют?
+          </li>
+
+          <li>
+            Что называют линейным алгоритмом?
+          </li>
+
+          <li>
+            Как порядок команд влияет на результат
+            выполнения программы?
+          </li>
+
+          <li>
+            Что называют разветвляющимся алгоритмом?
+          </li>
+
+          <li>
+            Что такое логическое условие?
+          </li>
+
+          <li>
+            Чем полное ветвление отличается от неполного?
+          </li>
+
+          <li>
+            Что называют циклическим алгоритмом?
+          </li>
+
+          <li>
+            Что такое тело цикла?
+          </li>
+
+          <li>
+            Для чего используется блок «Повторить … раз»?
+          </li>
+
+          <li>
+            Чем цикл «Повторять всегда» отличается
+            от цикла «Повторять пока не …»?
+          </li>
+
+          <li>
+            Можно ли использовать ветвление внутри цикла?
+          </li>
+
+          <li>
+            Какие алгоритмические конструкции используются
+            при создании компьютерных игр в Scratch?
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer>
+      Информатика · 8 класс · Основы программирования
+      на языке Scratch · Часть 2 из 4
+    </footer>
+
+  </div>
+</body>
+</html>
