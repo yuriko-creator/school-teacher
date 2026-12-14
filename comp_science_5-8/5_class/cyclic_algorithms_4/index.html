@@ -1,0 +1,1473 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информатика, 5 класс. Практическая работа № 15: геометрические розетки и вложенные циклы в Scratch.">
+  <title>Геометрическая розетка — Scratch · 5 класс</title>
+
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffdf8;
+      --ink: #23352f;
+      --muted: #58695f;
+      --line: #dddcd0;
+      --green: #245747;
+      --lime: #e1ee9c;
+      --gold: #ffd27b;
+      --red: #a64d37;
+      --blue: #2865b9;
+      --pen: #19785e;
+      --purple: #8050b7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, p, figure {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+    }
+
+    a {
+      color: var(--green);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #c37e28;
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1100px, calc(100% - 28px));
+      margin: auto;
+      padding: 18px 0 40px;
+    }
+
+    /* Обложка сайта */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: center;
+      background: #183e35;
+      color: white;
+      padding: 38px;
+      border-radius: 24px;
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 12px 0 16px;
+      font-size: clamp(35px, 5.7vw, 65px);
+      letter-spacing: -.05em;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #e0e9df;
+    }
+
+    .hero-art {
+      border: 1px solid #54766a;
+      border-radius: 18px;
+      background: #21493e;
+      padding: 14px;
+      margin: 0;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      max-height: 330px;
+      display: block;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hero-art figcaption {
+      color: #e0e9df;
+    }
+
+    /* Навигация */
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    nav a {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 20px;
+      font-weight: 750;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #e9efdb;
+    }
+
+    /* Основные разделы */
+
+    section {
+      margin-top: 16px;
+      padding: 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      scroll-margin-top: 12px;
+      box-shadow: 0 10px 24px #22382d09;
+    }
+
+    .heading {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 39px;
+      height: 39px;
+      border-radius: 10px;
+      background: #dfead6;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0 0 5px;
+      font-size: clamp(23px, 3vw, 31px);
+      letter-spacing: -.025em;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin: 18px 0 8px;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .tile {
+      border: 1px solid #d6e0d1;
+      background: #eff5e9;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .tile h3 {
+      margin: 0 0 7px;
+    }
+
+    .tile p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .tile.amber {
+      background: #fff3dc;
+      border-color: #eed9b7;
+    }
+
+    .tile.blue {
+      background: #edf2fc;
+      border-color: #d6e0f0;
+    }
+
+    .note {
+      padding: 13px 15px;
+      margin: 16px 0;
+      border-left: 4px solid #51856b;
+      border-radius: 0 8px 8px 0;
+      background: #edf4e5;
+    }
+
+    .note.warn {
+      background: #fff0dd;
+      border-color: #c47d3e;
+    }
+
+    /* Формула построения орнаментов */
+
+    .formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 10px;
+      background: #1e493d;
+      color: #fff;
+      border-radius: 12px;
+      font-size: clamp(16px, 2.4vw, 25px);
+      font-weight: 850;
+    }
+
+    .formula b {
+      color: var(--gold);
+    }
+
+    .angles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .angle {
+      background: #f2f4e9;
+      border: 1px solid #dce1ce;
+      border-radius: 9px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .angle strong {
+      display: block;
+      font-size: 23px;
+      color: var(--green);
+    }
+
+    .angle small {
+      color: var(--muted);
+    }
+
+    /* Практические задания */
+
+    .example {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace {
+      background: #f0f3f5;
+      border: 1px solid #d9e0e3;
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+    }
+
+    /* Имитация программных блоков Scratch */
+
+    .block {
+      width: fit-content;
+      max-width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 750;
+      box-shadow: 0 2px 0 #0002;
+    }
+
+    .event {
+      background: #ffdb65;
+      color: #46350d;
+      border-radius: 13px 13px 6px 6px;
+    }
+
+    .pen {
+      background: var(--pen);
+    }
+
+    .looks {
+      background: var(--purple);
+    }
+
+    .loop {
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px;
+      border-radius: 7px;
+      background: #f3b84e;
+      color: #3e2b0b;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 2px 0 #0002;
+    }
+
+    .inside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      margin: 7px 0 0 10px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #fff4d8;
+    }
+
+    .value {
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 12px;
+      background: #fff;
+      color: #293a3e;
+    }
+
+    /* Образцы готовых орнаментов */
+
+    .preview {
+      margin: 0;
+      background: #f8f9f0;
+      border: 1px solid #dce1cf;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .preview svg {
+      width: 100%;
+      max-height: 310px;
+      display: block;
+    }
+
+    .filename {
+      display: block;
+      background: #e8efdf;
+      color: #264f3d;
+      padding: 9px 11px;
+      border-radius: 7px;
+      font: 700 13px/1.5 Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    ol {
+      padding-left: 23px;
+    }
+
+    ol li {
+      margin: 6px 0;
+    }
+
+    .result {
+      margin: 12px 0;
+      padding: 10px 12px;
+      border: 1px dashed #9db59a;
+      background: #f1f6e8;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    /* Раскрывающиеся подсказки */
+
+    details {
+      margin: 12px 0;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7f6ef;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    details p {
+      margin: 10px 0 0;
+    }
+
+    /* Самопроверка */
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f6f7ef;
+    }
+
+    .checklist li::before {
+      content: '✓ ';
+      color: #317c54;
+      font-weight: 900;
+    }
+
+    /* Вопросы для закрепления */
+
+    .questions {
+      background: #183e35;
+      color: #fff;
+      border-color: #183e35;
+    }
+
+    .questions .number {
+      background: var(--lime);
+      color: #183e35;
+    }
+
+    .questions .sub {
+      color: #d5e3d6;
+    }
+
+    .questions ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      list-style: none;
+      counter-reset: q;
+      padding: 0;
+      margin: 0;
+    }
+
+    .questions li {
+      counter-increment: q;
+      position: relative;
+      margin: 0;
+      padding: 12px 12px 12px 48px;
+      border-radius: 9px;
+      border: 1px solid #54776b;
+      background: #244c40;
+      font-size: 14px;
+    }
+
+    .questions li::before {
+      content: counter(q, decimal-leading-zero);
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      background: var(--gold);
+      color: #26352d;
+      border-radius: 6px;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* Адаптация под мобильные устройства */
+
+    @media (max-width: 760px) {
+      .hero, .example, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 24px 18px;
+      }
+
+      section {
+        padding: 21px 16px;
+      }
+
+      .angles, .checklist, .questions ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .checklist, .questions ol {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      section {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- Обложка сайта -->
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">
+          ИНФОРМАТИКА · 5 КЛАСС · ЧАСТЬ 4/4 · ПЗ № 15
+        </p>
+
+        <h1>Геометрическая <span>розетка</span></h1>
+
+        <p>
+          Одна фигура, два вложенных цикла и целый орнамент!
+          Закрепляем циклические алгоритмы в Scratch
+          перед контрольной работой.
+        </p>
+      </div>
+
+      <figure class="hero-art">
+        <svg viewBox="-125 -125 250 250"
+             role="img"
+             aria-label="Розетка из двенадцати квадратов, повёрнутых на 30 градусов">
+
+          <defs>
+            <path id="hero-square" d="M0 0H80V80H0Z"/>
+          </defs>
+
+          <circle r="114"
+                  fill="none"
+                  stroke="#54766a"
+                  stroke-dasharray="3 5"/>
+
+          <g fill="none"
+             stroke="#edda90"
+             stroke-width="1.7"
+             stroke-linejoin="round">
+
+            <use href="#hero-square"/>
+            <use href="#hero-square" transform="rotate(30)"/>
+            <use href="#hero-square" transform="rotate(60)"/>
+            <use href="#hero-square" transform="rotate(90)"/>
+            <use href="#hero-square" transform="rotate(120)"/>
+            <use href="#hero-square" transform="rotate(150)"/>
+            <use href="#hero-square" transform="rotate(180)"/>
+            <use href="#hero-square" transform="rotate(210)"/>
+            <use href="#hero-square" transform="rotate(240)"/>
+            <use href="#hero-square" transform="rotate(270)"/>
+            <use href="#hero-square" transform="rotate(300)"/>
+            <use href="#hero-square" transform="rotate(330)"/>
+
+          </g>
+
+          <circle r="3" fill="#fff"/>
+
+        </svg>
+
+        <figcaption>
+          12 квадратов · поворот 30° · общая начальная точка
+        </figcaption>
+      </figure>
+    </header>
+
+    <!-- Навигация -->
+
+    <nav aria-label="Содержание урока">
+      <a href="#recall">Повторение</a>
+      <a href="#rule">Принцип розетки</a>
+      <a href="#task1">Задание 1</a>
+      <a href="#task2">Задание 2</a>
+      <a href="#task3">Задание 3</a>
+      <a href="#check">Проверка</a>
+      <a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main>
+
+      <!-- Раздел 1. Повторение -->
+
+      <section id="recall">
+        <div class="heading">
+          <span class="number">01</span>
+
+          <div>
+            <h2>Вспомним циклы</h2>
+
+            <p class="sub">
+              От отдельных фигур и рядов квадратов —
+              к круговому узору.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Циклический алгоритм</strong>
+          содержит повторяющуюся последовательность команд.
+          Команды, которые выполняются при каждом повторении,
+          образуют <strong>тело цикла</strong>.
+        </p>
+
+        <div class="grid">
+
+          <article class="tile">
+            <h3>Повторить N раз</h3>
+
+            <p>
+              Команды выполняются заданное количество раз,
+              затем цикл завершается.
+            </p>
+          </article>
+
+          <article class="tile amber">
+            <h3>Повторять всегда</h3>
+
+            <p>
+              Команды выполняются до остановки скрипта
+              или проекта.
+            </p>
+          </article>
+
+          <article class="tile blue">
+            <h3>Вложенный цикл</h3>
+
+            <p>
+              Один цикл находится внутри другого.
+              Внутренний цикл выполняется полностью
+              при каждом повторении внешнего.
+            </p>
+          </article>
+
+        </div>
+
+        <p>
+          В прошлой работе мы использовали циклы
+          для построения рядов квадратов.
+
+          Сегодня будем рисовать фигуры из одной точки,
+          поворачивая исполнителя после каждой фигуры.
+        </p>
+      </section>
+
+      <!-- Раздел 2. Принцип создания розетки -->
+
+      <section id="rule">
+        <div class="heading">
+          <span class="number">02</span>
+
+          <div>
+            <h2>Как устроена розетка?</h2>
+
+            <p class="sub">
+              Внутренний цикл рисует фигуру,
+              внешний — повторяет её с поворотом.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid">
+
+          <article class="tile blue">
+            <h3>1. Нарисуй фигуру</h3>
+
+            <p>
+              Квадрат: 4 повторения движения и поворота на 90°.
+              Равносторонний треугольник: 3 повторения
+              с поворотом на 120°.
+            </p>
+          </article>
+
+          <article class="tile amber">
+            <h3>2. Повернись</h3>
+
+            <p>
+              После замыкания фигуры исполнитель находится
+              в начальной точке. Поверни его на угол
+              между соседними фигурами.
+            </p>
+          </article>
+
+          <article class="tile">
+            <h3>3. Повтори</h3>
+
+            <p>
+              Внешний цикл повторяет рисование фигуры
+              и дополнительный поворот.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="formula">
+          <b>Количество фигур</b> × угол поворота = 360°
+        </div>
+
+        <p class="sub" style="margin-top: 8px">
+          Для наших орнаментов с равными угловыми промежутками
+          за один полный оборот.
+        </p>
+
+        <div class="angles">
+
+          <div class="angle">
+            <strong>90°</strong>
+            <small>4 фигуры</small>
+          </div>
+
+          <div class="angle">
+            <strong>60°</strong>
+            <small>6 фигур</small>
+          </div>
+
+          <div class="angle">
+            <strong>45°</strong>
+            <small>8 фигур</small>
+          </div>
+
+          <div class="angle">
+            <strong>30°</strong>
+            <small>12 фигур</small>
+          </div>
+
+        </div>
+
+        <div class="note">
+          <strong>Не перепутай:</strong>
+          90° — поворот при рисовании стороны квадрата,
+          а 30° или 45° — поворот после завершения всего квадрата.
+
+          Это разные команды в разных циклах.
+        </div>
+
+        <h3>Подготовка к практической работе</h3>
+
+        <p>
+          Открой Scratch, создай новый проект
+          и подключи расширение «Перо».
+
+          Все схемы ниже — образцы для сборки программы
+          в Scratch, а не работающие программы на сайте.
+        </p>
+      </section>
+
+      <!-- Раздел 3. Первое практическое задание -->
+
+      <section id="task1">
+        <div class="heading">
+          <span class="number">03</span>
+
+          <div>
+            <h2>Задание 1. Квадратный орнамент</h2>
+
+            <p class="sub">
+              Работа по образцу · 12 квадратов
+              со стороной 80 шагов.
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+
+          <!-- Схема программных блоков -->
+
+          <div class="workspace">
+            <div class="label">
+              СОБЕРИ ПРОГРАММУ В SCRATCH
+            </div>
+
+            <div class="stack">
+
+              <div class="block event">
+                когда нажат зелёный флаг
+              </div>
+
+              <div class="block pen">
+                поднять перо
+              </div>
+
+              <div class="block pen">
+                стереть всё
+              </div>
+
+              <div class="block looks">
+                показаться
+              </div>
+
+              <div class="block">
+                перейти в x:
+                <span class="value">0</span>
+                y:
+                <span class="value">0</span>
+              </div>
+
+              <div class="block">
+                повернуться в направлении
+                <span class="value">90°</span>
+              </div>
+
+              <div class="block pen">
+                установить цвет пера
+                <span class="value">синий</span>
+              </div>
+
+              <div class="block pen">
+                установить размер пера
+                <span class="value">2</span>
+              </div>
+
+              <div class="block pen">
+                опустить перо
+              </div>
+
+              <!-- Внешний цикл -->
+
+              <div class="loop">
+                повторить
+                <span class="value">12</span>
+                раз — внешний цикл
+
+                <div class="inside">
+
+                  <!-- Внутренний цикл -->
+
+                  <div class="loop">
+                    повторить
+                    <span class="value">4</span>
+                    раза — внутренний цикл
+
+                    <div class="inside">
+
+                      <div class="block">
+                        идти
+                        <span class="value">80</span>
+                        шагов
+                      </div>
+
+                      <div class="block">
+                        повернуть ↻ на
+                        <span class="value">90</span>
+                        градусов
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="block">
+                    повернуть ↻ на
+                    <span class="value">30</span>
+                    градусов
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="block pen">
+                поднять перо
+              </div>
+
+              <div class="block looks">
+                спрятаться
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Ожидаемый результат -->
+
+          <div>
+            <figure class="preview">
+
+              <svg viewBox="-125 -125 250 250"
+                   role="img"
+                   aria-label="Ожидаемый орнамент из 12 синих квадратов">
+
+                <defs>
+                  <path id="square-one" d="M0 0H80V80H0Z"/>
+                </defs>
+
+                <g fill="none"
+                   stroke="#2865b9"
+                   stroke-width="2"
+                   stroke-linejoin="round">
+
+                  <use href="#square-one"/>
+                  <use href="#square-one" transform="rotate(30)"/>
+                  <use href="#square-one" transform="rotate(60)"/>
+                  <use href="#square-one" transform="rotate(90)"/>
+                  <use href="#square-one" transform="rotate(120)"/>
+                  <use href="#square-one" transform="rotate(150)"/>
+                  <use href="#square-one" transform="rotate(180)"/>
+                  <use href="#square-one" transform="rotate(210)"/>
+                  <use href="#square-one" transform="rotate(240)"/>
+                  <use href="#square-one" transform="rotate(270)"/>
+                  <use href="#square-one" transform="rotate(300)"/>
+                  <use href="#square-one" transform="rotate(330)"/>
+
+                </g>
+              </svg>
+
+              <figcaption>
+                Схема результата: 12 × 30° = 360°
+              </figcaption>
+
+            </figure>
+
+            <ol>
+              <li>
+                Собери блоки по образцу.
+                Вложи цикл рисования квадрата во внешний цикл.
+              </li>
+
+              <li>
+                Запусти проект зелёным флагом.
+              </li>
+
+              <li>
+                Проверь, что квадраты выходят из общей точки,
+                а поворот на 30° выполняется
+                после каждого квадрата.
+              </li>
+
+              <li>
+                Объясни назначение двух циклов
+                и сохрани проект.
+              </li>
+            </ol>
+
+            <div class="result">
+              <strong>Ожидаемый результат:</strong>
+              розетка из 12 одинаковых квадратов.
+            </div>
+
+            <span class="filename">
+              Квадратный орнамент.sb3
+            </span>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 4. Второе практическое задание -->
+
+      <section id="task2">
+        <div class="heading">
+          <span class="number">04</span>
+
+          <div>
+            <h2>Задание 2. Разноцветная розетка</h2>
+
+            <p class="sub">
+              Изменение готовой программы · 8 квадратов.
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+
+          <div>
+
+            <ol>
+              <li>
+                Открой проект первого задания.
+              </li>
+
+              <li>
+                Измени число повторений внешнего цикла
+                с 12 до 8.
+              </li>
+
+              <li>
+                Замени поворот после квадрата
+                с 30° на 45°.
+              </li>
+
+              <li>
+                Уменьши сторону квадрата
+                с 80 до 60 шагов.
+              </li>
+
+              <li>
+                Добавь во внешний цикл изменение цвета пера
+                на 25 после рисования каждого квадрата.
+              </li>
+
+              <li>
+                Запусти, сравни узоры и сохрани новый файл,
+                не заменяя первый.
+              </li>
+            </ol>
+
+            <div class="workspace">
+              <div class="label">
+                НОВОЕ СОДЕРЖАНИЕ ВНЕШНЕГО ЦИКЛА
+              </div>
+
+              <div class="loop">
+                повторить
+                <span class="value">8</span> раз
+
+                <div class="inside">
+
+                  <div class="loop">
+                    повторить
+                    <span class="value">4</span> раза
+
+                    <div class="inside">
+
+                      <div class="block">
+                        идти
+                        <span class="value">60</span>
+                        шагов
+                      </div>
+
+                      <div class="block">
+                        повернуть ↻ на
+                        <span class="value">90</span>
+                        градусов
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="block pen">
+                    изменить цвет пера на
+                    <span class="value">25</span>
+                  </div>
+
+                  <div class="block">
+                    повернуть ↻ на
+                    <span class="value">45</span>
+                    градусов
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="result">
+              <strong>Ожидаемый результат:</strong>
+              восемь квадратов разных цветов
+              с общей начальной точкой.
+            </div>
+
+            <span class="filename">
+              Разноцветная розетка.sb3
+            </span>
+
+          </div>
+
+          <figure class="preview">
+
+            <svg viewBox="-100 -100 200 200"
+                 role="img"
+                 aria-label="Восемь разноцветных квадратов с поворотом на 45 градусов">
+
+              <defs>
+                <path id="square-color" d="M0 0H60V60H0Z"/>
+              </defs>
+
+              <g fill="none"
+                 stroke-width="2"
+                 stroke-linejoin="round">
+
+                <use href="#square-color"
+                     stroke="#2865b9"/>
+
+                <use href="#square-color"
+                     transform="rotate(45)"
+                     stroke="#7537b9"/>
+
+                <use href="#square-color"
+                     transform="rotate(90)"
+                     stroke="#b92c96"/>
+
+                <use href="#square-color"
+                     transform="rotate(135)"
+                     stroke="#c5323e"/>
+
+                <use href="#square-color"
+                     transform="rotate(180)"
+                     stroke="#bb6b21"/>
+
+                <use href="#square-color"
+                     transform="rotate(225)"
+                     stroke="#8a8318"/>
+
+                <use href="#square-color"
+                     transform="rotate(270)"
+                     stroke="#468b37"/>
+
+                <use href="#square-color"
+                     transform="rotate(315)"
+                     stroke="#138977"/>
+
+              </g>
+            </svg>
+
+            <figcaption>
+              8 × 45° = 360°. Цвета на схеме условные.
+            </figcaption>
+
+          </figure>
+        </div>
+      </section>
+
+      <!-- Раздел 5. Третье практическое задание -->
+
+      <section id="task3">
+        <div class="heading">
+          <span class="number">05</span>
+
+          <div>
+            <h2>Задание 3. Треугольный орнамент</h2>
+
+            <p class="sub">
+              Самостоятельная работа ·
+              6 равносторонних треугольников.
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+
+          <div>
+
+            <ol>
+              <li>
+                Создай новый вариант программы
+                на основе предыдущего проекта.
+              </li>
+
+              <li>
+                Замени квадрат равносторонним треугольником
+                со стороной 90 шагов.
+
+                Самостоятельно определи число повторений
+                и угол поворота внутри фигуры.
+              </li>
+
+              <li>
+                Установи внешний цикл на 6 повторений.
+                Рассчитай угол между фигурами.
+              </li>
+
+              <li>
+                Выбери цвет и размер пера.
+                При желании убери блок изменения цвета.
+              </li>
+
+              <li>
+                Запусти проект, исправь ошибки
+                и сохрани результат под новым именем.
+              </li>
+            </ol>
+
+            <details>
+              <summary>
+                Подсказка для самопроверки
+              </summary>
+
+              <p>
+                Внутренний цикл: 3 повторения,
+                поворот 120°.
+
+                Внешний цикл: 6 повторений,
+                поворот между треугольниками 60°
+                (360 : 6).
+              </p>
+            </details>
+
+            <div class="result">
+              <strong>Ожидаемый результат:</strong>
+              шесть равносторонних треугольников
+              образуют симметричный орнамент.
+            </div>
+
+            <span class="filename">
+              Треугольный орнамент.sb3
+            </span>
+
+          </div>
+
+          <figure class="preview">
+
+            <svg viewBox="-105 -105 210 210"
+                 role="img"
+                 aria-label="Орнамент из шести треугольников, образующих правильный шестиугольник">
+
+              <defs>
+                <path id="triangle"
+                      d="M0 0H90L45 77.9423Z"/>
+              </defs>
+
+              <g fill="none"
+                 stroke="#a64d37"
+                 stroke-width="2"
+                 stroke-linejoin="round">
+
+                <use href="#triangle"/>
+                <use href="#triangle" transform="rotate(60)"/>
+                <use href="#triangle" transform="rotate(120)"/>
+                <use href="#triangle" transform="rotate(180)"/>
+                <use href="#triangle" transform="rotate(240)"/>
+                <use href="#triangle" transform="rotate(300)"/>
+
+              </g>
+
+            </svg>
+
+            <figcaption>
+              Шесть треугольников с общей вершиной.
+            </figcaption>
+
+          </figure>
+        </div>
+
+        <div class="note">
+          <strong>
+            Дополнительное задание «Авторский орнамент».
+          </strong>
+
+          Придумай свой узор. Измени количество фигур,
+          углы, длину сторон, цвет и размер пера.
+
+          Старайся, чтобы рисунок помещался на сцене.
+          Объясни, какие параметры изменил и почему.
+        </div>
+
+      </section>
+
+      <!-- Раздел 6. Проверка практической работы -->
+
+      <section id="check">
+        <div class="heading">
+          <span class="number">06</span>
+
+          <div>
+            <h2>Проверка результата</h2>
+
+            <p class="sub">
+              Перед сдачей проверь все три проекта.
+            </p>
+          </div>
+        </div>
+
+        <ul class="checklist">
+
+          <li>
+            Внутренний цикл рисует замкнутую фигуру.
+          </li>
+
+          <li>
+            Внешний цикл повторяет фигуру нужное число раз.
+          </li>
+
+          <li>
+            Поворот между фигурами стоит после внутреннего цикла.
+          </li>
+
+          <li>
+            Орнамент строится из одной начальной точки.
+          </li>
+
+          <li>
+            При повторном запуске старый рисунок стирается.
+          </li>
+
+          <li>
+            Три проекта сохранены в отдельных файлах SB3.
+          </li>
+
+        </ul>
+
+        <h3>Типичные ошибки</h3>
+
+        <div class="grid">
+
+          <article class="tile amber">
+            <h3>Фигура не замыкается</h3>
+
+            <p>
+              Проверь число повторений
+              и угол поворота внутри фигуры.
+            </p>
+          </article>
+
+          <article class="tile amber">
+            <h3>Узор получился неверным</h3>
+
+            <p>
+              Проверь внешний цикл
+              и положение дополнительного поворота.
+            </p>
+          </article>
+
+          <article class="tile amber">
+            <h3>Лишние линии</h3>
+
+            <p>
+              Подними перо перед начальным перемещением
+              и очисти сцену.
+
+              Опускай перо только перед рисованием.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="note warn">
+          <strong>Критерии оценки:</strong>
+
+          точность фигур и узоров,
+          правильная вложенность циклов,
+          самостоятельность третьего задания,
+          исправление ошибок и сохранение файлов.
+        </div>
+
+        <h3>Если нет компьютера</h3>
+
+        <p>
+          Письменно ответь на все 12 вопросов ниже.
+          Они помогут подготовиться к контрольной работе.
+        </p>
+      </section>
+
+      <!-- Заключительный раздел. Ровно 12 вопросов -->
+
+      <section class="questions" id="questions">
+        <div class="heading">
+          <span class="number">12</span>
+
+          <div>
+            <h2>Вопросы для закрепления</h2>
+
+            <p class="sub">
+              Подготовка к контрольной работе
+              по циклическим алгоритмам.
+            </p>
+          </div>
+        </div>
+
+        <ol>
+
+          <li>
+            Что называют циклическим алгоритмом?
+          </li>
+
+          <li>
+            Что такое тело цикла?
+          </li>
+
+          <li>
+            Для чего используются циклические алгоритмы?
+          </li>
+
+          <li>
+            Чем цикл с заданным количеством повторений
+            отличается от бесконечного цикла?
+          </li>
+
+          <li>
+            Какие блоки Scratch используются
+            для организации циклов?
+          </li>
+
+          <li>
+            Что называют вложенным циклом?
+          </li>
+
+          <li>
+            Сколько повторений необходимо выполнить
+            для рисования квадрата?
+          </li>
+
+          <li>
+            На сколько градусов нужно поворачивать исполнителя
+            при рисовании равностороннего треугольника?
+          </li>
+
+          <li>
+            Какую задачу выполняет внутренний цикл
+            при создании геометрической розетки?
+          </li>
+
+          <li>
+            Для чего используется внешний цикл
+            при построении орнамента?
+          </li>
+
+          <li>
+            На сколько градусов необходимо поворачивать
+            исполнителя между фигурами, чтобы получить
+            круговой узор из восьми квадратов?
+          </li>
+
+          <li>
+            Какие параметры программы можно изменить,
+            чтобы получить новый геометрический узор?
+          </li>
+
+        </ol>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
