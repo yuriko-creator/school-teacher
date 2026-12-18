@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ввод текста в редакторе Блокнот · Информатика, 7 класс</title>
+  <style>
+@font-face{font-family:Onest;src:url(onest.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Lora;src:url(lora.ttf);font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#282c26;--olive:#53613f;--sage:#e9eddd;--paper:#fffdf8;--gold:#f2ca88}
+body{margin:0;color:var(--ink);background:#f2eee6;font:1.07rem/1.58 Onest,Arial,sans-serif}
+main{width:min(1160px,94%);margin:26px auto 50px}
+a,summary{color:var(--olive);font-weight:650}
+:focus-visible{outline:3px solid #cf842c;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Lora,Georgia,serif;letter-spacing:-.04em;line-height:1.13}
+p+p,li+li{margin-top:10px}
+header{position:relative;isolation:isolate;overflow:hidden;padding:48px 4.5%;
+  color:var(--paper);border-radius:24px;background-color:#272c2a;
+  background-image:linear-gradient(#fff1 1px,transparent 1px),
+  linear-gradient(90deg,#fff1 1px,transparent 1px),
+  radial-gradient(ellipse at 82% 50%,#49524c,transparent 50%);
+  background-size:34px 34px,34px 34px,100% 100%;
+  box-shadow:0 12px 30px #292c2b21}
+.meta,.actions,a,nav,h2,summary,label,.entry{display:flex;align-items:center;gap:10px}
+.meta{color:var(--gold);font-size:.84rem;text-transform:uppercase;letter-spacing:.11em;font-weight:650}
+.meta img{width:24px}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);margin:20px 0 16px}
+em{color:var(--gold)}
+header p{max-width:min(53%,490px);color:#e5e6de;font-size:1.15rem}
+.actions{margin-top:26px;gap:14px;flex-wrap:wrap}
+a{text-decoration:none;justify-content:center}
+.actions a{padding:12px 21px;border-radius:12px;border:1px solid #ffffff65;color:white;font-size:1rem}
+.actions a:first-child{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.actions img,nav img{width:20px}
+.actions a:hover{background:#ffffff19}
+.actions a:first-child:hover{background:#ffdfaa}
+
+/* Луна и сочетание клавиш для сохранения */
+.sky{position:absolute;right:2%;top:50%;width:41%;aspect-ratio:1.18;
+  transform:translateY(-50%);z-index:-1;font-size:min(1vw,12px)}
+.sky:before,.sky:after{content:"";position:absolute;inset:30% -3% 35%;
+  border:1px solid #ecd297af;border-radius:100%;transform:rotate(-22deg)}
+.sky:after{clip-path:inset(50% 0 0)}
+.moon{position:absolute;inset:7% 0 0 19%;width:62%;border-radius:50%;
+  clip-path:circle(44%);filter:sepia(.22) contrast(1.09)}
+.stars{position:absolute;top:17%;left:18%;color:var(--gold);font-size:2em;
+  text-shadow:13.6em 7.5em #ffe6ad,1.3em 10.1em #fff,14.2em .5em #fff}
+.sky i{position:absolute;left:8%;top:37%;background:#fff;width:4px;height:4px;
+  border-radius:50%;box-shadow:4em -6em #eee,9em 3em #fff,1em 14em #fff,
+  34em -10em #fff,31em 6em #fff,28em 14em #fff,26em -10em #ebbb64,
+  7em -10em #fff,33em 1em 0 3px #efbb6e,2em 10em 0 3px #edbc79}
+.caps{position:absolute;top:61%;left:17%;z-index:2;display:flex;align-items:center;
+  gap:.33em;color:white;text-shadow:0 1px 5px #232923;font:bold 3.2em/1 Onest,sans-serif;
+  transform:rotate(-9deg);filter:drop-shadow(0 12px 10px #0006)}
+.caps b{text-shadow:none;width:3.85em;padding:.57em 0;text-align:center;border-radius:.39em;color:#373932;
+  border:2px solid #fffcf4;background:linear-gradient(150deg,#fffef7,#e9e3d8);
+  box-shadow:inset 0 0 0 4px #f4f0e5,0 .12em #c7bfae,0 .32em #afa796,0 .39em #171917}
+.caps b:last-child{width:2.4em;background:linear-gradient(145deg,#ffe6ae,#eeba6b);
+  border-color:#ffdc95;box-shadow:inset 0 0 0 4px #f8cc85,0 .12em #d19748,0 .32em #b07838,0 .39em #171917}
+
+/* Разделы урока */
+nav{margin:20px 0;flex-wrap:wrap;justify-content:space-between}
+nav a{font-size:.95rem;background:var(--paper);border:1px solid #ddd8cb;
+  padding:10px 14px;border-radius:30px;flex:auto;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--sage)}
+section{padding:32px 3.4%;margin-top:22px;border-radius:20px;background:var(--paper);
+  border:1px solid #e1ddd2;box-shadow:0 6px 16px #3730230a;scroll-margin-top:14px}
+h2{gap:15px;margin-bottom:20px;font-size:clamp(1.65rem,3vw,2.1rem)}
+h2 img{width:45px;padding:10px;background:var(--sage);border-radius:12px}
+h3{margin:24px 0 10px;font-size:1.2rem}
+.grid,.pairs,.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+article{background:#f0f2e7;border-radius:14px;padding:18px;font-size:1rem}
+article:nth-child(2){background:#f9efdf}
+article:nth-child(3){background:#e9eff1}
+article:nth-child(4){background:#f5ebe6}
+article b{display:block;font:700 1.28rem Lora,Georgia,serif;margin:8px 0 6px}
+article strong{color:var(--olive);font:600 1.65rem/1.2 Georgia,serif}
+summary{cursor:pointer;list-style:none;padding-top:18px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";font-size:1.5rem}
+details[open] summary:before{content:"−"}
+details p{margin:7px 0 0 26px}
+kbd,code,pre{font:1em/1.6 Consolas,"Liberation Mono",monospace}
+kbd,code{background:#f4f2e9;border-radius:6px;padding:2px 6px}
+kbd{border:1px solid #d5d3c7;border-bottom-width:3px;font-size:.94em;white-space:nowrap}
+.pairs{gap:0 30px;margin:18px 0}
+.pairs div{padding:12px 0;border-top:1px solid #e3dfd4}
+.note{padding:16px 20px;background:#eff2e7;border-left:4px solid #808e5e;border-radius:0 10px 10px 0}
+ul,ol{padding-left:1.5em}
+li{padding-left:5px}
+li::marker{font-weight:bold;color:var(--olive)}
+label{cursor:pointer}
+input{width:19px;height:19px;flex:none;accent-color:var(--olive)}
+.demo{margin-bottom:14px;padding:18px;background:#f5f2ea;border-radius:13px}
+.demo label{display:inline;font-weight:650;color:var(--olive)}
+.demo input{vertical-align:middle;margin-right:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0;background:white;
+  border:1px solid #d9d4c7;padding:15px;border-radius:9px}
+.demo input:checked~pre{max-width:min(26ch,74%)}
+.entry{background:#313732;border-radius:12px 12px 0 0;color:#ffefcf;padding:10px 18px;font-size:1rem}
+.entry+pre{border-radius:0 0 12px 12px;margin:0;padding:20px}
+.checks{margin-bottom:20px}
+input:checked+span{text-decoration:line-through;color:#59664b}
+#questions ol{columns:2;column-gap:4em;margin-bottom:0}
+#questions li{break-inside:avoid;padding-bottom:7px}
+@media(max-width:1040px){
+  .grid,nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav{grid-template-columns:repeat(3,1fr)}
+  header{padding:36px 4%}
+  header p{font-size:1rem}
+  .actions a{padding:11px 14px;font-size:.94rem}
+}
+@media(max-width:720px){
+  main{margin:12px auto 30px}
+  header{padding:26px 6% 15px}
+  header p{max-width:100%}
+  h1{font-size:7vw}
+  .sky{position:relative;inset:auto;transform:none;width:min(93%,340px);font-size:min(1.9vw,8.5px);margin:16px auto 0}
+  .meta{font-size:.74rem;gap:6px}
+  .actions{gap:9px;margin-top:18px}
+  .actions a{font-size:.9rem;flex:auto;padding:10px}
+  section{padding:22px 5%}
+  nav{grid-template-columns:repeat(2,1fr);gap:8px}
+  nav a{padding:9px 5px;font-size:.88rem;gap:6px}
+  .pairs,.checks{grid-template-columns:1fr}
+  #questions ol{columns:1}
+  .grid{gap:9px}
+  article{padding:13px}
+  body{font-size:1rem}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr}nav img{display:none}}
+@media print{
+  nav,.sky,.actions,.meta img,.demo,details,h2 img{display:none}
+  header{background:none;color:black;padding:0;box-shadow:none}
+  header p,.meta,em{max-width:none;color:black}h1{font-size:20pt}
+  body,section,main{background:white;color:black;font:12pt/1.4 Arial,sans-serif;margin:0;width:100%;box-shadow:none}
+  section{padding:12px 0;border:none}
+  #practice,#questions{break-before:page}
+  .grid{grid-template-columns:1fr 1fr}
+  #questions ol{columns:1}
+  .entry{color:black;background:white}
+  h2{font-size:18pt}li,article,pre{break-inside:avoid}
+}
+  </style>
+</head>
+<body>
+<!-- Изображение Луны — NASA’s Scientific Visualization Studio, Ernie Wright. Moon Phase and Libration, 2025. https://svs.gsfc.nasa.gov/5415/
+https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005415/frames/730x730_1x1_30p/moon.0361.jpg -->
+<main>
+  <header>
+    <div class="meta"><img src="graduation-cap.png" alt="">Информатика · 7 класс · Урок 15</div>
+    <h1>Ввод текста<br>в редакторе <em>Блокнот</em></h1>
+    <p>Набери объявление для школьного астроклуба и сохрани его в текстовом файле.</p>
+    <div class="actions">
+      <a href="#practice"><img src="pencil-line.png" alt="">К практике</a>
+      <a href="#questions">Без компьютера</a>
+    </div>
+    <div class="sky" aria-hidden="true">
+      <span class="stars">✦</span><i></i>
+      <img class="moon" src="moon.jpg" alt="">
+      <div class="caps"><b>Ctrl</b>+<b>S</b></div>
+    </div>
+  </header>
+
+  <nav aria-label="Разделы урока">
+    <a href="#recall"><img src="book-open.png" alt="">Повторение</a>
+    <a href="#keys"><img src="keyboard.png" alt="">Клавиши</a>
+    <a href="#rules"><img src="text-cursor.png" alt="">Правила ввода</a>
+    <a href="#practice"><img src="notebook-pen.png" alt="">Практика</a>
+    <a href="#check"><img src="clipboard-check.png" alt="">Самопроверка</a>
+    <a href="#questions"><img src="list-checks.png" alt="">12 вопросов</a>
+  </nav>
+
+  <section id="recall">
+    <h2><img src="book-open.png" alt="">Вспомним прошлый урок</h2>
+    <div class="grid">
+      <article><strong>А</strong><b>Символ</b>Буква, цифра, пробел или знак препинания.</article>
+      <article><strong>Луна</strong><b>Слово</b>Последовательность букв, у которой есть значение.</article>
+      <article><strong aria-hidden="true">━ ━━━</strong><b>Строка</b>Ряд символов, расположенных на одном уровне.</article>
+      <article><strong>¶</strong><b>Абзац</b>Часть текста, объединённая одной мыслью.</article>
+    </div>
+    <details>
+      <summary>Сколько символов в записи «7 класс» без кавычек?</summary>
+      <p>Семь. Одна цифра, один пробел и пять букв. Пробел тоже занимает место в тексте.</p>
+    </details>
+  </section>
+
+  <section id="keys">
+    <h2><img src="keyboard.png" alt="">Блокнот и клавиши ввода</h2>
+    <p><b>Блокнот</b> — текстовый редактор. Открой «Пуск», набери «Блокнот» и выбери приложение. Мигающая черта в рабочей области — <b>текстовый курсор</b>. На его месте появится следующий символ.</p>
+    <div class="pairs">
+      <div><kbd>Ctrl</kbd> + <kbd>N</kbd> Новый документ</div>
+      <div><kbd>Ctrl</kbd> + <kbd>S</kbd> Сохранить изменения</div>
+      <div><kbd>Shift</kbd> Удерживай, пока нажимаешь букву, чтобы она стала заглавной</div>
+      <div><kbd>Caps Lock</kbd> Включить или выключить режим заглавных букв</div>
+      <div><kbd>Win</kbd> + <kbd>Пробел</kbd> Сменить раскладку</div>
+      <div><kbd>Пробел</kbd> Разделить слова</div>
+      <div><kbd>Enter</kbd> Начать новую строку</div>
+      <div><kbd>←</kbd> <kbd>→</kbd> Передвинуть курсор</div>
+      <div><kbd>Backspace</kbd> Удалить символ слева</div>
+      <div><kbd>Delete</kbd> Удалить символ справа</div>
+    </div>
+    <p class="note">Если ничего не выделено и курсор стоит в слове <code>не|бо</code>, клавиша Backspace удалит «е». Если из того же положения нажать Delete, исчезнет «б».</p>
+  </section>
+
+  <section id="rules">
+    <h2><img src="text-cursor.png" alt="">Правила ввода текста</h2>
+    <ul>
+      <li>Между словами ставь один пробел. В записи времени <code>16:00</code> пробелы не нужны.</li>
+      <li>Точку, запятую и вопросительный знак ставь сразу после слова. Перед следующим словом оставляй пробел.</li>
+      <li>Пиши без пробелов у внутренних краёв кавычек и скобок. В слове <code>кто-то</code> дефис соединяет части слова без пробелов.</li>
+      <li>При включённом переносе по словам текст у края окна переносится сам. Нажимай Enter там, где ты хочешь начать новый абзац.</li>
+    </ul>
+    <h3>Может ли один абзац занимать несколько строк?</h3>
+    <div class="demo">
+      <input type="checkbox" id="compact"><label for="compact">Сузить поле текста</label>
+      <pre>Вечером над школьным двором показалась яркая Луна.
+Мы направили на неё телескоп.</pre>
+    </div>
+    <p>Сравни оба варианта. Число строк зависит от ширины поля. Второе предложение всегда начинается с новой строки, потому что перед ним нажали Enter.</p>
+  </section>
+
+  <section id="practice">
+    <h2><img src="notebook-pen.png" alt="">Практическая работа</h2>
+    <p>Подготовь объявление для школьного астроклуба. Весь текст набери в Блокноте с клавиатуры, без копирования.</p>
+    <h3>1. Набор текста по образцу</h3>
+    <ol>
+      <li>Создай новый документ и выбери русскую раскладку. Включи перенос по словам, если он выключен.</li>
+      <li>Набери заголовок и два абзаца. Нажми Enter после заголовка, затем после точки в конце первого абзаца. Внутри абзацев Enter не нажимай.</li>
+      <li>Для ввода <code>Luna7</code> переключись на английскую раскладку. Затем верни русскую.</li>
+    </ol>
+    <div class="entry">Образец для набора</div>
+    <pre>Встреча астроклуба
+В пятницу в 16:00 ждём семиклассников в кабинете 12.
+Команда Luna7 покажет снимки Луны, расскажет о кратерах и объяснит, как работает телескоп.</pre>
+    <h3>2. Вопрос для читателя</h3>
+    <ol>
+      <li>Поставь курсор после точки в конце объявления и нажми Enter один раз.</li>
+      <li>Напиши свой вопрос о Луне или телескопе. Начни с заглавной буквы и поставь в конце вопросительный знак.</li>
+      <li>Сузь и расширь окно Блокнота. Убедись, что твой вопрос по-прежнему начинается с новой строки.</li>
+    </ol>
+    <h3>3. Сохранение и проверка файла</h3>
+    <ol>
+      <li>В меню «Файл» выбери «Сохранить как». Открой свою папку, введи имя <b>Астроклуб</b> и выбери тип файла TXT (*.txt).</li>
+      <li>Нажми «Сохранить». Закрой документ и открой <code>Астроклуб.txt</code> из своей папки.</li>
+    </ol>
+  </section>
+
+  <section id="check">
+    <h2><img src="clipboard-check.png" alt="">Проверь свою работу</h2>
+    <div class="checks">
+      <label><input type="checkbox"><span>Есть заголовок и два абзаца по образцу.</span></label>
+      <label><input type="checkbox"><span>Время 16:00 и кабинет 12 указаны верно.</span></label>
+      <label><input type="checkbox"><span>Название Luna7 набрано латиницей.</span></label>
+      <label><input type="checkbox"><span>Нет лишних пробелов и пустых строк.</span></label>
+      <label><input type="checkbox"><span>Мой вопрос начинается с новой строки.</span></label>
+      <label><input type="checkbox"><span>Файл открывается и содержит весь текст.</span></label>
+    </div>
+    <p class="note">Если исправил опечатки, нажми <kbd>Ctrl</kbd> + <kbd>S</kbd>. Оставь файл <b>Астроклуб.txt</b> в своей папке. Он пригодится на следующем уроке «Редактирование текста».</p>
+  </section>
+
+  <section id="questions">
+    <h2><img src="list-checks.png" alt="">12 вопросов для закрепления</h2>
+    <p>Если работаешь без компьютера, письменно ответь на все вопросы в тетради.</p>
+    <ol>
+      <li>Для чего предназначен текстовый редактор Блокнот?</li>
+      <li>Как создать новый документ в Блокноте?</li>
+      <li>Как определить, в каком месте появится следующий символ?</li>
+      <li>Сколько символов в записи «Клуб 7», если считать пробел, но не учитывать кавычки?</li>
+      <li>Как набрать одну заглавную букву с помощью клавиши Shift?</li>
+      <li>Как переключить раскладку для ввода названия Luna7 и вернуться к набору русского текста?</li>
+      <li>Как правильно расставить пробелы в записи «Луна ,Земля и Солнце»?</li>
+      <li>В объявлении есть заголовок и три абзаца. Где нужно нажать Enter, чтобы разделить их без пустых строк?</li>
+      <li>Почему при изменении ширины окна один и тот же абзац может занимать разное число строк?</li>
+      <li>В записи «Лу|на» черта обозначает курсор. Какая буква исчезнет при нажатии Backspace, а какая — при нажатии Delete в исходной записи?</li>
+      <li>Как сохранить объявление в своей папке в формате TXT?</li>
+      <li>Как убедиться, что в файле сохранился весь текст объявления?</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
