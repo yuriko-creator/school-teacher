@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коррекция и сохранение изображения. Формат изображений. Фильтры. | GIMP · 10–11 классы</title>
+<style>
+@font-face{font-family:Onest;src:url(onest.ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1180px,94%);background:#10151c;color:#f5f7f2;font:1rem/1.55 Onest,Arial,sans-serif;--lime:#d7fa55;--line:#354450;--cyan:#63e5d1;--gap:clamp(20px,3vw,42px)}
+header,nav,a,.modes,.brand,h2,.actions{display:flex;align-items:center;gap:10px}
+header{padding:21px 2px;font-size:.95rem;color:#c3cdd6;flex-wrap:wrap}
+.brand{margin-right:auto;font-size:1.3rem;font-weight:850;color:white;gap:5px}
+.brand img{width:34px;margin-right:5px}
+em,code,li::marker{color:var(--lime);font-style:normal}
+header b{border-left:1px solid #56636d;padding-left:14px;margin-left:4px}
+header span{background:#263326;color:var(--lime);padding:5px 13px;border-radius:20px;margin-left:8px;font-weight:650}
+section,.hero,nav a,figure,details{background:#19222c;border:1px solid var(--line);border-radius:22px}
+section,.hero{padding:var(--gap);margin-bottom:20px;scroll-margin:16px}
+.hero{display:grid;grid-template-columns:46fr 54fr;gap:var(--gap);align-items:center;background:linear-gradient(90deg,#96b0c009 1px,transparent 1px) 0 0/36px 36px,linear-gradient(#96b0c009 1px,transparent 1px) 0 0/36px 36px,linear-gradient(120deg,#202e39,#17222c 55%,#2d3a40)}
+small{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.12em}
+small:before{content:"";height:2px;width:28px;background:currentColor}
+h1{font-size:clamp(2.3rem,4.85vw,3.9rem);letter-spacing:-.048em;line-height:1.03;margin:21px 0 12px}
+h1 span{display:block;color:#d2dde5;font-size:.4em;letter-spacing:-.02em;line-height:1.2;font-weight:550;margin-top:16px}
+a{color:inherit;text-decoration:none}
+a img,h2 img{width:22px}
+.actions,nav{flex-wrap:wrap}
+.actions{margin-top:30px}
+.actions a,nav a,.modes label{justify-content:center;padding:12px 17px;border-radius:11px;font-weight:650}
+.actions a{background:#15202a;border:1px solid #51616c}
+.actions a:first-child,.modes input:checked+label{background:var(--lime);color:#152029;border-color:var(--lime)}
+.actions a:hover,nav a:hover,.modes label:hover{filter:brightness(1.12);border-color:var(--lime);background-color:#34434d}
+.actions a:first-child:hover{background:#e6ff86}
+:focus-visible,.modes input:focus-visible+label{outline:3px solid var(--cyan);outline-offset:3px}
+.demo,.photo{position:relative;overflow:hidden;border-radius:15px}
+.photo img,.demo img{width:100%;display:block}
+.demo>img+img,.photo img+img{position:absolute;inset:0}
+.dim{filter:brightness(.58) saturate(.42)}
+.demo>img+img{clip-path:inset(0 0 0 50%);filter:saturate(1.25) contrast(1.09)}
+.demo:before{content:"";position:absolute;inset:0 auto 0 50%;width:2px;background:white;z-index:1}
+.demo:has(#after:checked)>img+img{clip-path:none}
+.demo:has(#before:checked)>img+img,.demo:not(:has(#split:checked)):before{display:none}
+.modes{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#101820ec;padding:5px;gap:2px;border:1px solid #ffffff47;border-radius:13px;z-index:2}
+.modes input{position:absolute;opacity:0}
+.modes label{padding:8px 15px;font-size:.9rem;cursor:pointer;border-radius:8px}
+nav{margin-bottom:20px}
+nav a{flex:auto;font-size:.95rem}
+h2{font-size:clamp(1.65rem,2.7vw,2.1rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 16px}
+h2 img{width:31px}
+h3{font-size:1.25rem;line-height:1.3;color:var(--cyan);margin:24px 0 10px}
+p,figcaption,li{color:#d1dbe3}
+p{margin:10px 0}
+b,strong{color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+figure,details{margin:0;background:#202c37;border-radius:14px;overflow:hidden}
+figure .photo{border-radius:0}
+figcaption,details{padding:15px 18px}
+figcaption b{display:block;margin-bottom:3px}
+.dark{filter:brightness(.45)}
+.harsh{filter:contrast(2.4)}
+.checker{background:repeating-conic-gradient(#85919a 0 25%,#cad3d9 0 50%) 0/22px 22px}
+.ball{clip-path:ellipse(11% 19% at 65% 48.5%)}
+.blur{filter:blur(3px);transform:scale(1.025);transform-origin:65% 48.5%}
+summary{color:var(--cyan);font-weight:650;cursor:pointer}
+details+details{margin-top:12px}
+section a{display:inline;color:var(--cyan);text-decoration:underline}
+dl{display:grid;grid-template-columns:auto 1fr;margin:0}
+dt,dd{padding:14px 0;border-top:1px solid var(--line);margin:0}
+dt{font-weight:800;color:var(--lime);padding-right:24px}
+dd{color:#d1dbe3}
+code{overflow-wrap:anywhere;font-size:1rem}
+ol{margin:8px 0 0;padding-left:1.55em}
+li{padding:5px 0 5px 5px}
+li::marker{font-weight:750}
+#work small{margin-bottom:12px}
+#work h3{border-top:1px solid var(--line);padding-top:24px}
+#check label{display:flex;align-items:baseline;gap:12px;padding:8px 0;cursor:pointer}
+#check input{accent-color:var(--lime);width:18px;height:18px;flex:none}
+#check label:has(:checked){color:var(--lime)}
+#check details{margin-top:18px}
+#questions{margin-bottom:48px}
+@media(max-width:1040px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:970px){
+ .hero{grid-template-columns:1fr 1fr;gap:18px}
+ .actions a{padding:10px;font-size:.9rem}
+ .actions{margin-top:18px}
+ .demo>img{height:320px;object-fit:cover}
+ .grid{gap:10px}
+}
+@media(max-width:800px){
+ .hero,.grid{grid-template-columns:1fr}
+ .demo>img{height:auto}
+ h1{font-size:clamp(1.85rem,8.5vw,3.4rem)}
+ h1 span{font-size:clamp(1.05rem,4.5vw,1.4rem)}
+ header>div:nth-child(2){display:none}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ nav a{font-size:.875rem;padding:11px 3px;gap:6px}
+ nav img{width:18px}
+ .modes label{padding:7px 10px}
+ small{font-size:.75rem}
+ dl{display:block}
+ dt{padding-bottom:0}
+ dd{border:none;padding-top:3px}
+ .actions a{flex:auto}
+}
+@media(max-width:470px){
+ header{gap:6px;font-size:.83rem}
+ .brand{font-size:1.05rem;gap:3px}
+ .brand img{width:25px}
+ header b{border:0;margin:0;padding:0}
+ header span{padding:4px 9px;margin:0}
+}
+@media print{
+ body{width:100%;background:white}
+ .hero,header,nav,.grid,details,h2 img{display:none}
+ section{padding:10px;margin:0;border:none;background:white}
+ section *,li::marker{color:black}
+ li{break-inside:avoid}
+ #questions{break-before:page}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="aperture.png" alt="">GIMP <em>LAB</em></div>
+  <div>Компьютерная графика</div><b>10–11 классы</b><span>Урок 15</span>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <small>Практическое занятие</small>
+    <h1>Коррекция и<br>сохранение<br><em>изображения.</em> <span>Формат изображений. Фильтры.</span></h1>
+    <div class="actions">
+      <a href="#work"><img src="clipboard-check.png" alt="">К практике</a>
+      <a href="Мяч.jpg" download="Мяч.jpg"><img src="download.png" alt="">Скачать «Мяч.jpg»</a>
+    </div>
+  </div>
+  <div class="demo">
+    <img class="dim" src="img-1.jpg" alt="Горное озеро до коррекции">
+    <img src="img-1.jpg" alt="То же озеро после коррекции">
+    <div class="modes" role="radiogroup" aria-label="Сравнение снимков">
+      <input type="radio" name="view" id="before"><label for="before">До</label>
+      <input type="radio" name="view" id="split" checked><label for="split">Сравнить</label>
+      <input type="radio" name="view" id="after"><label for="after">После</label>
+    </div>
+  </div>
+</div>
+<nav aria-label="Разделы урока">
+  <a href="#color"><img src="sliders-horizontal.png" alt="">Коррекция</a>
+  <a href="#filters"><img src="layers.png" alt="">Фильтры</a>
+  <a href="#formats"><img src="file-image.png" alt="">Форматы</a>
+  <a href="#work"><img src="list-checks.png" alt="">Практика</a>
+  <a href="#check"><img src="scan-line.png" alt="">Проверка</a>
+  <a href="#questions"><img src="file-question-mark.png" alt="">12 вопросов</a>
+</nav>
+
+<section id="color">
+  <h2><img src="sliders-horizontal.png" alt="">Коррекция изображения</h2>
+  <p><b>Яркость</b> определяет, насколько светлым выглядит снимок. <b>Контраст</b> меняет разницу между светлыми и тёмными тонами. Сравните три варианта снимка. На каком хорошо видны и тонкие усы, и шерсть вокруг глаз?</p>
+  <div class="grid">
+    <figure><div class="photo"><img class="dark" src="img-2.jpg" alt="Затемнённый портрет лисы"></div>
+      <figcaption><b>Мало света</b>В тени почти не видны глаза и тёмные волоски.</figcaption></figure>
+    <figure><div class="photo"><img src="img-2.jpg" alt="Портрет лисы с естественными тонами"></div>
+      <figcaption><b>Детали сохранены</b>На мордочке различимы отдельные волоски и плавные переходы цвета.</figcaption></figure>
+    <figure><div class="photo"><img class="harsh" src="img-2.jpg" alt="Лиса при чрезмерном контрасте"></div>
+      <figcaption><b>Слишком высокий контраст</b>Светлая шерсть сливается в белые пятна, тени становятся почти чёрными.</figcaption></figure>
+  </div>
+  <details><summary>Как подобрать настройки в GIMP?</summary>
+    <p>Включите предпросмотр в окне «Яркость-контраст». Меняйте по одному параметру и следите за самой светлой и самой тёмной деталью. Если фактура исчезает, верните ползунок немного назад.</p>
+    <p>Для более точной работы со светом и тенями используйте «Уровни». Насыщенность меняет интенсивность цветов, а цветовой баланс помогает убрать лишний оттенок.</p>
+  </details>
+</section>
+
+<section id="filters">
+  <h2><img src="layers.png" alt="">Фильтры и маска слоя</h2>
+  <p>Фильтр обрабатывает изображение или выделенную область. <b>Гауссово размытие</b> смягчает переходы, а <b>повышение резкости</b> подчёркивает границы деталей. Чтобы смягчить только фон, поместите чёткий предмет на верхний слой.</p>
+  <div class="grid">
+    <figure><div class="photo"><img src="Мяч.jpg" alt="Мяч на траве"></div>
+      <figcaption><b>Исходный снимок</b>Мяч и трава находятся на одном слое.</figcaption></figure>
+    <figure><div class="photo checker"><img class="ball" src="Мяч.jpg" alt="Мяч на прозрачном фоне"></div>
+      <figcaption><b>Объект для афиши</b>Маска скрывает траву. Шахматная сетка обозначает прозрачность.</figcaption></figure>
+    <figure><div class="photo"><img class="blur" src="Мяч.jpg" alt=""><img class="ball" src="Мяч.jpg" alt="Чёткий мяч на размытом фоне"></div>
+      <figcaption><b>Фотография для выставки</b>Фильтр действует на нижнюю копию. Швы мяча остаются чёткими.</figcaption></figure>
+  </div>
+  <p><b>Маска слоя</b> скрывает пиксели без удаления. Белый участок маски показывает слой, чёрный скрывает, серый делает его частично прозрачным.</p>
+  <details><summary>Чем контур отличается от выделения?</summary>
+    <p>Контур хранит линию, которую можно поправить и использовать повторно. Выделение ограничивает область обработки. Выберите сохранённый контур и выполните «Выделение» → «Выделение из контура».</p>
+  </details>
+</section>
+
+<section id="formats">
+  <h2><img src="file-image.png" alt="">Форматы изображений</h2>
+  <p>Проект для дальнейшей работы сохраните через <b>«Файл» → «Сохранить как»</b>. Для передачи готового изображения выберите <b>«Файл» → «Экспортировать как»</b> и укажите расширение файла.</p>
+  <dl>
+    <dt>XCF</dt><dd><b>Проект GIMP.</b> Сохраняет слои, маски и контуры. Можно вернуться и поправить край предмета.</dd>
+    <dt>PNG</dt><dd><b>Предмет для афиши.</b> Поддерживает прозрачность и сжатие без потерь. Перед экспортом скройте фон.</dd>
+    <dt>JPEG</dt><dd><b>Готовая фотография.</b> Сжатие с потерями уменьшает размер файла. Прозрачность не поддерживается.</dd>
+  </dl>
+  <details><summary>Когда используют GIF, BMP и TIFF?</summary>
+    <p><b>GIF</b> подходит для простой анимации. В палитре кадра до 256 цветов.</p>
+    <p><b>BMP</b> часто хранит растровые данные без сжатия, поэтому файл может занимать много места.</p>
+    <p><b>TIFF</b> применяют для печати и хранения сканов. Он поддерживает несколько способов сжатия, включая сжатие без потерь.</p>
+  </details>
+</section>
+
+<section id="work">
+  <small>Практическая работа</small>
+  <h2>Фотография для выставки</h2>
+  <p>Подготовьте фотографию с мягким фоном и отдельный предмет для афиши. В именах файлов замените слово «Фамилия» своей фамилией. Если вы работаете без компьютера, перейдите к <a href="#questions">12 вопросам</a>.</p>
+  <h3>Задание 1. Коррекция фотографии</h3>
+  <ol>
+    <li>Откройте в GIMP проект <code>Фамилия_3_Контуры.xcf</code> с прошлого урока или <a href="Мяч.jpg" download="Мяч.jpg">скачайте «Мяч.jpg»</a> и откройте его. Выполните «Файл» → «Сохранить как» и задайте имя <code>Фамилия_Выставка.xcf</code>.</li>
+    <li>Снимите выделение сочетанием <b>Ctrl+Shift+A</b>. Назовите слой с полной фотографией «Оригинал». Создайте его копию сочетанием <b>Ctrl+Shift+D</b> и назовите её «Фон».</li>
+    <li>Выберите слой «Фон». Откройте «Цвет» → «Яркость-контраст». Подберите значения, при которых видны детали в светах и тенях. Нажмите «ОК».</li>
+    <li>Скройте и снова покажите «Фон» значком глаза. Сравните снимки. Оставьте «Фон» видимым, а «Оригинал» скройте.</li>
+  </ol>
+  <h3>Задание 2. Объект для афиши</h3>
+  <ol>
+    <li>Создайте копию слоя «Фон» и назовите её «Объект». Выберите контур предмета и выполните «Выделение» → «Выделение из контура». Для мяча используйте «Эллиптическое выделение». Оставьте тень за границей выделения.</li>
+    <li>На слое «Объект» выполните «Слой» → «Маска» → «Добавить маску слоя». Выберите «Выделение», подтвердите действие и нажмите <b>Ctrl+Shift+A</b>.</li>
+    <li>Оставьте видимым только «Объект». Проверьте край предмета. Вокруг должна быть шахматная сетка.</li>
+    <li>Выберите «Файл» → «Экспортировать как» (<b>Ctrl+Shift+E</b>). Сохраните результат под именем <code>Фамилия_Объект.png</code>.</li>
+  </ol>
+  <h3>Задание 3. Размытие фона и экспорт фотографии</h3>
+  <ol>
+    <li>Включите видимость слоя «Фон» и щёлкните по его миниатюре. «Объект» сверху оставьте видимым, «Оригинал» внизу — скрытым.</li>
+    <li>Выберите «Фильтры» → «Размытие» → «Гауссово размытие». Постепенно увеличивайте размытие, пока фон не станет мягче. Проверьте чёткость предмета и нажмите «ОК».</li>
+    <li>Сохраните проект сочетанием <b>Ctrl+S</b>. Выберите «Экспортировать как» и введите <code>Фамилия_Фото.jpg</code>.</li>
+    <li>Включите предпросмотр JPEG. Сравните мелкие детали и расчётный размер файла при качестве <b>30</b> и <b>90</b>. Для итогового экспорта установите <b>90</b>.</li>
+  </ol>
+  <p>В разных версиях GIMP названия команд могут немного отличаться.</p>
+</section>
+
+<section id="check">
+  <h2><img src="scan-line.png" alt="">Проверка работы</h2>
+  <p>Снова откройте три файла в GIMP. Рассмотрите изображения при масштабе 100 % и отметьте, что получилось.</p>
+  <label><input type="checkbox">В XCF есть исходный слой, «Фон» и «Объект» с маской.</label>
+  <label><input type="checkbox">После коррекции сохранились детали в светах и тенях.</label>
+  <label><input type="checkbox">В PNG вокруг объекта видна шахматная сетка, по краям нет лишнего фона.</label>
+  <label><input type="checkbox">В JPEG предмет чёткий, фон размыт.</label>
+  <details><summary>Как исправить ошибку?</summary>
+    <p><b>Размылся предмет.</b> Отмените последнее действие в проекте. Убедитесь, что верхний слой виден и маска показывает предмет. Примените фильтр к среднему слою «Фон».</p>
+    <p><b>В PNG видна трава.</b> Скройте оба нижних слоя. Выберите миниатюру маски слоя «Объект». Чёрной кистью скройте лишнее, белой восстановите пропавшие части предмета.</p>
+    <p>Повторите экспорт нужного файла. Перед сохранением проекта снова включите «Фон» и «Объект».</p>
+  </details>
+  <details><summary>Справка и фотографии</summary>
+    <p><a href="https://docs.gimp.org/3.0/ru/">Руководство GIMP</a>. Примеры коррекции, маски и размытия на странице смоделированы средствами CSS.</p>
+    <p>Фотографии с Unsplash — <a href="https://unsplash.com/photos/moraine-lake-mountains-at-golden-hour-_xN3UsHVnJM">teerapat m</a>, <a href="https://unsplash.com/photos/a-close-up-of-a-foxs-face-with-a-blurry-background-M09MGCLEacM">Lesya Tyutrina Andrey Biyanov</a>, <a href="https://unsplash.com/photos/white-and-black-soccer-ball-on-green-grass-field-during-daytime-iOITF7T87kU">Andres Siimon</a>.</p>
+  </details>
+</section>
+
+<section id="questions">
+  <h2><img src="file-question-mark.png" alt="">12 вопросов для закрепления</h2>
+  <p>Обсудите вопросы в классе. Если вы работаете без компьютера, письменно ответьте на все 12 вопросов в тетради.</p>
+  <ol>
+    <li>Для чего выполняют коррекцию фотографии?</li>
+    <li>Чем изменение яркости отличается от изменения контраста?</li>
+    <li>По каким признакам можно заметить, что контраст увеличен слишком сильно?</li>
+    <li>Зачем перед коррекцией создают копию исходного слоя?</li>
+    <li>Как получить выделение объекта по сохранённому контуру?</li>
+    <li>Как маска слоя позволяет скрыть фон и сохранить исходные пиксели?</li>
+    <li>Чем действие гауссова размытия отличается от повышения резкости?</li>
+    <li>Почему после размытия среднего слоя главный объект остаётся чётким?</li>
+    <li>После применения фильтра размылся и сам предмет. Что следует проверить в диалоге слоёв?</li>
+    <li>Чем сохранение проекта XCF отличается от экспорта в PNG или JPEG?</li>
+    <li>Для афиши нужен предмет без фона. Какой формат выбрать и как проверить результат?</li>
+    <li>Как снижение качества при экспорте в JPEG обычно влияет на размер файла и мелкие детали снимка?</li>
+  </ol>
+</section>
+</main>
+</body>
+</html>
