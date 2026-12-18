@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как мы познаём окружающий мир · Информатика, 6 класс</title>
+<style>
+@font-face{font-family:Onest;src:url(onest.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Lora;src:url(lora.ttf);font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#163e32;--green:#206548;--line:#d7e2d9;--cream:#fcf8ed}
+body{margin:0;color:#34443e;font:1.125rem/1.58 Onest,Arial,sans-serif}
+.wrap{width:min(86%,1180px);margin:auto}
+a{color:var(--green);text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ca7200;outline-offset:5px}
+header,.brand,nav,.btn,.tag,.actions,.meta{display:flex;align-items:center}
+header{min-height:82px;justify-content:space-between;font-size:1rem;font-weight:550}
+.brand{font-size:1.3rem;font-weight:750;color:var(--ink);gap:12px}
+.brand img{width:42px;padding:8px;background:var(--green);border-radius:13px}
+.brand span{border-left:1px solid #cad6cc;padding-left:14px;font-size:1rem;font-weight:550}
+nav{gap:clamp(16px,2.4vw,36px)}
+nav a{color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;gap:10px;border:1px solid #98b3a0;
+  padding:13px 23px;font-weight:620;font-size:1.05rem;border-radius:13px}
+.btn img,.tag img{width:21px}
+.btn:hover{background:#e5efdf;text-decoration:none}
+.save{padding:9px 16px;font-size:.95rem;border-color:var(--line)}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#104b36}
+.hero{background:var(--cream);position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
+  background:url(lupa.webp) center 46%/cover;
+  mask-image:linear-gradient(90deg,transparent 1%,#000 29%)}
+.intro{min-height:clamp(460px,38vw,600px);display:grid;align-content:center;padding-block:52px}
+.meta{gap:14px;color:var(--green);font-size:1rem;font-weight:600}
+.meta b{border-radius:9px;background:#e4eedb;padding:4px 12px}
+h1,h2,h3{color:var(--ink);margin:0}
+h1,h2{font-family:Lora,Georgia,serif;letter-spacing:-.04em}
+h1{font-size:clamp(3rem,4.7vw,4.2rem);line-height:1.1;margin:24px 0 18px}
+h1 span{white-space:nowrap}
+h2{font-size:clamp(2rem,3vw,2.8rem);line-height:1.18}
+h3{font-size:1.3rem;line-height:1.3;margin-bottom:12px}
+p{margin:14px 0}
+.intro p{font-size:clamp(1.15rem,1.66vw,1.55rem);margin:0}
+.actions{gap:14px;margin-top:32px;flex-wrap:wrap}
+section{padding-block:clamp(44px,5vw,76px)}
+.split{display:grid;grid-template-columns:42% 1fr;gap:6.5%;align-items:center}
+.photo{width:100%;display:block;aspect-ratio:1.6;object-fit:cover;border-radius:24px}
+.tag{gap:9px;color:var(--green);font-weight:700;letter-spacing:.11em;
+  font-size:.84rem;text-transform:uppercase;margin-bottom:13px}
+summary{cursor:pointer;color:var(--green);font-weight:650;list-style:none;padding:7px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 4px 13px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
+details p{border-left:3px solid #e6b849;padding-left:16px;margin:8px 0}
+.soft{background:#f1f6ee}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0;gap:28px}
+.trio article{border-top:3px solid #8eb6a1;padding-top:20px}
+.trio article:nth-child(2){border-color:#e4b54a}
+.trio article:last-child{border-color:#81aec1}
+.note{background:white;border-radius:18px;padding:24px 28px}
+.note.soft{background:#f1f6ee;padding:16px 22px}
+.note p:last-child{margin-bottom:0}
+.work{display:grid;grid-template-columns:1fr 32%;gap:6%;margin-top:32px;align-items:start}
+.work h3:not(:first-child){margin-top:32px}
+ol{padding-left:1.45em;margin:12px 0}
+li{padding-left:6px;margin-bottom:10px}
+li::marker{font-weight:700;color:var(--green)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;background:#f7faf6;
+  padding:1px 6px;border-radius:5px;white-space:nowrap;font:.92em Onest,Arial,sans-serif}
+aside{background:var(--cream);padding:26px;border-radius:20px;position:sticky;top:24px}
+table{width:100%;border-collapse:collapse;margin-bottom:24px}
+th,td{text-align:left;padding:9px 0;border-bottom:1px solid #dedacc}
+td{text-align:right;font-weight:650;color:var(--green)}
+label{display:flex;gap:10px;margin-top:12px;cursor:pointer;font-size:1rem}
+input{width:19px;height:19px;flex:none;accent-color:var(--green)}
+input:checked+span{text-decoration:line-through}
+#questions ol{columns:2;column-gap:74px;margin-top:28px}
+#questions li{break-inside:avoid;padding-bottom:7px}
+@media(max-width:1050px){
+  .wrap{width:90%}.brand span{border:0;padding:0}
+  header{flex-wrap:wrap;padding:16px 0;gap:12px}
+  nav{order:3;justify-content:space-between;width:100%}
+  h1{font-size:4.85vw}.hero:before{left:42%}
+  .actions a{padding:12px 16px;font-size:1rem}
+  .split{gap:4%}.work{grid-template-columns:1fr 35%;gap:4%}
+}
+@media(max-width:760px){
+  body{font-size:1.05rem}
+  .brand{font-size:1rem;gap:8px}.brand img{width:34px;padding:6px}
+  .brand span,.save{font-size:.875rem}
+  .save{padding:7px 10px}.save img{width:18px}
+  nav{gap:6px;font-size:.9rem;overflow:auto}
+  .intro{padding:36px 0 calc(65vw + 10px);min-height:0}
+  .hero:before{inset:auto 0 0;height:65vw;mask-image:linear-gradient(transparent,#000 17%)}
+  h1{font-size:8.7vw;margin:18px 0 12px}
+  .intro p{font-size:1.09rem}.meta{font-size:.9rem;gap:10px}
+  .actions{margin-top:22px;gap:10px}
+  .actions a{padding:12px 15px;font-size:1rem}
+  .split,.trio,.work{grid-template-columns:minmax(0,1fr);gap:24px}
+  aside{grid-row:1;position:static}.note,aside{padding:20px}
+  #questions ol{columns:1}
+}
+@media(max-width:480px){
+  .save{font-size:0;gap:0;padding:8px}
+  nav{font-size:clamp(.73rem,3.55vw,.9rem)}
+  .actions a{padding:11px 12px}
+}
+@media screen{
+  #offline:target{display:block;color:white;background:var(--ink);padding:16px 6%;text-align:center}
+  #offline a{color:white;text-decoration:underline;margin-left:10px}
+}
+@media print{
+  header.wrap,.hero:before,.actions,.photo,details{display:none}
+  .intro{min-height:0;padding:12px 0}
+  body{font:12pt/1.4 Arial,sans-serif}
+  .wrap{width:100%}h1,h2{font-size:19pt}
+  .split,.trio,.work{display:block}
+  section{padding:12px 0}aside{position:static}
+  #practice,#questions{break-before:page}
+  #questions ol{columns:1}li,h3{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><img src="book-open.png" alt="">Информатика <span>6 класс</span></a>
+  <nav aria-label="Разделы урока">
+    <a href="#look">Наблюдение</a>
+    <a href="#theory">Теория</a>
+    <a href="#practice">Практика</a>
+    <a href="#questions">Вопросы</a>
+  </nav>
+  <a class="btn save" href="urok.html#offline" aria-label="Офлайн-версия"><img src="download.png" alt="">Офлайн-версия</a>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap intro">
+      <div class="meta"><b>Урок 15</b> Практическая работа № 7</div>
+      <h1>Как мы познаём<br><span>окружающий мир</span></h1>
+      <p>Создаём компьютерные документы</p>
+      <div class="actions">
+        <a class="btn primary" href="#look"><img src="book-open.png" alt="">Начать урок</a>
+        <a class="btn" href="#practice"><img src="monitor.png" alt="">К практике</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap split" id="look">
+    <img class="photo" src="kapli.jpg" alt="Прозрачные капли воды на зелёной травинке. Фото Джонатана Хислопа, Unsplash">
+    <div>
+      <div class="tag"><img src="eye.png" alt="">Наблюдение</div>
+      <h2>Был ли ночью дождь?</h2>
+      <p>Утром на траве у школы блестят капли воды. Твой одноклассник посмотрел на них и сказал, что ночью шёл дождь.</p>
+      <p><strong>Что он увидел, а о чём только догадался?</strong></p>
+      <details>
+        <summary>Разобрать пример</summary>
+        <p>Капли на траве — наблюдение. Ночной дождь — предположение. Утром могла выпасть роса, а газон могли полить. Чтобы проверить догадку, сверься с данными ближайшей метеостанции об осадках за ночь.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="soft" id="theory">
+    <div class="wrap">
+      <div class="tag"><img src="brain.png" alt="">Теория</div>
+      <h2>Как мы получаем знания</h2>
+      <p>Вспомни документ «Школа как система». По фотографии можно узнать цвет здания. Из описания можно узнать, как связаны работа библиотеки и занятия в классах. Новые и понятные сведения пополняют наши знания.</p>
+      <p>Зрение, слух, обоняние, вкус и осязание помогают изучать мир. Это <strong>чувственное познание</strong>. Попробуй различить три его формы.</p>
+      <div class="trio">
+        <article>
+          <h3>Ощущение</h3>
+          Мы замечаем отдельное свойство предмета. Посмотри в окно и назови цвет одного предмета.
+        </article>
+        <article>
+          <h3>Восприятие</h3>
+          Из отдельных ощущений складывается целостный образ. Рассмотри предмет и опиши его целиком.
+        </article>
+        <article>
+          <h3>Представление</h3>
+          Мы мысленно воссоздаём образ того, что воспринимали раньше. Отвернись от окна и вспомни детали предмета.
+        </article>
+      </div>
+      <article class="note">
+        <h3>Как мышление помогает сделать вывод</h3>
+        <p>«Температура воздуха» — <b>понятие</b>. «Утром было 7 °C» и «Днём было 13 °C» — два <b>суждения</b>. Каждое из них что-то утверждает.</p>
+        <p>Сравним показания. Из 13 вычитаем 7 и получаем 6. Значит, днём было на 6 °C теплее, чем утром. Так мы сделали <b>умозаключение</b> — получили новое суждение на основе двух известных.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="practice">
+    <div class="tag"><img src="notebook-pen.png" alt="">Практическая работа № 7</div>
+    <h2>Дневник «Погода у школы»</h2>
+    <p>За компьютером создай документ в Microsoft Word или LibreOffice Writer. Если работаешь без компьютера, <a href="#questions"><u>перейди к 12 вопросам</u></a> и ответь на них в тетради.</p>
+    <div class="work">
+      <div>
+        <h3>1. Запиши наблюдения</h3>
+        <ol>
+          <li>Создай документ. Напечатай заголовок <b>Погода у школы</b>. Сделай его полужирным и выровняй по центру.</li>
+          <li>Нажми <kbd>Enter</kbd>. Выключи полужирное начертание и выровняй текст по левому краю. Введи первое предложение.</li>
+        </ol>
+        <p class="note soft">Утром температура воздуха составляла 7 градусов.</p>
+        <ol start="3">
+          <li>Выдели предложение вместе с точкой. Скопируй его сочетанием <kbd>Ctrl+C</kbd>. Сними выделение, поставив курсор после точки.</li>
+          <li>Нажми <kbd>Enter</kbd>, затем <kbd>Ctrl+V</kbd>. Повтори эти два действия ещё раз. Получится три абзаца.</li>
+          <li>Во втором абзаце замени «Утром» на «Днём», а в третьем — на «Вечером». Исправь числа по таблице. Пока оставь слово «градусов» в каждой записи.</li>
+        </ol>
+        <h3>2. Замени слово «градусов» на °C</h3>
+        <ol>
+          <li>В конце документа начни новую строку. В меню «Вставка» открой «Символ» в Word или «Специальные символы» в Writer. Вставь знак ° и допиши латинскую букву C без пробела.</li>
+          <li>Выдели только °C и вырежи сочетанием <kbd>Ctrl+X</kbd>. При вырезании фрагмент исчезает из текста, а при копировании остаётся на месте. В обоих случаях он попадает в буфер обмена.</li>
+          <li>В текстовом процессоре нажми <kbd>Ctrl+H</kbd>. В поле поиска набери <b>градусов</b> без кавычек, в поле замены вставь <b>°C</b> с помощью <kbd>Ctrl+V</kbd>.</li>
+          <li>Нажми «Заменить всё». Проверь каждую запись. Между числом и °C должен остаться пробел.</li>
+        </ol>
+        <h3>3. Сделай вывод и сохрани файл</h3>
+        <ol>
+          <li>В новом абзаце укажи, когда термометр показал самую высокую из трёх температур. Вычисли, на сколько градусов стало прохладнее к вечеру по сравнению с днём.</li>
+          <li>Сохрани файл в своей папке под именем «Погода у школы» в формате DOCX или ODT. Закрой документ и открой его ещё раз для проверки.</li>
+        </ol>
+        <details>
+          <summary>Сверить вывод</summary>
+          <p>Самое высокое показание было днём — 13 °C. К вечеру температура снизилась на 4 °C, потому что 13 − 9 = 4.</p>
+        </details>
+      </div>
+      <aside>
+        <div class="tag"><img src="cloud-sun.png" alt="">Учебные данные</div>
+        <table aria-label="Температура воздуха у школы">
+          <tr><th scope="row">Утро</th><td>7 °C</td></tr>
+          <tr><th scope="row">День</th><td>13 °C</td></tr>
+          <tr><th scope="row">Вечер</th><td>9 °C</td></tr>
+        </table>
+        <h3>Проверь свою работу</h3>
+        <label><input type="checkbox"><span>Заголовок по центру</span></label>
+        <label><input type="checkbox"><span>Три разных показания</span></label>
+        <label><input type="checkbox"><span>Везде стоит °C</span></label>
+        <label><input type="checkbox"><span>Вывод записан</span></label>
+        <label><input type="checkbox"><span>Файл сохранён и открывается</span></label>
+      </aside>
+    </div>
+  </section>
+
+  <section class="soft" id="questions">
+    <div class="wrap">
+      <div class="tag"><img src="pencil.png" alt="">Закрепление</div>
+      <h2>12 вопросов по теме</h2>
+      <p>Если работаешь без компьютера, письменно ответь на все вопросы в тетради.</p>
+      <ol>
+        <li>Каким должно быть сообщение, чтобы оно пополнило знания человека?</li>
+        <li>Какие свойства предмета можно определить на ощупь?</li>
+        <li>Что называют ощущением?</li>
+        <li>Чем восприятие отличается от ощущения?</li>
+        <li>Что называют представлением?</li>
+        <li>Почему капли воды на траве ещё не доказывают, что ночью шёл дождь?</li>
+        <li>Какую роль играет мышление в познании окружающего мира?</li>
+        <li>Какой вывод можно сделать, если утром было 7 °C, а вечером 9 °C?</li>
+        <li>Чем копирование фрагмента текста отличается от его вырезания?</li>
+        <li>Как вставить в документ знак градуса?</li>
+        <li>Как заменить слово «градусов» на обозначение °C сразу во всём документе?</li>
+        <li>Как проверить правильность выполненной замены текста?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>
