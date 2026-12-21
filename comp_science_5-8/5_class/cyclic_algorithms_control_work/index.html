@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Контрольная работа № 1 по циклическим алгоритмам. Информатика, 5 класс. Задания для тетради и Scratch.">
+<title>Циклические алгоритмы — Контрольная работа № 1</title>
+<style>
+@font-face{font-family:Onest;src:url(onest.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{--bg:#edf0e9;--paper:#fffefa;--ink:#23392f;--muted:#53685d;--green:#1e4c3d;--line:#d7e0d4;--gold:#f6d780;--blue:#3567b5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,Arial,sans-serif;overflow-wrap:anywhere}
+.page{width:min(1160px,94%);margin:auto;padding-bottom:42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 2px;color:var(--muted);font-weight:650;font-size:.88rem}
+.brand{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:850;letter-spacing:.03em}
+.brand-mark{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;position:relative;transform:rotate(-30deg)}
+.brand-mark:after{content:"";position:absolute;right:-3px;top:0;border:6px solid transparent;border-top-color:currentColor;transform:rotate(25deg)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:32px;background:linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/36px 36px,linear-gradient(#ffffff07 1px,transparent 1px) 0 0/36px 36px,linear-gradient(120deg,#163e32,#255a46);color:white;padding:36px;border-radius:22px}
+.kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#e4efbe}
+h1{font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.06;letter-spacing:-.045em;margin:12px 0 18px}
+h1 span{color:var(--gold)}
+.hero p{margin:0;color:#e3eee6;max-width:45ch}
+.routes{display:grid;gap:12px}
+.route{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fffefa;color:var(--ink);padding:18px 20px;border-radius:13px;border:2px solid transparent;text-decoration:none}
+.route:last-child{background:#f5dfaa}
+.route:hover{border-color:var(--gold);box-shadow:0 3px 0 #0003}
+.route strong{display:block;font-size:1.17rem}
+.route small{font-size:.87rem;color:var(--muted)}
+.range{font-size:1.7rem;font-weight:850;color:var(--green);line-height:1.1;white-space:nowrap}
+:focus-visible{outline:3px solid #b4751c;outline-offset:4px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);margin-top:20px;scroll-margin-top:14px}
+.section-head{padding-bottom:16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.section-head .kicker{color:var(--green)}
+h2{font-size:clamp(1.55rem,3.1vw,2.2rem);line-height:1.2;letter-spacing:-.03em;margin:5px 0 8px}
+p{margin:10px 0}
+.section-head p{color:var(--muted);margin:0;max-width:65ch}
+.total{background:#e5eedb;color:var(--green);font-weight:800;border-radius:10px;padding:9px 12px;white-space:nowrap}
+h3{font-size:1.23rem;margin:24px 0 12px;line-height:1.3}
+.short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;list-style:none;padding:0;margin:0}
+.short li,.analysis-card,.project{border:1px solid var(--line);border-radius:13px;background:#f7f9f3}
+.short li{display:flex;align-items:flex-start;gap:12px;padding:16px}
+.num{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:#dce9d8;color:var(--green);font-weight:850;font-size:1rem}
+.short p{margin:2px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.analysis-card,.project{padding:18px}
+.task-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.task-head h4{font-size:1.08rem;font-weight:800;line-height:1.25;margin:0;flex:1}
+.points{font-size:.85rem;color:var(--green);font-weight:750;white-space:nowrap;background:#e5eedb;border-radius:5px;padding:4px 7px}
+.script{border:1px solid #d9e3d6;border-radius:10px;background:white;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:13px 0}
+.loop,.wait,.move,.say{font-size:.91rem;font-weight:750;padding:7px 10px;border-radius:6px;max-width:100%}
+.loop,.wait{background:#f0bf61;color:#483309}
+.loop{width:fit-content}
+.inside{background:#fff3d9;margin:8px 0 0 10px;padding:8px;border-radius:4px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.move{background:var(--blue);color:white}
+.say{background:#8151b6;color:white}
+.value{background:#fffdf6;color:#29352e;border-radius:12px;padding:0 7px;display:inline-block}
+ol,ul{padding-left:1.4em}
+.analysis-card ol,.project ul{margin:9px 0}
+li::marker{color:var(--green);font-weight:bold}
+figure{margin:10px 0 15px;padding:14px;background:linear-gradient(90deg,#c6d6c744 1px,transparent 1px) 0 0/24px 24px,linear-gradient(#c6d6c744 1px,transparent 1px) 0 0/24px 24px,#fffefa;border:1px solid var(--line);border-radius:10px;text-align:center}
+figure img{display:block;width:min(100%,260px);height:auto;aspect-ratio:1;margin:auto}
+figcaption{color:var(--muted);font-size:.85rem;background:#fffefa;border-radius:6px;padding:4px 8px;display:inline-block}
+.setup{background:#f5edda;border-left:4px solid #d5a441;border-radius:0 9px 9px 0;padding:12px 16px;margin:18px 0}
+.filename{display:block;background:#e5eedb;color:var(--green);border-radius:7px;padding:10px;font-size:.9rem;font-weight:750;overflow-wrap:anywhere}
+.scale{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.scale h4{margin:0 0 9px;font-size:.95rem}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grade{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fafbf7;text-align:center}
+.grade b{display:block;color:var(--green);font-size:1.18rem}
+.grade span{font-size:.86rem;color:var(--muted)}
+.return{display:inline-block;color:var(--green);font-size:.88rem;font-weight:750;margin-top:12px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding:25px;gap:20px}
+ .routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route{align-items:flex-start;flex-direction:column;gap:6px;padding:14px}
+ .grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ body{font-size:16px}
+ .top{flex-wrap:wrap;font-size:.78rem;padding:13px 2px}
+ .hero{padding:20px}
+ .route{padding:12px 10px}
+ .route strong{font-size:1rem}
+ .range{font-size:1.25rem}
+ .section-head{flex-wrap:wrap}
+ .short{grid-template-columns:1fr}
+ .short li{padding:12px}
+ .analysis-card,.project{padding:13px}
+ .task-head{flex-wrap:wrap}
+ .task-head h4{min-width:115px}
+ .grades{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ body{background:white;color:black;font-size:11pt}
+ .page{width:100%;padding:0}
+ .top{padding:0 0 8px}
+ .hero{display:block;background:white;color:black;padding:0 0 12px;border-radius:0}
+ .hero p,.hero .kicker,h1 span{color:black}
+ h1{font-size:22pt;margin:6px 0}
+ .routes,.return{display:none}
+ section{padding:0;border:none;margin:0 0 15px}
+ .section-head{padding-bottom:8px}
+ h2{font-size:17pt}
+ h3{font-size:13pt;margin:12px 0 8px}
+ .short{grid-template-columns:repeat(2,1fr);gap:5px}
+ .short li,.analysis-card,.project{padding:8px;background:white;break-inside:avoid}
+ .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .script{padding:8px}
+ .num,.points,.total,.value,.filename{color:black}
+ .loop,.wait,.move,.say,.inside{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ figure{padding:4px;background:white}
+ figure img{width:130px}
+ #scratch{break-before:page}
+ .grade{padding:4px}
+}
+</style>
+</head>
+<body id="top">
+<div class="page">
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>ЦиклоМастерская</div>
+  <span>Информатика · 5 класс · Урок № 28</span>
+</header>
+<header class="hero">
+  <div>
+    <div class="kicker">Контрольная работа № 1</div>
+    <h1>Циклические <span>алгоритмы</span></h1>
+    <p>Выполняй только задания своего варианта. Работай самостоятельно.</p>
+  </div>
+  <nav class="routes" aria-label="Выбери свой вариант работы">
+    <a class="route" href="#notebook">
+      <div><strong>Без компьютера</strong><small>Письменная работа в тетради</small></div>
+      <span class="range">1–10</span>
+    </a>
+    <a class="route" href="#scratch">
+      <div><strong>За компьютером</strong><small>Практическая работа в Scratch</small></div>
+      <span class="range">11–12</span>
+    </a>
+  </nav>
+</header>
+<main>
+<section id="notebook">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Без ПК · задания 1–10</div>
+      <h2>Письменная работа</h2>
+      <p>Запиши ответы и решения в тетради. Указывай номера заданий.</p>
+    </div>
+    <div class="total">12 баллов</div>
+  </div>
+  <h3>Часть I. Основные понятия <span class="points">по 1 баллу</span></h3>
+  <ol class="short">
+    <li><span class="num">1</span><p>Что называется циклическим алгоритмом?</p></li>
+    <li><span class="num">2</span><p>Что такое тело цикла?</p></li>
+    <li><span class="num">3</span><p>Чем циклический алгоритм отличается от линейного?</p></li>
+    <li><span class="num">4</span><p>Какой блок Scratch используется, если действие необходимо выполнить ровно 7 раз?</p></li>
+    <li><span class="num">5</span><p>Какой блок Scratch позволяет повторять команды до остановки скрипта или проекта?</p></li>
+    <li><span class="num">6</span><p>Исполнитель должен пройти 80 шагов, двигаясь по 20 шагов за одно повторение. Сколько повторений необходимо задать?</p></li>
+    <li><span class="num">7</span><p>Что называется вложенным циклом?</p></li>
+    <li><span class="num">8</span><p>Внешний цикл выполняется 3 раза, внутренний — 4 раза при каждом повторении внешнего. Сколько раз выполнится команда внутри внутреннего цикла?</p></li>
+  </ol>
+  <h3>Часть II. Анализ алгоритмов</h3>
+  <div class="grid">
+    <article class="analysis-card" id="task9">
+      <div class="task-head"><span class="num">9</span><h4>Определи результат</h4><span class="points">2 балла</span></div>
+      <p>Изучи алгоритм.</p>
+      <div class="script" aria-label="Повторить три раза: идти десять шагов, идти пять шагов.">
+        <div class="loop">повторить <span class="value">3</span> раза
+          <div class="inside">
+            <div class="move">идти <span class="value">10</span> шагов</div>
+            <div class="move">идти <span class="value">5</span> шагов</div>
+          </div>
+        </div>
+      </div>
+      <ol type="a">
+        <li>Сколько раз выполнится команда «идти»?</li>
+        <li>Сколько всего шагов пройдёт исполнитель?</li>
+      </ol>
+    </article>
+    <article class="analysis-card" id="task10">
+      <div class="task-head"><span class="num">10</span><h4>Исправь ошибку</h4><span class="points">2 балла</span></div>
+      <p>Исполнитель должен четыре раза показать реплику «Привет!» и после каждой реплики ждать одну секунду.</p>
+      <div class="script" aria-label="Повторить четыре раза: сказать Привет. После цикла ждать одну секунду.">
+        <div class="loop">повторить <span class="value">4</span> раза
+          <div class="inside"><div class="say">сказать <span class="value">Привет!</span></div></div>
+        </div>
+        <div class="wait">ждать <span class="value">1</span> секунду</div>
+      </div>
+      <ol type="a">
+        <li>Найди ошибку в алгоритме.</li>
+        <li>Запиши исправленный алгоритм.</li>
+      </ol>
+    </article>
+  </div>
+  <div class="scale">
+    <h4>Шкала оценивания письменной работы</h4>
+    <div class="grades">
+      <div class="grade"><b>«5»</b><span>11–12 баллов</span></div>
+      <div class="grade"><b>«4»</b><span>9–10 баллов</span></div>
+      <div class="grade"><b>«3»</b><span>6–8 баллов</span></div>
+      <div class="grade"><b>«2»</b><span>0–5 баллов</span></div>
+    </div>
+  </div>
+  <a class="return" href="#top">Вернуться к выбору варианта</a>
+</section>
+
+<section id="scratch">
+  <div class="section-head">
+    <div>
+      <div class="kicker">С ПК · задания 11–12</div>
+      <h2>Часть III. Работа в Scratch</h2>
+      <p>Создай два отдельных проекта. Запусти каждый из них, проверь результат и сохрани файлы.</p>
+    </div>
+    <div class="total">8 баллов</div>
+  </div>
+  <p class="setup"><strong>Требования к запуску.</strong> Используй расширение «Перо». При нажатии на зелёный флаг очисти сцену и начни рисование из точки (0, 0) с направлением исполнителя 90°. При перемещении к начальной точке перо должно быть поднято.</p>
+  <div class="grid">
+    <article class="project" id="task11">
+      <div class="task-head"><span class="num">11</span><h4>Равносторонний треугольник</h4><span class="points">3 балла</span></div>
+      <figure><img src="triangle.png" alt="Равносторонний треугольник"><figcaption>Ожидаемый результат</figcaption></figure>
+      <p>Создай программу, которая рисует равносторонний треугольник со стороной 80 шагов.</p>
+      <ul>
+        <li>Используй один цикл.</li>
+        <li>Самостоятельно определи число повторений и угол поворота.</li>
+      </ul>
+      <p>Сохрани проект под именем</p>
+      <code class="filename">Фамилия_КР_1.sb3</code>
+    </article>
+    <article class="project" id="task12">
+      <div class="task-head"><span class="num">12</span><h4>Геометрическая розетка</h4><span class="points">5 баллов</span></div>
+      <figure><img src="rosette.png" alt="Розетка из пяти квадратов с общей начальной точкой"><figcaption>Ожидаемый результат</figcaption></figure>
+      <p>Создай программу рисования розетки из пяти квадратов со стороной 60 шагов. Все квадраты должны начинаться в одной точке и равномерно располагаться за один полный оборот.</p>
+      <ul>
+        <li>Используй вложенные циклы.</li>
+        <li>Самостоятельно определи число повторений каждого цикла и углы поворота исполнителя.</li>
+      </ul>
+      <p>Сохрани проект под именем</p>
+      <code class="filename">Фамилия_КР_2.sb3</code>
+    </article>
+  </div>
+  <p><strong>Сдача работы.</strong> Замени слово «Фамилия» в именах файлов своей фамилией и покажи учителю готовые проекты.</p>
+  <div class="scale">
+    <h4>Шкала оценивания практической работы</h4>
+    <div class="grades">
+      <div class="grade"><b>«5»</b><span>8 баллов</span></div>
+      <div class="grade"><b>«4»</b><span>6–7 баллов</span></div>
+      <div class="grade"><b>«3»</b><span>4–5 баллов</span></div>
+      <div class="grade"><b>«2»</b><span>0–3 балла</span></div>
+    </div>
+  </div>
+  <a class="return" href="#top">Вернуться к выбору варианта</a>
+</section>
+</main>
+</div>
+</body>
+</html>
