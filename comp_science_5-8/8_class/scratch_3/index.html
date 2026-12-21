@@ -1,0 +1,2030 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Информатика, 8 класс. Основы программирования на языке Scratch, часть 3 из 4. Практическое занятие: игра «Собери звёзды».">
+    <title>Scratch · Собери звёзды — 8 класс</title>
+
+    <style>
+        :root {
+            --bg: #edf0fa;
+            --paper: #fff;
+            --ink: #26243e;
+            --muted: #626680;
+            --violet: #6547c7;
+            --deep: #30254f;
+            --line: #dfe2ef;
+            --gold: #ffdc76;
+            --motion: #2864bc;
+            --looks: #8051b9;
+            --data: #ab4d14;
+            --control: #f2bc57;
+            --sensor: #247b9b;
+            --operator: #25854c;
+            --event: #ffdb65;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+        }
+
+        h1, h2, h3, h4, p, figure {
+            margin-top: 0;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+        }
+
+        a {
+            color: var(--violet);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #e6a32b;
+            outline-offset: 4px;
+        }
+
+        .wrap {
+            width: min(1140px, calc(100% - 32px));
+            margin: auto;
+            padding: 20px 0 34px;
+        }
+
+        /* Шапка сайта */
+
+        .masthead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 650;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--deep);
+            font-weight: 850;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--violet);
+            color: white;
+            font-size: 20px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.12fr .88fr;
+            gap: 32px;
+            align-items: center;
+            padding: clamp(24px, 4vw, 45px);
+            border-radius: 24px;
+            color: white;
+            background:
+                radial-gradient(ellipse at 100% 0, #7760cb 0, transparent 60%),
+                linear-gradient(135deg, #312456, #4e3697);
+            overflow: hidden;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: .86rem;
+            font-weight: 800;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.9vw, 3.8rem);
+            letter-spacing: -.055em;
+            margin: 10px 0 15px;
+            max-width: 15ch;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #eee9ff;
+            max-width: 570px;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 15px;
+            border-radius: 9px;
+            font-weight: 800;
+            text-decoration: none;
+            background: var(--gold);
+            color: var(--deep);
+        }
+
+        .btn.secondary {
+            background: #ffffff12;
+            color: white;
+            border: 1px solid #ffffff60;
+        }
+
+        .btn:hover {
+            filter: brightness(1.07);
+        }
+
+        /* Иллюстрация игрового процесса */
+
+        .hero-art {
+            margin: 0;
+            border: 1px solid #ffffff42;
+            border-radius: 16px;
+            padding: 13px;
+            background: #241b48;
+        }
+
+        .stage {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 70% 20%, #503979, transparent 70%),
+                linear-gradient(#b3a1ff16 1px, transparent 1px),
+                linear-gradient(90deg, #b3a1ff16 1px, transparent 1px),
+                #171a39;
+            background-size: auto, 28px 28px, 28px 28px, auto;
+        }
+
+        .score {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            border-radius: 6px;
+            padding: 4px 10px;
+            background: #fff;
+            color: #38266b;
+            font-weight: 800;
+            font-size: .9rem;
+        }
+
+        .score b {
+            color: #fff;
+            background: #d86d20;
+            border-radius: 4px;
+            padding: 1px 7px;
+            margin-left: 6px;
+        }
+
+        .star-shape {
+            position: absolute;
+            display: block;
+            clip-path: polygon(
+                50% 0%, 64% 33%, 100% 38%,
+                73% 62%, 80% 100%, 50% 80%,
+                20% 100%, 27% 62%, 0 38%, 36% 33%
+            );
+            background: linear-gradient(#fff1af, #edac36);
+            width: 14%;
+            aspect-ratio: 1;
+            filter: drop-shadow(0 0 8px #f3c75e);
+        }
+
+        .star-main {
+            top: 24%;
+            left: 66%;
+        }
+
+        .player-shape {
+            position: absolute;
+            top: 57%;
+            left: 24%;
+            width: 16%;
+            aspect-ratio: 1;
+            background: #846be7;
+            border: 3px solid #d6caff;
+            border-radius: 35%;
+            box-shadow: 0 0 0 6px #b8a2ff22;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: clamp(16px, 2.8vw, 34px);
+            font-weight: 900;
+        }
+
+        .trail {
+            position: absolute;
+            top: 34%;
+            left: 39%;
+            width: 28%;
+            height: 26%;
+            border-top: 3px dashed #cdbdff;
+            border-left: 3px dashed #cdbdff;
+            border-radius: 12px 0 0 0;
+            opacity: .78;
+        }
+
+        .star-small {
+            width: 4%;
+            background: #c9baff;
+            opacity: .63;
+        }
+
+        .s1 { left: 82%; top: 66%; }
+        .s2 { left: 12%; top: 31%; }
+        .s3 { left: 44%; top: 78%; }
+        .s4 { left: 50%; top: 13%; }
+
+        .hero-art figcaption {
+            font-size: .85rem;
+            line-height: 1.4;
+            color: #e4d9ff;
+            margin: 10px 2px 0;
+        }
+
+        /* Навигация */
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0 20px;
+        }
+
+        nav a {
+            padding: 9px 13px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            text-decoration: none;
+            font-size: .89rem;
+            font-weight: 750;
+        }
+
+        nav a:hover {
+            background: #eee8ff;
+        }
+
+        /* Основные разделы */
+
+        section {
+            padding: clamp(20px, 3vw, 32px);
+            margin-top: 17px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            box-shadow: 0 10px 24px #30245609;
+            scroll-margin-top: 14px;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2rem);
+            letter-spacing: -.03em;
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.19rem;
+            margin: 18px 0 10px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            margin: 0 0 8px;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .recall {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 16px 0 4px;
+        }
+
+        .card {
+            padding: 17px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #f7f7fd;
+        }
+
+        .card strong {
+            display: block;
+            color: var(--deep);
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            margin: 0;
+        }
+
+        .card.amber {
+            background: #fff6e2;
+            border-color: #f1dfb8;
+        }
+
+        .card.green {
+            background: #eaf7ef;
+            border-color: #cfe7d7;
+        }
+
+        .note {
+            padding: 13px 16px;
+            margin: 16px 0 0;
+            border-left: 4px solid var(--violet);
+            border-radius: 0 8px 8px 0;
+            background: #f1ecff;
+        }
+
+        .note.amber {
+            background: #fff4db;
+            border-color: #b47b1a;
+        }
+
+        .note.green {
+            background: #e9f7ee;
+            border-color: #389567;
+        }
+
+        /* Теоретическая часть */
+
+        .theory-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 15px;
+            align-items: start;
+            margin: 18px 0;
+        }
+
+        .var-demo {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px 12px;
+            background: #f6f2ff;
+            border: 1px solid #e3dbf8;
+            border-radius: 12px;
+        }
+
+        .number-card {
+            text-align: center;
+            flex: 1;
+            min-width: 84px;
+        }
+
+        .number-card small {
+            display: block;
+            font-size: .88rem;
+            color: var(--muted);
+        }
+
+        .number-card strong {
+            display: grid;
+            place-items: center;
+            margin: 6px auto;
+            width: 62px;
+            height: 62px;
+            border-radius: 12px;
+            background: #fff;
+            border: 2px solid #e3c4a4;
+            font-size: 2rem;
+            color: #9d4515;
+        }
+
+        .plus {
+            font-weight: 850;
+            color: var(--violet);
+            font-size: 1.2rem;
+        }
+
+        .block-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            margin-top: 18px;
+        }
+
+        .block-card {
+            border: 1px solid var(--line);
+            background: #fafaff;
+            border-radius: 10px;
+            padding: 13px;
+            display: grid;
+            gap: 8px;
+            align-content: start;
+        }
+
+        .block-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        /* Блоки Scratch */
+
+        .block {
+            width: fit-content;
+            max-width: 100%;
+            border-radius: 7px;
+            padding: 7px 11px;
+            color: white;
+            font-size: .92rem;
+            font-weight: 720;
+            line-height: 1.55;
+            box-shadow: 0 2px 0 #0002;
+            overflow-wrap: anywhere;
+        }
+
+        .event {
+            background: var(--event);
+            color: #402d0e;
+            border-radius: 15px 15px 6px 6px;
+        }
+
+        .motion {
+            background: var(--motion);
+        }
+
+        .looks {
+            background: var(--looks);
+        }
+
+        .data {
+            background: var(--data);
+        }
+
+        .control, .loop {
+            background: var(--control);
+            color: #392709;
+        }
+
+        .loop {
+            width: fit-content;
+            max-width: 100%;
+            padding: 8px 9px 9px 11px;
+            border-radius: 8px;
+            font-size: .92rem;
+            font-weight: 780;
+            line-height: 1.5;
+            box-shadow: 0 2px 0 #0002;
+            overflow-wrap: anywhere;
+        }
+
+        .inside {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            background: #fff9ed;
+            border-radius: 5px;
+            padding: 8px;
+            margin: 7px 0 0 12px;
+        }
+
+        .condition {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 14px;
+            color: white;
+            font-size: .88rem;
+            max-width: 100%;
+        }
+
+        .operator {
+            background: var(--operator);
+        }
+
+        .sensor {
+            background: var(--sensor);
+        }
+
+        .value {
+            display: inline-block;
+            border-radius: 9px;
+            padding: 0 7px;
+            background: white;
+            color: #27304b;
+            font-weight: 720;
+        }
+
+        .var-pill {
+            display: inline-block;
+            padding: 0 6px;
+            background: var(--data);
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        /* Практическая работа */
+
+        .practice {
+            background: #f9f8ff;
+        }
+
+        .practice-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 15px;
+        }
+
+        .practice-intro p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .open-editor {
+            white-space: nowrap;
+            display: inline-block;
+            background: var(--violet);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: .91rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .task {
+            margin: 20px 0 0;
+            padding: clamp(16px, 2.5vw, 26px);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+            scroll-margin-top: 16px;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 14px;
+        }
+
+        .task-title .n {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            flex: 0 0 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #eee8ff;
+            color: var(--violet);
+            font-size: 1.16rem;
+            font-weight: 850;
+        }
+
+        .task-title h3 {
+            margin: 0;
+            font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .steps {
+            margin: 4px 0 16px;
+            padding-left: 1.45em;
+        }
+
+        .steps li {
+            padding-left: 3px;
+            margin-bottom: 9px;
+        }
+
+        .steps li::marker {
+            color: var(--violet);
+            font-weight: 800;
+        }
+
+        .workspace {
+            background: #f3f5fa;
+            border: 1px solid #dfe3ed;
+            border-radius: 12px;
+            padding: 16px;
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+
+        .workspace-label {
+            font-size: .83rem;
+            font-weight: 850;
+            color: #5e5d78;
+            letter-spacing: .065em;
+            margin-bottom: 12px;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .result {
+            border: 1px solid var(--line);
+            background: #fafaff;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 16px 0 0;
+        }
+
+        .result p:last-child {
+            margin-bottom: 0;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 44px);
+            justify-content: center;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .key {
+            display: grid;
+            place-items: center;
+            height: 44px;
+            border: 1px solid #ccd1e2;
+            border-bottom: 4px solid #ccd1e2;
+            border-radius: 8px;
+            background: white;
+            color: var(--deep);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .up {
+            grid-column: 2;
+        }
+
+        .left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .down {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .flow-mini {
+            display: grid;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .flow-mini div {
+            padding: 9px 14px;
+            border: 1px solid #d8d2ee;
+            background: #f6f2ff;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 650;
+        }
+
+        .flow-mini span {
+            color: var(--violet);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .filename {
+            display: block;
+            background: #eee8ff;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: .96rem;
+            font-weight: 750;
+            color: var(--deep);
+            overflow-wrap: anywhere;
+        }
+
+        /* Проверка работы */
+
+        .checks {
+            list-style: none;
+            margin: 15px 0 0;
+            padding: 0;
+            display: grid;
+            gap: 9px;
+        }
+
+        .checks label {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 13px;
+            background: #f4f7f3;
+            border: 1px solid #dae7d9;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .checks input {
+            margin: 4px 0 0;
+            width: 20px;
+            height: 20px;
+            accent-color: #268451;
+            flex: 0 0 20px;
+        }
+
+        .checks label:has(input:checked) {
+            background: #e3f3e4;
+        }
+
+        /* Вопросы для закрепления */
+
+        .questions {
+            background: #30254f;
+            color: white;
+            border: 0;
+        }
+
+        .questions .sub {
+            color: #e3dbf6;
+        }
+
+        .questions ol {
+            list-style: none;
+            counter-reset: q;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 0;
+            margin: 16px 0 0;
+        }
+
+        .questions li {
+            counter-increment: q;
+            position: relative;
+            padding: 13px 13px 13px 52px;
+            border: 1px solid #6c5a93;
+            background: #403162;
+            border-radius: 9px;
+        }
+
+        .questions li::before {
+            content: counter(q);
+            position: absolute;
+            left: 12px;
+            top: 13px;
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            color: #30254f;
+            background: #ffda76;
+            font-size: .85rem;
+            font-weight: 900;
+        }
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--muted);
+            padding: 20px 3px 0;
+            font-size: .88rem;
+        }
+
+        /* Адаптация под небольшие экраны */
+
+        @media (max-width: 850px) {
+            .hero,
+            .task-grid,
+            .theory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art {
+                max-width: 540px;
+            }
+
+            .recall {
+                grid-template-columns: 1fr;
+            }
+
+            .task-grid {
+                gap: 16px;
+            }
+
+            .hero h1 {
+                max-width: 19ch;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                font-size: 16px;
+            }
+
+            .wrap {
+                width: calc(100% - 18px);
+                padding-top: 10px;
+            }
+
+            .masthead {
+                flex-wrap: wrap;
+                font-size: .81rem;
+            }
+
+            .hero {
+                padding: 21px;
+                gap: 20px;
+            }
+
+            .block-list,
+            .questions ol {
+                grid-template-columns: 1fr;
+            }
+
+            .practice-intro {
+                flex-wrap: wrap;
+            }
+
+            .task {
+                padding: 13px;
+            }
+
+            .task-title .n {
+                width: 34px;
+                flex-basis: 34px;
+                height: 34px;
+            }
+
+            .workspace {
+                padding: 9px;
+            }
+
+            .inside {
+                padding: 5px;
+                margin-left: 6px;
+            }
+
+            .loop {
+                padding: 6px;
+            }
+
+            .block, .loop, .condition {
+                font-size: .88rem;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .star-shape {
+                filter: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Версия для печати */
+
+        @media print {
+            body {
+                background: #fff;
+                font-size: 11pt;
+            }
+
+            .wrap {
+                width: 100%;
+                padding: 0;
+            }
+
+            .masthead,
+            nav,
+            .actions,
+            .open-editor,
+            .hero-art,
+            footer a {
+                display: none;
+            }
+
+            .hero {
+                display: block;
+                background: #fff;
+                color: #222;
+                padding: 0 0 12px;
+            }
+
+            .hero h1 span,
+            .hero p,
+            .eyebrow {
+                color: #222;
+            }
+
+            .hero h1 {
+                max-width: none;
+                font-size: 23pt;
+            }
+
+            .task-grid,
+            .recall,
+            .theory-grid {
+                display: block;
+            }
+
+            .task,
+            .workspace,
+            .block-card,
+            .questions li {
+                break-inside: avoid;
+            }
+
+            .task {
+                margin-top: 12px;
+            }
+
+            .workspace {
+                margin-top: 10px;
+            }
+
+            .checks label {
+                padding: 5px;
+            }
+
+            .questions {
+                color: #222;
+                background: white;
+                border: 1px solid #ddd;
+            }
+
+            .questions .sub {
+                color: #444;
+            }
+
+            .questions li {
+                color: #222;
+                background: #f5f3fc;
+                border-color: #ddd;
+            }
+
+            .questions ol {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                box-shadow: none;
+                margin: 10px 0;
+                padding: 15px;
+            }
+
+            .block,
+            .loop,
+            .condition,
+            .value,
+            .var-pill {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+<div class="wrap">
+
+    <!-- Шапка сайта -->
+
+    <header>
+        <div class="masthead">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">✦</span>
+                Информатика · 8 класс
+            </div>
+
+            <span>Урок 14 · Часть 3 из 4 · ПЗ</span>
+        </div>
+
+        <div class="hero">
+            <div>
+                <p class="eyebrow">
+                    Практическое занятие · Scratch
+                </p>
+
+                <h1>
+                    Основы программирования
+                    <span>на языке Scratch</span>
+                </h1>
+
+                <p>
+                    Создаём игру «Собери звёзды». Применяем циклы,
+                    условия, управление спрайтами и переменную
+                    для подсчёта очков.
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="#practice">
+                        Начать практическую работу
+                    </a>
+
+                    <a class="btn secondary" href="#questions">
+                        Работа без ПК
+                    </a>
+                </div>
+            </div>
+
+            <figure class="hero-art">
+                <div class="stage" role="img"
+                     aria-label="Схема игры: персонаж движется к звезде. Счёт равен двум.">
+
+                    <div class="score">
+                        Счёт <b>2</b>
+                    </div>
+
+                    <span class="trail"></span>
+
+                    <span class="star-shape star-main"></span>
+                    <span class="star-shape star-small s1"></span>
+                    <span class="star-shape star-small s2"></span>
+                    <span class="star-shape star-small s3"></span>
+                    <span class="star-shape star-small s4"></span>
+
+                    <span class="player-shape">◆</span>
+                </div>
+
+                <figcaption>
+                    Схема игрового процесса: собери пять звёзд,
+                    чтобы победить.
+                </figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+
+    <nav aria-label="Содержание урока">
+        <a href="#recall">Повторение</a>
+        <a href="#variables">Переменные и условия</a>
+        <a href="#task1">1. Управление</a>
+        <a href="#task2">2. Счёт</a>
+        <a href="#task3">3. Победа</a>
+        <a href="#check">Проверка</a>
+        <a href="#questions">12 вопросов</a>
+    </nav>
+
+    <main>
+
+        <!-- Повторение материала -->
+
+        <section id="recall">
+            <h2>Вспомним изученное</h2>
+
+            <p>
+                На первых двух занятиях мы познакомились со сценой,
+                спрайтами и скриптами, изучили три алгоритмические
+                конструкции и управление персонажем с клавиатуры.
+            </p>
+
+            <div class="recall">
+
+                <div class="card">
+                    <strong>Следование</strong>
+                    <p>
+                        Команды выполняются последовательно:
+                        одна за другой.
+                    </p>
+                </div>
+
+                <div class="card green">
+                    <strong>Ветвление</strong>
+                    <p>
+                        Команды выполняются в зависимости
+                        от логического условия.
+                    </p>
+                </div>
+
+                <div class="card amber">
+                    <strong>Повторение</strong>
+                    <p>
+                        Группа команд выполняется многократно
+                        в цикле.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Теоретическая часть -->
+
+        <section id="variables">
+
+            <h2>Переменные и взаимодействие спрайтов</h2>
+
+            <div class="theory-grid">
+
+                <div>
+                    <p>
+                        <strong>Переменная</strong> — именованное
+                        хранилище данных, значение которого может
+                        изменяться в процессе выполнения программы.
+                    </p>
+
+                    <p>
+                        В играх переменные хранят очки,
+                        количество жизней, оставшееся время
+                        и номер уровня. В нашем проекте переменная
+                        <strong>«Счёт»</strong> хранит количество
+                        собранных звёзд.
+                    </p>
+                </div>
+
+                <div class="var-demo"
+                     aria-label="Пример изменения значения счёта с двух до трёх">
+
+                    <div class="number-card">
+                        <small>До касания</small>
+                        <strong>2</strong>
+                    </div>
+
+                    <div class="plus">+ 1 =</div>
+
+                    <div class="number-card">
+                        <small>После касания</small>
+                        <strong>3</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <h3>Блоки, которые понадобятся</h3>
+
+            <div class="block-list">
+
+                <div class="block-card">
+                    <div>
+                        <div class="block data">
+                            задать <span class="value">Счёт</span>
+                            значение <span class="value">0</span>
+                        </div>
+                    </div>
+
+                    <p>Устанавливает значение переменной.</p>
+                </div>
+
+                <div class="block-card">
+                    <div>
+                        <div class="block data">
+                            изменить <span class="value">Счёт</span>
+                            на <span class="value">1</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Прибавляет единицу к текущему значению.
+                    </p>
+                </div>
+
+                <div class="block-card">
+                    <div>
+                        <div class="block control">
+                            ждать до
+                            <span class="condition sensor">
+                                касается <span class="value">Игрок</span>?
+                            </span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Приостанавливает выполнение скрипта
+                        до выполнения условия.
+                    </p>
+                </div>
+
+                <div class="block-card">
+                    <div>
+                        <span class="condition sensor">
+                            касается <span class="value">Игрок</span>?
+                        </span>
+                    </div>
+
+                    <p>
+                        Проверяет, касается ли звезда спрайта Игрок.
+                    </p>
+                </div>
+
+                <div class="block-card">
+                    <div>
+                        <div class="block motion">
+                            перейти в случайное положение
+                        </div>
+                    </div>
+
+                    <p>
+                        Перемещает спрайт в случайную точку сцены.
+                    </p>
+                </div>
+
+                <div class="block-card">
+                    <div>
+                        <span class="condition operator">
+                            не
+                            <span class="condition sensor">
+                                касается <span class="value">Игрок</span>?
+                            </span>
+                        </span>
+                    </div>
+
+                    <p>
+                        Инвертирует условие: истина, если касания нет.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="note">
+                <strong>Запомни:</strong>
+                «задать значение 0» обнуляет счёт, а
+                «изменить на 1» прибавляет единицу
+                к его текущему значению.
+            </div>
+
+        </section>
+
+        <!-- Практическая работа -->
+
+        <section class="practice" id="practice">
+
+            <div class="practice-intro">
+
+                <div>
+                    <h2>Практическая работа «Собери звёзды»</h2>
+
+                    <p>
+                        Выполняй задания по порядку в среде Scratch.
+                        После каждого этапа проверяй результат.
+                    </p>
+                </div>
+
+                <a class="open-editor"
+                   href="https://scratch.mit.edu/projects/editor/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Открыть Scratch
+                </a>
+
+            </div>
+
+            <!-- Задание № 1 -->
+
+            <article class="task" id="task1">
+
+                <div class="task-title">
+                    <span class="n">1</span>
+                    <h3>Управление персонажем</h3>
+                </div>
+
+                <div class="task-grid">
+
+                    <div>
+
+                        <ol class="steps">
+                            <li>
+                                Создай новый проект и выбери
+                                фон сцены.
+                            </li>
+
+                            <li>
+                                Переименуй стандартного кота
+                                в <strong>Игрок</strong>.
+                            </li>
+
+                            <li>
+                                Добавь из библиотеки спрайт звезды
+                                и назови его <strong>Звезда</strong>.
+                            </li>
+
+                            <li>
+                                Установи размер Игрока 40 %,
+                                а Звезды — 50 %.
+                            </li>
+
+                            <li>
+                                Выбери спрайт Игрок и собери
+                                показанный скрипт.
+                            </li>
+
+                            <li>
+                                Нажми зелёный флаг и проверь
+                                движение во всех направлениях.
+                            </li>
+                        </ol>
+
+                        <div class="result">
+
+                            <h4>Управление</h4>
+
+                            <div class="keypad"
+                                 aria-label="Стрелки на клавиатуре">
+
+                                <span class="key up">↑</span>
+                                <span class="key left">←</span>
+                                <span class="key down">↓</span>
+                                <span class="key right">→</span>
+
+                            </div>
+
+                            <p>
+                                Клавиши ← и → изменяют координату x,
+                                а ↑ и ↓ — координату y.
+                                Все четыре проверки выполняются
+                                внутри бесконечного цикла.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Скрипт Игрока -->
+
+                    <div class="workspace">
+
+                        <div class="workspace-label">
+                            СКРИПТ · ИГРОК
+                        </div>
+
+                        <div class="stack">
+
+                            <div class="block event">
+                                когда нажат зелёный флаг
+                            </div>
+
+                            <div class="block motion">
+                                перейти в x: <span class="value">0</span>
+                                y: <span class="value">0</span>
+                            </div>
+
+                            <div class="loop">
+
+                                повторять всегда
+
+                                <div class="inside">
+
+                                    <div class="loop">
+
+                                        если
+                                        <span class="condition sensor">
+                                            клавиша → нажата?
+                                        </span>
+                                        то
+
+                                        <div class="inside">
+                                            <div class="block motion">
+                                                изменить x на
+                                                <span class="value">5</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="loop">
+
+                                        если
+                                        <span class="condition sensor">
+                                            клавиша ← нажата?
+                                        </span>
+                                        то
+
+                                        <div class="inside">
+                                            <div class="block motion">
+                                                изменить x на
+                                                <span class="value">-5</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="loop">
+
+                                        если
+                                        <span class="condition sensor">
+                                            клавиша ↑ нажата?
+                                        </span>
+                                        то
+
+                                        <div class="inside">
+                                            <div class="block motion">
+                                                изменить y на
+                                                <span class="value">5</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="loop">
+
+                                        если
+                                        <span class="condition sensor">
+                                            клавиша ↓ нажата?
+                                        </span>
+                                        то
+
+                                        <div class="inside">
+                                            <div class="block motion">
+                                                изменить y на
+                                                <span class="value">-5</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="note green">
+                    <strong>Результат:</strong>
+                    Игрок появляется в центре сцены (0, 0)
+                    и перемещается при нажатии клавиш со стрелками.
+                </p>
+
+            </article>
+
+            <!-- Задание № 2 -->
+
+            <article class="task" id="task2">
+
+                <div class="task-title">
+                    <span class="n">2</span>
+                    <h3>Сбор звёзд и подсчёт очков</h3>
+                </div>
+
+                <div class="task-grid">
+
+                    <div>
+
+                        <ol class="steps">
+
+                            <li>
+                                Открой категорию «Переменные».
+                            </li>
+
+                            <li>
+                                Нажми «Создать переменную»
+                                и введи имя <strong>Счёт</strong>.
+                            </li>
+
+                            <li>
+                                Выбери вариант «Для всех спрайтов»
+                                и включи показ переменной на сцене.
+                            </li>
+
+                            <li>
+                                Выбери спрайт Звезда и собери
+                                его скрипт. В блоке «касается …?»
+                                выбери Игрока.
+                                Вложенный зелёный блок «не»
+                                находится в категории «Операторы».
+                            </li>
+
+                            <li>
+                                Запусти игру, собери несколько звёзд
+                                и проверь подсчёт очков.
+                            </li>
+
+                        </ol>
+
+                        <div class="result">
+
+                            <h4>Что происходит при касании</h4>
+
+                            <div class="flow-mini"
+                                 aria-label="Последовательность действий при сборе звезды">
+
+                                <div>Игрок касается звезды</div>
+
+                                <span aria-hidden="true">↓</span>
+
+                                <div>Счёт увеличивается на 1</div>
+
+                                <span aria-hidden="true">↓</span>
+
+                                <div>Звезда перемещается</div>
+
+                            </div>
+
+                            <p>
+                                Внутренний цикл подбирает новое
+                                положение, пока звезда не перестанет
+                                касаться Игрока. Это предотвращает
+                                повторное начисление очков
+                                за одно касание.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Скрипт Звезды -->
+
+                    <div class="workspace">
+
+                        <div class="workspace-label">
+                            СКРИПТ · ЗВЕЗДА
+                        </div>
+
+                        <div class="stack">
+
+                            <div class="block event">
+                                когда нажат зелёный флаг
+                            </div>
+
+                            <div class="block data">
+                                задать <span class="value">Счёт</span>
+                                значение <span class="value">0</span>
+                            </div>
+
+                            <div class="block looks">
+                                показаться
+                            </div>
+
+                            <div class="block motion">
+                                перейти в x:
+                                <span class="value">140</span>
+                                y: <span class="value">60</span>
+                            </div>
+
+                            <div class="block control">
+                                ждать <span class="value">0.1</span>
+                                секунды
+                            </div>
+
+                            <div class="loop">
+
+                                повторять всегда
+
+                                <div class="inside">
+
+                                    <div class="block control">
+                                        ждать до
+                                        <span class="condition sensor">
+                                            касается
+                                            <span class="value">Игрок</span>?
+                                        </span>
+                                    </div>
+
+                                    <div class="block data">
+                                        изменить
+                                        <span class="value">Счёт</span>
+                                        на <span class="value">1</span>
+                                    </div>
+
+                                    <div class="block motion">
+                                        перейти в случайное положение
+                                    </div>
+
+                                    <div class="loop">
+
+                                        повторять пока не
+
+                                        <span class="condition operator">
+                                            не
+                                            <span class="condition sensor">
+                                                касается
+                                                <span class="value">Игрок</span>?
+                                            </span>
+                                        </span>
+
+                                        <div class="inside">
+
+                                            <div class="block motion">
+                                                перейти в случайное положение
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="note green">
+                    <strong>Результат:</strong>
+                    каждое касание приносит одно очко,
+                    а новая звезда появляется в случайном месте
+                    без пересечения с Игроком.
+                    При перезапуске счёт обнуляется.
+                </p>
+
+            </article>
+
+            <!-- Задание № 3 -->
+
+            <article class="task" id="task3">
+
+                <div class="task-title">
+                    <span class="n">3</span>
+                    <h3>Программирование условия победы</h3>
+                </div>
+
+                <div class="task-grid">
+
+                    <div>
+
+                        <ol class="steps">
+
+                            <li>
+                                В скрипте Звезды замени только
+                                внешний блок «повторять всегда»
+                                на «повторять пока не».
+                            </li>
+
+                            <li>
+                                Вставь в него условие «Счёт = 5»
+                                из блоков «Переменные» и «Операторы».
+                                Все команды внутри цикла сохрани.
+                            </li>
+
+                            <li>
+                                После внешнего цикла добавь блоки
+                                «говорить Победа! 2 секунды»,
+                                «спрятаться» и «остановить всё».
+                            </li>
+
+                            <li>
+                                Запусти проект и собери пять звёзд.
+                            </li>
+
+                            <li>
+                                Сохрани готовый проект под именем:
+                            </li>
+
+                        </ol>
+
+                        <code class="filename">
+                            Фамилия_Звёзды.sb3
+                        </code>
+
+                        <div class="result">
+
+                            <h4>Победа!</h4>
+
+                            <div class="var-demo">
+
+                                <div class="number-card">
+                                    <small>Итоговый счёт</small>
+                                    <strong>5</strong>
+                                </div>
+
+                            </div>
+
+                            <p>
+                                Когда счёт достигает пяти, внешний
+                                цикл завершается. Звезда сообщает
+                                о победе в течение двух секунд,
+                                скрывается, и проект останавливается.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Итоговый скрипт Звезды -->
+
+                    <div class="workspace">
+
+                        <div class="workspace-label">
+                            ИТОГОВЫЙ СКРИПТ · ЗВЕЗДА
+                        </div>
+
+                        <div class="stack">
+
+                            <div class="block event">
+                                когда нажат зелёный флаг
+                            </div>
+
+                            <div class="block data">
+                                задать <span class="value">Счёт</span>
+                                значение <span class="value">0</span>
+                            </div>
+
+                            <div class="block looks">
+                                показаться
+                            </div>
+
+                            <div class="block motion">
+                                перейти в x:
+                                <span class="value">140</span>
+                                y: <span class="value">60</span>
+                            </div>
+
+                            <div class="block control">
+                                ждать <span class="value">0.1</span>
+                                секунды
+                            </div>
+
+                            <div class="loop">
+
+                                повторять пока не
+
+                                <span class="condition operator">
+                                    <span class="var-pill">Счёт</span>
+                                    = <span class="value">5</span>
+                                </span>
+
+                                <div class="inside">
+
+                                    <div class="block control">
+                                        ждать до
+                                        <span class="condition sensor">
+                                            касается
+                                            <span class="value">Игрок</span>?
+                                        </span>
+                                    </div>
+
+                                    <div class="block data">
+                                        изменить
+                                        <span class="value">Счёт</span>
+                                        на <span class="value">1</span>
+                                    </div>
+
+                                    <div class="block motion">
+                                        перейти в случайное положение
+                                    </div>
+
+                                    <div class="loop">
+
+                                        повторять пока не
+
+                                        <span class="condition operator">
+                                            не
+                                            <span class="condition sensor">
+                                                касается
+                                                <span class="value">Игрок</span>?
+                                            </span>
+                                        </span>
+
+                                        <div class="inside">
+
+                                            <div class="block motion">
+                                                перейти в случайное положение
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="block looks">
+                                говорить
+                                <span class="value">Победа!</span>
+                                <span class="value">2</span>
+                                секунды
+                            </div>
+
+                            <div class="block looks">
+                                спрятаться
+                            </div>
+
+                            <div class="block control">
+                                остановить
+                                <span class="value">всё</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="note green">
+                    <strong>Результат:</strong>
+                    после пятого очка дальнейшее начисление
+                    прекращается. Появляется сообщение «Победа!»,
+                    затем игра останавливается.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Проверка практической работы -->
+
+        <section id="check">
+
+            <h2>Проверка готового проекта</h2>
+
+            <p class="sub">
+                Отметь каждый пункт после самостоятельной проверки.
+                Это поможет обнаружить ошибку до сдачи работы.
+            </p>
+
+            <ul class="checks">
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        Игрок реагирует на все четыре клавиши
+                        со стрелками.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        Касание звезды увеличивает счёт
+                        ровно на одно очко.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        После касания звезда появляется
+                        в случайном месте без пересечения с Игроком.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        При пяти очках появляется сообщение
+                        о победе, и игра останавливается.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        Повторный запуск обнуляет счёт
+                        и возвращает спрайты в исходное состояние.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        Проект сохранён в формате .sb3.
+                    </label>
+                </li>
+
+            </ul>
+
+            <p class="note">
+                Сохрани проект: он понадобится для развития игры
+                на заключительном занятии по Scratch.
+            </p>
+
+        </section>
+
+        <!-- Вопросы для учащихся без ПК -->
+
+        <section class="questions" id="questions">
+
+            <h2>Вопросы для закрепления</h2>
+
+            <p class="sub">
+                Учащиеся без компьютера: запишите тему урока
+                и письменно ответьте на все 12 вопросов в тетради.
+            </p>
+
+            <ol>
+
+                <li>
+                    Что такое переменная в программировании?
+                </li>
+
+                <li>
+                    Для чего в игре используется переменная «Счёт»?
+                </li>
+
+                <li>
+                    Почему в начале игры необходимо обнулять счёт?
+                </li>
+
+                <li>
+                    Чем отличается присваивание значения переменной
+                    от изменения её значения?
+                </li>
+
+                <li>
+                    Какие команды позволяют перемещать спрайт
+                    по горизонтали и вертикали?
+                </li>
+
+                <li>
+                    Почему проверки нажатия клавиш размещаются
+                    внутри бесконечного цикла?
+                </li>
+
+                <li>
+                    Какой блок позволяет определить касание
+                    двух спрайтов?
+                </li>
+
+                <li>
+                    Как работает блок «Ждать до»?
+                </li>
+
+                <li>
+                    Для чего используется блок
+                    «Перейти в случайное положение»?
+                </li>
+
+                <li>
+                    Почему после перемещения необходимо проверять,
+                    что звезда не касается Игрока?
+                </li>
+
+                <li>
+                    Как можно организовать завершение игры
+                    после получения пяти очков?
+                </li>
+
+                <li>
+                    Какие три алгоритмические конструкции
+                    используются в созданной игре?
+                </li>
+
+            </ol>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+
+    <footer>
+        <span>
+            Информатика · 8 класс · Scratch · Часть 3 из 4
+        </span>
+
+        <a href="#top">К началу страницы</a>
+    </footer>
+
+</div>
+
+</body>
+</html>
