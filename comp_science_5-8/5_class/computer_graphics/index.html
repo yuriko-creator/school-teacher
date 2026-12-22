@@ -1,0 +1,1829 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Информатика, 5 класс, урок 29. Компьютерная графика, пиксель, растровая и векторная графика.">
+
+    <title>Компьютерная графика — 5 класс</title>
+
+    <style>
+        :root {
+            --bg: #edf3f8;
+            --paper: #fff;
+            --ink: #16324a;
+            --muted: #4f6478;
+            --navy: #172e4d;
+            --line: #d5e2eb;
+            --teal: #0f8479;
+            --teal-dark: #075e57;
+            --orange: #aa501c;
+            --apricot: #ffce93;
+            --light-teal: #d8f3ed;
+
+            --photo: url(img-1.png);
+
+            --disk: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4nGNgoAXgb6n8jw1TpJkoQwhpxmsIsZqxGkKqZgxDRg2gggEURyNVEhKxhuDVTMgQojSTCgCvhD7EQKC70AAAAABJRU5ErkJggg==");
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.65 system-ui, -apple-system,
+                  "Segoe UI", Arial, sans-serif;
+        }
+
+        h1, h2, h3, p, figure {
+            margin-top: 0;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+        }
+
+        a {
+            color: var(--teal-dark);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #d78836;
+            outline-offset: 4px;
+        }
+
+        .page {
+            width: min(1150px, calc(100% - 32px));
+            margin: auto;
+            padding: 18px 0 32px;
+        }
+
+        /* Шапка сайта */
+
+        .masthead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: #425b71;
+            font-size: .88rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--navy);
+            font-size: 1rem;
+            font-weight: 850;
+        }
+
+        .brand-mark {
+            display: grid;
+            grid-template-columns: repeat(2, 9px);
+            grid-template-rows: repeat(2, 9px);
+            gap: 3px;
+            padding: 7px;
+            border-radius: 9px;
+            background: #d5e8ee;
+        }
+
+        .brand-mark i {
+            background: var(--teal);
+            border-radius: 2px;
+        }
+
+        .brand-mark i:nth-child(2) {
+            background: #efa44f;
+        }
+
+        .brand-mark i:nth-child(3) {
+            opacity: .55;
+        }
+
+        .brand-mark i:nth-child(4) {
+            background: var(--navy);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.12fr .88fr;
+            gap: 30px;
+            align-items: center;
+            padding: clamp(24px, 4vw, 44px);
+            border-radius: 24px;
+            overflow: hidden;
+            color: #fff;
+            background:
+                radial-gradient(
+                    ellipse at 94% 0,
+                    #277a82 0,
+                    transparent 65%
+                ),
+                linear-gradient(120deg, #152943, #1f4560);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            letter-spacing: -.045em;
+            margin: 0 0 15px;
+            overflow-wrap: break-word;
+        }
+
+        .hero h1 span {
+            color: #9be6d4;
+        }
+
+        .hero p {
+            max-width: 50ch;
+            color: #e3edf5;
+            margin: 0 0 22px;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: var(--apricot);
+            color: #513013;
+            font-weight: 800;
+            border-radius: 9px;
+            text-decoration: none;
+        }
+
+        .hero .btn:hover {
+            background: #ffe0b8;
+        }
+
+        /* Демонстрация двух видов графики */
+
+        .hero-figure {
+            margin: 0;
+            border: 1px solid #ffffff35;
+            background: #ffffff0c;
+            padding: 18px;
+            border-radius: 15px;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .split figure {
+            margin: 0;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .hero-panel {
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #a7bbc629 1px,
+                    transparent 1px
+                ) 0 0 / 19px 19px,
+                linear-gradient(
+                    #a7bbc629 1px,
+                    transparent 1px
+                ) 0 0 / 19px 19px,
+                #e5f2f2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .disk {
+            width: 78%;
+            aspect-ratio: 1;
+            background-image: var(--disk);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            image-rendering: pixelated;
+        }
+
+        .circle {
+            width: 68.25%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+
+        .split figcaption {
+            padding: 9px 2px 0;
+            font-size: .94rem;
+            line-height: 1.4;
+            font-weight: 750;
+        }
+
+        .hero-figure > figcaption {
+            text-align: center;
+            color: #d6ebf2;
+            font-size: .86rem;
+            margin-top: 13px;
+        }
+
+        /* Навигация */
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0 19px;
+        }
+
+        nav a {
+            padding: 9px 13px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 720;
+            font-size: .89rem;
+        }
+
+        nav a:hover {
+            background: #d8f3ed;
+            border-color: #8bc5ba;
+        }
+
+        /* Основные разделы */
+
+        section {
+            padding: clamp(20px, 3vw, 32px);
+            margin: 17px 0 0;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px #142c4010;
+            scroll-margin-top: 14px;
+        }
+
+        h2 {
+            font-size: clamp(1.58rem, 3vw, 2.15rem);
+            letter-spacing: -.03em;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin: 18px 0 9px;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: -3px 0 14px;
+        }
+
+        .definition {
+            font-size: 1.08rem;
+            border-left: 4px solid var(--teal);
+            background: #eaf7f3;
+            padding: 14px 17px;
+            border-radius: 0 10px 10px 0;
+            margin: 0 0 18px;
+        }
+
+        .definition strong {
+            color: var(--teal-dark);
+        }
+
+        /* Применение компьютерной графики */
+
+        .using {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 14px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .using li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #f8fbfd;
+            font-weight: 700;
+        }
+
+        .icon {
+            display: grid;
+            place-items: center;
+            width: 39px;
+            flex: 0 0 39px;
+            height: 39px;
+            background: #e3edf5;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            color: #2f4e65;
+            font-weight: 850;
+        }
+
+        .types {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .type-card {
+            padding: 16px;
+            background: #fff2df;
+            border: 1px solid #f3d1a5;
+            border-radius: 12px;
+        }
+
+        .type-card.vector {
+            background: #e2f6ef;
+            border-color: #acddd1;
+        }
+
+        .type-card b {
+            display: block;
+            font-size: 1.16rem;
+            color: #8a4218;
+            margin: 0 0 6px;
+        }
+
+        .type-card.vector b {
+            color: #096b61;
+        }
+
+        .type-card p {
+            margin: 0;
+        }
+
+        .explain {
+            display: grid;
+            grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+            gap: 22px;
+            align-items: start;
+            margin-top: 12px;
+        }
+
+        .note {
+            background: #f0f5fa;
+            border-left: 4px solid #8ca6bb;
+            border-radius: 0 9px 9px 0;
+            padding: 13px 15px;
+            margin: 13px 0 0;
+        }
+
+        .raster-label {
+            color: var(--orange);
+        }
+
+        .vector-label {
+            color: var(--teal-dark);
+        }
+
+        .raster .definition {
+            border-color: #ce783c;
+            background: #fff4e4;
+        }
+
+        .raster .definition strong {
+            color: #964718;
+        }
+
+        .definition strong.pixel-word {
+            color: var(--orange);
+        }
+
+        ul.features {
+            margin: 8px 0 16px;
+            padding-left: 1.4em;
+        }
+
+        ul.features li {
+            margin-bottom: 6px;
+        }
+
+        ul.features li::marker {
+            color: var(--teal);
+            font-weight: 800;
+        }
+
+        .raster ul.features li::marker {
+            color: #b26429;
+        }
+
+        /* Растровая графика: демонстрация пикселей */
+
+        .gallery {
+            margin: 0;
+            padding: 15px;
+            border: 1px solid var(--line);
+            background: #f6fafc;
+            border-radius: 13px;
+        }
+
+        .gallery h3 {
+            margin: 0 0 13px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+            gap: 10px;
+            align-items: start;
+        }
+
+        .photo-grid > div {
+            min-width: 0;
+        }
+
+        .photo, .zoom {
+            position: relative;
+            width: 100%;
+            background-image: var(--photo);
+            background-repeat: no-repeat;
+            overflow: hidden;
+            border: 1px solid #d0dce5;
+            border-radius: 8px;
+        }
+
+        .photo {
+            aspect-ratio: 4 / 3;
+            background-size: 100% 100%;
+            background-position: center;
+        }
+
+        .frame {
+            position: absolute;
+            width: 2.5%;
+            height: 3.333%;
+            left: 53.44%;
+            top: 42.08%;
+            transform: translate(-50%, -50%);
+            outline: 2px solid #fff;
+            box-shadow: 0 0 0 4px #16324a;
+            z-index: 1;
+        }
+
+        .zoom {
+            aspect-ratio: 1;
+            background-size: 4000% 3000%;
+            background-position: 53.5256% 41.8103%;
+            image-rendering: pixelated;
+        }
+
+        .zoom::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    to right,
+                    #fff3 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    to bottom,
+                    #fff3 1px,
+                    transparent 1px
+                );
+            background-size: calc(100% / 24) calc(100% / 24);
+        }
+
+        .pixel-highlight {
+            position: absolute;
+            left: calc(100% / 24 * 11);
+            top: calc(100% / 24 * 11);
+            width: calc(100% / 24);
+            height: calc(100% / 24);
+            border: 2px solid white;
+            box-shadow: 0 0 0 1px #242832;
+            z-index: 1;
+        }
+
+        .image-label {
+            color: var(--muted);
+            font-size: .87rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 7px 0 0;
+        }
+
+        .gallery figcaption {
+            color: var(--muted);
+            font-size: .91rem;
+            margin-top: 12px;
+        }
+
+        .source {
+            font-size: .8rem;
+            color: var(--muted);
+            margin: 9px 0 0;
+            line-height: 1.45;
+        }
+
+        .source a {
+            color: var(--teal-dark);
+        }
+
+        /* Домик из геометрических фигур */
+
+        .house-board {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 2.7;
+            background:
+                linear-gradient(
+                    #5d889e18 1px,
+                    transparent 1px
+                ) 0 0 / 20px 20px,
+                linear-gradient(
+                    90deg,
+                    #5d889e18 1px,
+                    transparent 1px
+                ) 0 0 / 20px 20px,
+                #e4f3ef;
+            border: 1px solid #c9e3dd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .house {
+            position: absolute;
+            left: 19%;
+            top: 12%;
+            width: 62%;
+            height: 76%;
+        }
+
+        .shape {
+            position: absolute;
+        }
+
+        .roof {
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 40%;
+            background: #b85b39;
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+            z-index: 1;
+        }
+
+        .wall {
+            left: 10%;
+            top: 37%;
+            width: 80%;
+            height: 63%;
+            background: #f5c56d;
+        }
+
+        .window {
+            background: #3f8aa1;
+            width: 17%;
+            aspect-ratio: 1;
+            border: 3px solid #fff;
+        }
+
+        .w1 {
+            left: 23%;
+            top: 47%;
+        }
+
+        .w2 {
+            right: 23%;
+            top: 47%;
+        }
+
+        .door {
+            left: 42%;
+            top: 65%;
+            width: 17%;
+            height: 35%;
+            background: #73574b;
+        }
+
+        .door::after {
+            content: "";
+            position: absolute;
+            right: 14%;
+            top: 55%;
+            width: 11%;
+            aspect-ratio: 1;
+            background: #f7da83;
+            border-radius: 50%;
+        }
+
+        .parts {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 13px;
+        }
+
+        .part {
+            display: grid;
+            justify-items: center;
+            align-content: start;
+            gap: 6px;
+            text-align: center;
+            font-size: .86rem;
+            font-weight: 700;
+            line-height: 1.35;
+            padding: 7px 3px;
+            border-radius: 7px;
+            background: white;
+            border: 1px solid var(--line);
+            overflow-wrap: anywhere;
+        }
+
+        .part-shape {
+            width: 37px;
+            height: 28px;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .triangle {
+            background: #b85b39;
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+
+        .rect {
+            background: #f5c56d;
+        }
+
+        .square {
+            width: 28px;
+            background: #3f8aa1;
+        }
+
+        .tall {
+            width: 19px;
+            background: #73574b;
+        }
+
+        .example-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 10px 0 0;
+        }
+
+        .example-list span {
+            font-size: .9rem;
+            background: #eef5fa;
+            border: 1px solid #d7e5ef;
+            border-radius: 7px;
+            padding: 5px 9px;
+            font-weight: 680;
+        }
+
+        /* Сравнение растровых и векторных изображений */
+
+        .comparison {
+            background: #f7fbfd;
+        }
+
+        .compare-demo {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin: 16px 0;
+        }
+
+        .demo-card {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            padding: 14px;
+            min-width: 0;
+        }
+
+        .demo-card h3 {
+            margin: 0 0 12px;
+        }
+
+        .scale-pair {
+            display: grid;
+            grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+            gap: 12px;
+            align-items: end;
+        }
+
+        .scale-pair figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .scale-box {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #8bb0be30 1px,
+                    transparent 1px
+                ) 0 0 / 18px 18px,
+                linear-gradient(
+                    #8bb0be30 1px,
+                    transparent 1px
+                ) 0 0 / 18px 18px,
+                #edf6f6;
+        }
+
+        .scale-box .disk {
+            width: 80%;
+        }
+
+        .scale-box .circle {
+            width: 70%;
+        }
+
+        .scale-pair figcaption {
+            text-align: center;
+            color: var(--muted);
+            font-size: .86rem;
+            font-weight: 700;
+            margin-top: 7px;
+        }
+
+        .demo-card p {
+            margin: 12px 0 0;
+            color: var(--muted);
+        }
+
+        /* Сравнительная таблица */
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 530px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 12px 13px;
+            vertical-align: top;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            background: #dce8f1;
+            font-weight: 800;
+        }
+
+        th:nth-child(2) {
+            background: #ffe8ca;
+            color: #7d3a12;
+        }
+
+        th:nth-child(3) {
+            background: #d2f1e8;
+            color: #075e57;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            width: 35%;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .callout {
+            border-radius: 10px;
+            background: #dff2ed;
+            padding: 14px 17px;
+            margin: 17px 0 0;
+            color: #1f5149;
+        }
+
+        /* Вопросы для закрепления */
+
+        .questions {
+            background: #172e4d;
+            border-color: #172e4d;
+            color: #fff;
+        }
+
+        .questions .sub {
+            color: #d6e5ef;
+        }
+
+        .questions ol {
+            counter-reset: q;
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            padding: 0;
+            margin: 18px 0 0;
+        }
+
+        .questions li {
+            counter-increment: q;
+            position: relative;
+            padding: 13px 13px 13px 52px;
+            background: #243f5e;
+            border: 1px solid #496580;
+            border-radius: 10px;
+        }
+
+        .questions li::before {
+            content: counter(q);
+            position: absolute;
+            top: 13px;
+            left: 12px;
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #b4eae0;
+            color: #143f43;
+            font-weight: 850;
+            font-size: .88rem;
+        }
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            padding: 20px 3px 0;
+            font-size: .86rem;
+        }
+
+        /* Адаптация под небольшие экраны */
+
+        @media (max-width: 850px) {
+
+            .hero,
+            .explain {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-figure {
+                max-width: 560px;
+            }
+
+            .using {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .explain {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                font-size: 16px;
+            }
+
+            .page {
+                width: calc(100% - 18px);
+                padding-top: 10px;
+            }
+
+            .masthead {
+                flex-wrap: wrap;
+                font-size: .8rem;
+            }
+
+            .hero {
+                padding: 21px;
+                gap: 20px;
+            }
+
+            .hero-figure {
+                padding: 12px;
+            }
+
+            .hero h1 {
+                font-size: 2.35rem;
+            }
+
+            .types,
+            .compare-demo,
+            .questions ol {
+                grid-template-columns: 1fr;
+            }
+
+            .using li {
+                padding: 10px;
+                gap: 7px;
+            }
+
+            .icon {
+                width: 32px;
+                flex-basis: 32px;
+                height: 32px;
+                font-size: 1rem;
+            }
+
+            .photo-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            }
+
+            .gallery {
+                padding: 11px;
+            }
+
+            .parts {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .scale-pair {
+                gap: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Версия для печати */
+
+        @media print {
+
+            body {
+                background: #fff;
+                color: #222;
+                font-size: 11pt;
+            }
+
+            .page {
+                width: 100%;
+                padding: 0;
+            }
+
+            .masthead,
+            nav,
+            .hero .btn,
+            footer a {
+                display: none;
+            }
+
+            .hero {
+                background: white;
+                color: #222;
+                padding: 0;
+                grid-template-columns: 1.1fr .9fr;
+            }
+
+            .hero h1 {
+                font-size: 24pt;
+            }
+
+            .hero h1 span,
+            .hero p,
+            .hero-figure > figcaption {
+                color: #222;
+            }
+
+            .hero-figure {
+                border: 1px solid #ddd;
+            }
+
+            .hero-panel,
+            .photo,
+            .zoom,
+            .house-board,
+            .part-shape,
+            .scale-box,
+            .circle,
+            .disk,
+            .questions li::before {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .questions {
+                background: #fff;
+                border: 1px solid #ddd;
+                color: #222;
+            }
+
+            .questions .sub {
+                color: #444;
+            }
+
+            .questions li {
+                background: #f5f6f7;
+                border-color: #ddd;
+            }
+
+            .questions ol {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery,
+            .demo-card,
+            .questions li {
+                break-inside: avoid;
+            }
+
+            section {
+                box-shadow: none;
+                padding: 14px;
+                margin: 10px 0;
+            }
+
+            table {
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+<div class="page">
+
+    <!-- Шапка сайта -->
+
+    <header>
+
+        <div class="masthead">
+
+            <div class="brand">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </span>
+
+                Информатика · 5 класс
+
+            </div>
+
+            <span>Урок 29 · Изучение нового материала</span>
+
+        </div>
+
+        <div class="hero">
+
+            <div>
+
+                <h1>
+                    Компьютерная <span>графика</span>
+                </h1>
+
+                <p>
+                    Как компьютер хранит рисунки?
+                    Почему одни изображения при увеличении
+                    распадаются на квадратики, а другие
+                    остаются чёткими?
+                    Разберёмся на простых примерах.
+                </p>
+
+                <a class="btn" href="#graphics">
+                    Начать урок
+                </a>
+
+            </div>
+
+            <figure class="hero-figure">
+
+                <div class="split">
+
+                    <figure>
+
+                        <div class="hero-panel"
+                             role="img"
+                             aria-label="Растровый круг со ступенчатыми краями">
+
+                            <div class="disk"></div>
+
+                        </div>
+
+                        <figcaption>
+                            Растровая графика
+                        </figcaption>
+
+                    </figure>
+
+                    <figure>
+
+                        <div class="hero-panel"
+                             role="img"
+                             aria-label="Круг с гладким контуром">
+
+                            <div class="circle"></div>
+
+                        </div>
+
+                        <figcaption>
+                            Векторная графика
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+                <figcaption>
+                    Похожий рисунок можно представить
+                    двумя способами.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </header>
+
+    <!-- Навигация -->
+
+    <nav aria-label="Содержание урока">
+
+        <a href="#graphics">Компьютерная графика</a>
+        <a href="#raster">Растр и пиксель</a>
+        <a href="#vector">Векторная графика</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#questions">12 вопросов</a>
+
+    </nav>
+
+    <main>
+
+        <!-- Компьютерная графика -->
+
+        <section id="graphics">
+
+            <h2>Что такое компьютерная графика?</h2>
+
+            <p class="definition">
+
+                <strong>Компьютерная графика</strong> —
+                область информатики, связанная с созданием,
+                редактированием, хранением и отображением
+                изображений при помощи компьютера.
+
+            </p>
+
+            <h3>Где она используется?</h3>
+
+            <ul class="using">
+
+                <li>
+                    <span class="icon" aria-hidden="true">🎮</span>
+                    Компьютерные игры
+                </li>
+
+                <li>
+                    <span class="icon" aria-hidden="true">🎬</span>
+                    Мультфильмы
+                </li>
+
+                <li>
+                    <span class="icon" aria-hidden="true">📢</span>
+                    Реклама
+                </li>
+
+                <li>
+                    <span class="icon" aria-hidden="true">📷</span>
+                    Фотографии
+                </li>
+
+                <li>
+                    <span class="icon" aria-hidden="true">▤</span>
+                    Сайты
+                </li>
+
+                <li>
+                    <span class="icon" aria-hidden="true">📐</span>
+                    Чертежи и схемы
+                </li>
+
+            </ul>
+
+            <h3>Два вида графики, которые мы изучим</h3>
+
+            <div class="types">
+
+                <div class="type-card">
+
+                    <b>Растровая</b>
+
+                    <p>
+                        Изображение состоит из множества
+                        маленьких цветных элементов.
+                    </p>
+
+                </div>
+
+                <div class="type-card vector">
+
+                    <b>Векторная</b>
+
+                    <p>
+                        Изображение строится из геометрических
+                        объектов.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Растровая графика -->
+
+        <section id="raster" class="raster">
+
+            <h2 class="raster-label">Растровая графика</h2>
+
+            <p class="definition">
+
+                <strong>Растровая графика</strong> —
+                способ представления изображений в виде
+                множества маленьких цветных элементов —
+                пикселей.
+
+            </p>
+
+            <div class="explain">
+
+                <div>
+
+                    <p>
+                        <strong class="raster-label">Пиксель</strong> —
+                        наименьший элемент растрового изображения,
+                        который имеет определённый цвет.
+                    </p>
+
+                    <p>
+                        Представь мозаику из цветных квадратиков.
+                        Каждый квадратик имеет свой цвет,
+                        а все вместе они образуют картину.
+                        Так устроено растровое изображение.
+                    </p>
+
+                    <h3>Особенности</h3>
+
+                    <ul class="features">
+
+                        <li>Состоит из пикселей.</li>
+
+                        <li>
+                            Передаёт множество цветов
+                            и мелких деталей.
+                        </li>
+
+                        <li>Хорошо подходит для фотографий.</li>
+
+                        <li>
+                            При сильном увеличении может
+                            терять чёткость.
+                        </li>
+
+                    </ul>
+
+                    <h3>Примеры растровых изображений</h3>
+
+                    <div class="example-list">
+
+                        <span>Фотографии</span>
+                        <span>Скриншоты</span>
+                        <span>Рисунки в GIMP</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Фотография и увеличенный фрагмент -->
+
+                <figure class="gallery">
+
+                    <h3>Из чего состоит фотография?</h3>
+
+                    <div class="photo-grid">
+
+                        <div>
+
+                            <div class="photo"
+                                 role="img"
+                                 aria-label="Фотография красного тюльпана с выделенным фрагментом">
+
+                                <span class="frame"></span>
+
+                            </div>
+
+                            <p class="image-label">
+                                Фотография
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <div class="zoom"
+                                 role="img"
+                                 aria-label="Увеличенный фрагмент фотографии с отдельными цветными пикселями">
+
+                                <span class="pixel-highlight"></span>
+
+                            </div>
+
+                            <p class="image-label">
+                                Увеличенный фрагмент
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <figcaption>
+
+                        На увеличенном фрагменте видны цветные
+                        квадратики. Один из пикселей выделен
+                        белой рамкой. Для наглядности добавлена
+                        сетка и отключено сглаживание.
+
+                    </figcaption>
+
+                    <p class="source">
+
+                        Фото: Sue Welsh,
+
+                        <a href="https://commons.wikimedia.org/wiki/File:Red_tulip_1.jpg"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Wikimedia Commons
+
+                        </a>,
+
+                        public domain (общественное достояние).
+
+                    </p>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- Векторная графика -->
+
+        <section id="vector">
+
+            <h2 class="vector-label">Векторная графика</h2>
+
+            <p class="definition">
+
+                <strong>Векторная графика</strong> —
+                способ представления изображений при помощи
+                геометрических объектов: линий, окружностей,
+                прямоугольников, кривых и других фигур.
+
+            </p>
+
+            <div class="explain">
+
+                <div>
+
+                    <p>
+                        Представь конструктор из геометрических
+                        фигур. Из отдельных деталей можно собрать
+                        целый рисунок. Например, у домика есть
+                        стены, крыша, окна и дверь.
+                    </p>
+
+                    <p>
+                        Компьютер хранит сведения о форме,
+                        размере, цвете и расположении
+                        каждого объекта.
+                    </p>
+
+                    <h3>Особенности</h3>
+
+                    <ul class="features">
+
+                        <li>
+                            Состоит из геометрических объектов.
+                        </li>
+
+                        <li>
+                            Отдельные объекты можно перемещать
+                            и изменять.
+                        </li>
+
+                        <li>
+                            При увеличении контуры фигур
+                            сохраняют чёткость.
+                        </li>
+
+                        <li>
+                            Хорошо подходит для схем, логотипов
+                            и простых иллюстраций.
+                        </li>
+
+                    </ul>
+
+                    <h3>Примеры</h3>
+
+                    <div class="example-list">
+
+                        <span>Логотипы</span>
+                        <span>Схемы</span>
+                        <span>Дорожные знаки</span>
+                        <span>Чертежи</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Схема домика -->
+
+                <figure class="gallery">
+
+                    <h3>Домик из геометрических фигур</h3>
+
+                    <div class="house-board"
+                         role="img"
+                         aria-label="Домик из треугольной крыши, прямоугольных стен, квадратных окон и прямоугольной двери">
+
+                        <div class="house">
+
+                            <div class="shape roof"></div>
+
+                            <div class="shape wall"></div>
+
+                            <div class="shape window w1"></div>
+
+                            <div class="shape window w2"></div>
+
+                            <div class="shape door"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="parts"
+                         aria-label="Из каких фигур состоит домик">
+
+                        <div class="part">
+
+                            <span class="part-shape triangle"></span>
+
+                            Треугольник
+                            <br>
+                            Крыша
+
+                        </div>
+
+                        <div class="part">
+
+                            <span class="part-shape rect"></span>
+
+                            Прямоугольник
+                            <br>
+                            Стена
+
+                        </div>
+
+                        <div class="part">
+
+                            <span class="part-shape square"></span>
+
+                            Квадраты
+                            <br>
+                            Окна
+
+                        </div>
+
+                        <div class="part">
+
+                            <span class="part-shape tall"></span>
+
+                            Прямоугольник
+                            <br>
+                            Дверь
+
+                        </div>
+
+                    </div>
+
+                    <figcaption>
+
+                        Схема векторного рисунка: каждая фигура
+                        является отдельным объектом.
+                        Её форму, размер и цвет можно изменить.
+
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- Сравнение растровой и векторной графики -->
+
+        <section id="compare" class="comparison">
+
+            <h2>Сравним растровую и векторную графику</h2>
+
+            <p class="sub">
+                Одна и та же круглая фигура,
+                но два разных способа её представления.
+            </p>
+
+            <div class="compare-demo">
+
+                <!-- Растровый круг -->
+
+                <div class="demo-card">
+
+                    <h3 class="raster-label">Растровый круг</h3>
+
+                    <div class="scale-pair">
+
+                        <figure>
+
+                            <div class="scale-box"
+                                 role="img"
+                                 aria-label="Маленький растровый круг">
+
+                                <div class="disk"></div>
+
+                            </div>
+
+                            <figcaption>
+                                Маленький
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <div class="scale-box"
+                                 role="img"
+                                 aria-label="Увеличенный растровый круг со ступенчатыми краями">
+
+                                <div class="disk"></div>
+
+                            </div>
+
+                            <figcaption>
+                                Увеличенный
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                    <p>
+                        При увеличении растра из 16 × 16 пикселей
+                        становятся заметны ступенчатые края.
+                    </p>
+
+                </div>
+
+                <!-- Векторный круг -->
+
+                <div class="demo-card">
+
+                    <h3 class="vector-label">Векторный круг</h3>
+
+                    <div class="scale-pair">
+
+                        <figure>
+
+                            <div class="scale-box"
+                                 role="img"
+                                 aria-label="Маленький круг, построенный как геометрический объект">
+
+                                <div class="circle"></div>
+
+                            </div>
+
+                            <figcaption>
+                                Маленький
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <div class="scale-box"
+                                 role="img"
+                                 aria-label="Увеличенный круг с гладким контуром">
+
+                                <div class="circle"></div>
+
+                            </div>
+
+                            <figcaption>
+                                Увеличенный
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                    <p>
+                        При увеличении геометрической фигуры
+                        её контур строится заново и остаётся
+                        чётким. Здесь показан принцип
+                        векторной графики.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Сравнительная таблица -->
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Характеристика</th>
+                            <th scope="col">Растровая</th>
+                            <th scope="col">Векторная</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Из чего состоит?</td>
+                            <td>Из пикселей</td>
+                            <td>Из геометрических объектов</td>
+                        </tr>
+
+                        <tr>
+                            <td>На что похожа?</td>
+                            <td>На мозаику</td>
+                            <td>На конструктор из фигур</td>
+                        </tr>
+
+                        <tr>
+                            <td>При увеличении</td>
+                            <td>Может потерять чёткость</td>
+                            <td>Контуры остаются чёткими</td>
+                        </tr>
+
+                        <tr>
+                            <td>Для чего подходит?</td>
+                            <td>Фотографии, рисунки с деталями</td>
+                            <td>Логотипы, схемы, чертежи</td>
+                        </tr>
+
+                        <tr>
+                            <td>Пример редактора</td>
+                            <td>GIMP</td>
+                            <td>Inkscape</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="callout">
+
+                <strong>Запомни:</strong>
+                каждый вид графики имеет своё назначение.
+                Фотографию удобнее хранить в виде растра,
+                а логотип, который нужно печатать в разных
+                размерах, — в виде векторных объектов.
+
+            </p>
+
+        </section>
+
+        <!-- Вопросы для закрепления -->
+
+        <section id="questions" class="questions">
+
+            <h2>Вопросы для закрепления</h2>
+
+            <p class="sub">
+                Запишите тему урока и ответьте
+                на 12 вопросов в тетради.
+            </p>
+
+            <ol>
+
+                <li>
+                    Что такое компьютерная графика?
+                </li>
+
+                <li>
+                    Где применяется компьютерная графика?
+                </li>
+
+                <li>
+                    Какие два вида компьютерной графики
+                    мы изучили?
+                </li>
+
+                <li>
+                    Что такое растровая графика?
+                </li>
+
+                <li>
+                    Что такое пиксель?
+                </li>
+
+                <li>
+                    Из каких элементов состоит растровое
+                    изображение?
+                </li>
+
+                <li>
+                    Что может произойти с растровым изображением
+                    при сильном увеличении?
+                </li>
+
+                <li>
+                    Что такое векторная графика?
+                </li>
+
+                <li>
+                    Из каких объектов может состоять
+                    векторное изображение?
+                </li>
+
+                <li>
+                    Что происходит с векторным изображением
+                    при увеличении?
+                </li>
+
+                <li>
+                    Какой вид графики лучше подходит
+                    для хранения фотографий?
+                </li>
+
+                <li>
+                    Какой вид графики лучше подходит
+                    для создания логотипов и схем?
+                </li>
+
+            </ol>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+
+    <footer>
+
+        <span>
+            Информатика · 5 класс · Урок 29
+        </span>
+
+        <a href="#top">
+            К началу страницы
+        </a>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
