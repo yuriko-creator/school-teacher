@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Информатика, 6 класс: понятие, признаки объектов и практическая работа с графикой.">
+
+    <title>Графическая лаборатория | Информатика, 6 класс</title>
+
+    <style>
+        :root {
+            --ink: #182c34;
+            --muted: #45616a;
+            --paper: #f4f9f7;
+            --green: #176858;
+            --mint: #c9efdd;
+            --lime: #e3ed9a;
+            --line: #cdded8;
+            --dark: #142f34;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 17px/1.65 system-ui, -apple-system,
+                  "Segoe UI", sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #efaa50;
+            outline-offset: 4px;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 4.4rem);
+            letter-spacing: -0.045em;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+            letter-spacing: -0.035em;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.22rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        li + li {
+            margin-top: 6px;
+        }
+
+        .wrap {
+            width: min(1140px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* Шапка сайта */
+
+        .top {
+            border-bottom: 1px solid var(--line);
+            background: #ffffff;
+        }
+
+        .top .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 16px 0;
+        }
+
+        .brand {
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--green);
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Главный экран */
+
+        .hero {
+            padding: 62px 0 54px;
+            background:
+                radial-gradient(
+                    ellipse at 90% 20%,
+                    #d0f3e3 0,
+                    transparent 57%
+                ),
+                var(--paper);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.8fr;
+            gap: 42px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-size: 14px;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 680px;
+            font-size: 1.12rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 9px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .btn:hover {
+            background: #10483d;
+        }
+
+        /* Графические элементы */
+
+        .visual {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 300px;
+
+            border: 1px solid #aad6c5;
+            border-radius: 24px;
+
+            background-color: #e0f3e8;
+            background-image:
+                linear-gradient(
+                    #75b29b25 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    #75b29b25 1px,
+                    transparent 1px
+                );
+
+            background-size: 22px 22px;
+            padding: 26px;
+            text-align: center;
+        }
+
+        .cube {
+            width: 132px;
+            height: 132px;
+            position: relative;
+            flex: none;
+        }
+
+        .cube i {
+            position: absolute;
+            inset: 0;
+            display: block;
+        }
+
+        .cube .topface {
+            background: #e3ed9a;
+            clip-path: polygon(
+                50% 4%,
+                96% 29%,
+                50% 54%,
+                4% 29%
+            );
+        }
+
+        .cube .leftface {
+            background: #47877b;
+            clip-path: polygon(
+                4% 29%,
+                50% 54%,
+                50% 96%,
+                4% 71%
+            );
+        }
+
+        .cube .rightface {
+            background: #1b5e55;
+            clip-path: polygon(
+                50% 54%,
+                96% 29%,
+                96% 71%,
+                50% 96%
+            );
+        }
+
+        .cube-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .cube-row .cube:nth-child(2) {
+            transform: scale(0.78);
+        }
+
+        .visual strong {
+            display: block;
+            font-size: 1.08rem;
+        }
+
+        .visual small {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Теоретическая часть */
+
+        section {
+            padding: 54px 0;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .definition {
+            background: var(--mint);
+            border-left: 5px solid var(--green);
+            border-radius: 9px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            font-size: 1.12rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Геометрические фигуры */
+
+        .squares {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 115px;
+            margin: 10px 0;
+        }
+
+        .sq {
+            display: block;
+            width: 58px;
+            aspect-ratio: 1;
+            background: #267d6b;
+            border-radius: 0;
+        }
+
+        .sq:nth-child(2) {
+            width: 78px;
+            background: #d78b44;
+        }
+
+        .sq:nth-child(3) {
+            width: 46px;
+            background: #7466b2;
+        }
+
+        .rect {
+            width: 78px;
+            height: 46px;
+            background: #b5c7d2;
+        }
+
+        .tri {
+            width: 62px;
+            height: 55px;
+            background: #b5c7d2;
+
+            clip-path: polygon(
+                50% 0,
+                100% 100%,
+                0 100%
+            );
+        }
+
+        /* Логические операции */
+
+        .operations {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .operation {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 17px;
+        }
+
+        .operation b {
+            display: block;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+
+        .operation p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .note {
+            margin-top: 22px;
+            padding: 17px 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        /* Практическая часть */
+
+        .work {
+            background: var(--dark);
+            color: #f0faf6;
+        }
+
+        .work .eyebrow {
+            color: #a4e5c5;
+        }
+
+        .work .lead {
+            color: #c3ddd5;
+        }
+
+        .task {
+            background: #1d3e43;
+            border: 1px solid #416263;
+            border-radius: 18px;
+
+            padding: 26px;
+            margin-top: 18px;
+
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .task h3 {
+            font-size: 1.45rem;
+            color: #e3ed9a;
+        }
+
+        .task ol {
+            padding-left: 23px;
+            margin: 12px 0;
+        }
+
+        .task code {
+            color: #e3ed9a;
+            font-size: 1rem;
+            overflow-wrap: anywhere;
+        }
+
+        .demo {
+            background: #dcefe6;
+            color: #183b39;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .demo .cube {
+            margin: auto;
+        }
+
+        .demo .squares {
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .demo .sq {
+            flex-shrink: 0;
+        }
+
+        .demo p {
+            font-size: 14px;
+            margin: 10px 0 0;
+        }
+
+        /* Оптическая иллюзия */
+
+        .illusion {
+            overflow: hidden;
+            background: #888888;
+            border: 3px solid #888888;
+            border-radius: 3px;
+        }
+
+        .illusion div {
+            height: 28px;
+
+            background: repeating-linear-gradient(
+                90deg,
+                #ffffff 0 34px,
+                #111111 34px 68px
+            );
+
+            border-bottom: 3px solid #888888;
+        }
+
+        .illusion div:nth-child(4n+2) {
+            background-position: 17px 0;
+        }
+
+        .illusion div:nth-child(4n+3) {
+            background-position: 34px 0;
+        }
+
+        .illusion div:nth-child(4n+4) {
+            background-position: 17px 0;
+        }
+
+        .work .note {
+            background: #24474a;
+            border-color: #416263;
+            color: #e5f7ee;
+        }
+
+        /* Вопросы и домашнее задание */
+
+        .questions {
+            columns: 2;
+            column-gap: 36px;
+            padding-left: 27px;
+            margin: 0;
+        }
+
+        .questions li {
+            break-inside: avoid;
+            margin: 0 0 15px;
+            padding-left: 4px;
+        }
+
+        .questions li::marker {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .home {
+            background: var(--lime);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 25px;
+        }
+
+        /* Подвал сайта */
+
+        footer {
+            padding: 25px 0;
+            border-top: 1px solid var(--line);
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px;
+        }
+
+        .skip:focus {
+            left: 10px;
+            top: 10px;
+            background: white;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        /* Адаптивность */
+
+        @media (max-width: 850px) {
+            .operations {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-grid,
+            .task {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 36px;
+            }
+
+            .visual {
+                min-height: 225px;
+            }
+
+            .task {
+                gap: 15px;
+            }
+
+            .questions {
+                columns: 1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .wrap {
+                width: calc(100% - 28px);
+            }
+
+            section {
+                padding: 36px 0;
+            }
+
+            .grid,
+            .operations {
+                grid-template-columns: 1fr;
+            }
+
+            .task,
+            .panel {
+                padding: 19px;
+            }
+
+            .cube {
+                width: 110px;
+                height: 110px;
+            }
+
+            .squares {
+                gap: 10px;
+            }
+
+            .sq:nth-child(2) {
+                width: 65px;
+            }
+
+            .top .wrap {
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .demo {
+                padding: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Версия для печати */
+
+        @media print {
+            body,
+            .hero,
+            .work,
+            .task,
+            .work .note {
+                background: white;
+                color: black;
+            }
+
+            nav,
+            .btn,
+            .skip {
+                display: none;
+            }
+
+            .work .lead,
+            .work .eyebrow,
+            .task h3,
+            .task code {
+                color: black;
+            }
+
+            .task,
+            .panel {
+                break-inside: avoid;
+                border: 1px solid #aaaaaa;
+            }
+
+            section {
+                padding: 20px 0;
+            }
+
+            .wrap {
+                width: 100%;
+            }
+
+            .questions {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip" href="#theory">
+        К учебному материалу
+    </a>
+
+    <!-- Шапка сайта -->
+
+    <header class="top">
+        <div class="wrap">
+
+            <a class="brand" href="#start">
+                Графическая лаборатория
+            </a>
+
+            <nav aria-label="Разделы урока">
+                <a href="#theory">Теория</a>
+                <a href="#practice">Практика</a>
+                <a href="#questions">Вопросы</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="start">
+
+        <!-- Главный экран -->
+
+        <div class="hero">
+            <div class="wrap hero-grid">
+
+                <div>
+                    <p class="eyebrow">
+                        Информатика · 6 класс · Практическая работа
+                    </p>
+
+                    <h1>Понятие как форма мышления</h1>
+
+                    <p class="lead">
+                        Конструируем и исследуем графические объекты.
+                        Узнаем, как выделять важные признаки предметов
+                        и создавать сложные изображения из простых
+                        деталей.
+                    </p>
+
+                    <a class="btn" href="#theory">
+                        Начать урок
+                    </a>
+                </div>
+
+                <div class="visual">
+
+                    <div class="cube-row" aria-hidden="true">
+
+                        <div class="cube">
+                            <i class="topface"></i>
+                            <i class="leftface"></i>
+                            <i class="rightface"></i>
+                        </div>
+
+                        <div class="cube">
+                            <i class="topface"></i>
+                            <i class="leftface"></i>
+                            <i class="rightface"></i>
+                        </div>
+
+                    </div>
+
+                    <strong>Одна форма — разные признаки</strong>
+
+                    <small>
+                        Размер и цвет можно менять,
+                        не изменяя форму объекта.
+                    </small>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Теоретическая часть -->
+
+        <section id="theory">
+            <div class="wrap">
+
+                <h2>Что такое понятие?</h2>
+
+                <p class="definition">
+                    <strong>Понятие</strong> — форма мышления,
+                    отражающая существенные признаки объекта
+                    или группы однородных объектов.
+                </p>
+
+                <div class="grid">
+
+                    <article class="panel">
+                        <h3>Существенные признаки</h3>
+
+                        <p>
+                            Помогают определить, к какому классу
+                            относится объект. У квадрата четыре
+                            равные стороны и четыре прямых угла.
+                        </p>
+                    </article>
+
+                    <article class="panel">
+                        <h3>Несущественные признаки</h3>
+
+                        <p>
+                            Могут изменяться, не меняя принадлежности
+                            к классу. Например, цвет и размер квадрата.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="panel" style="margin-top: 16px;">
+
+                    <div class="squares"
+                         role="img"
+                         aria-label="Три квадрата разного размера и цвета, прямоугольник и треугольник">
+
+                        <span class="sq"></span>
+                        <span class="sq"></span>
+                        <span class="sq"></span>
+                        <span class="rect"></span>
+                        <span class="tri"></span>
+
+                    </div>
+
+                    <p>
+                        <strong>Подумай:</strong>
+                        какие фигуры относятся к понятию «квадрат»?
+                        По каким признакам ты это определил?
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Логические операции -->
+
+        <section style="padding-top: 0;">
+            <div class="wrap">
+
+                <h2>Как образуются понятия?</h2>
+
+                <div class="operations">
+
+                    <article class="operation">
+                        <b>Анализ</b>
+                        <p>
+                            Выделяем части или признаки объекта.
+                        </p>
+                    </article>
+
+                    <article class="operation">
+                        <b>Синтез</b>
+                        <p>
+                            Соединяем части в единое целое.
+                        </p>
+                    </article>
+
+                    <article class="operation">
+                        <b>Сравнение</b>
+                        <p>
+                            Находим сходства и различия.
+                        </p>
+                    </article>
+
+                    <article class="operation">
+                        <b>Абстрагирование</b>
+                        <p>
+                            Выделяем важное, отвлекаясь от остального.
+                        </p>
+                    </article>
+
+                    <article class="operation">
+                        <b>Обобщение</b>
+                        <p>
+                            Объединяем объекты по общим
+                            существенным признакам.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="note">
+
+                    <strong>Определение понятия</strong>
+                    раскрывает важные признаки объекта.
+
+                    Например, треугольник — многоугольник
+                    с тремя сторонами.
+
+                    Когда мы разбираем рисунок на части,
+                    применяем анализ, а когда собираем его
+                    из деталей — синтез.
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Практическая работа -->
+
+        <section class="work" id="practice">
+            <div class="wrap">
+
+                <p class="eyebrow">
+                    Работа за компьютером · Paint
+                </p>
+
+                <h2>
+                    Конструируем и исследуем графические объекты
+                </h2>
+
+                <p class="lead">
+                    Выполни два основных задания.
+                    Перед началом вспомни правила безопасной
+                    работы за компьютером.
+                </p>
+
+                <!-- Первое задание -->
+
+                <article class="task">
+
+                    <div>
+
+                        <h3>Задание 1. Конструирование из кубиков</h3>
+
+                        <ol>
+                            <li>
+                                Открой Paint и создай новый рисунок.
+                            </li>
+
+                            <li>
+                                Нарисуй переднюю грань кубика,
+                                затем линии, образующие верхнюю
+                                и боковую грани.
+                            </li>
+
+                            <li>
+                                Закрась три видимые грани
+                                оттенками одного цвета.
+                            </li>
+
+                            <li>
+                                Выдели кубик, скопируй его
+                                (Ctrl+C) и вставь несколько
+                                копий (Ctrl+V).
+                            </li>
+
+                            <li>
+                                Собери две композиции: башню
+                                и лестницу. При необходимости
+                                используй прозрачное выделение.
+                            </li>
+
+                            <li>
+                                Сохрани изображение в своей папке:
+                                <code>Кубики.png</code>.
+                            </li>
+                        </ol>
+
+                    </div>
+
+                    <div class="demo">
+
+                        <div class="cube"
+                             role="img"
+                             aria-label="Куб с тремя видимыми гранями">
+
+                            <i class="topface"></i>
+                            <i class="leftface"></i>
+                            <i class="rightface"></i>
+
+                        </div>
+
+                        <p>
+                            Пример кубика. Для своей композиции
+                            выбери три оттенка одного цвета.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- Второе задание -->
+
+                <article class="task">
+
+                    <div>
+
+                        <h3>Задание 2. Исследование признаков</h3>
+
+                        <ol>
+                            <li>
+                                Нарисуй три квадрата разного цвета
+                                и размера. Удерживай Shift при
+                                построении квадрата инструментом
+                                «Прямоугольник».
+                            </li>
+
+                            <li>
+                                Добавь прямоугольник, который
+                                не является квадратом,
+                                и треугольник.
+                            </li>
+
+                            <li>
+                                Сравни фигуры. Какие признаки общие
+                                у всех квадратов? Какие отличаются?
+                            </li>
+
+                            <li>
+                                Объясни, почему цвет и размер
+                                не меняют понятие «квадрат».
+                            </li>
+
+                            <li>
+                                Сохрани работу:
+                                <code>Фигуры.png</code>.
+                            </li>
+                        </ol>
+
+                    </div>
+
+                    <div class="demo">
+
+                        <div class="squares"
+                             role="img"
+                             aria-label="Три разноцветных квадрата, прямоугольник и треугольник">
+
+                            <span class="sq"></span>
+                            <span class="sq"></span>
+                            <span class="sq"></span>
+                            <span class="rect"></span>
+                            <span class="tri"></span>
+
+                        </div>
+
+                        <p>
+                            Сравни форму, цвет, размер,
+                            число сторон и углов.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- Дополнительное задание -->
+
+                <article class="task">
+
+                    <div>
+
+                        <h3>
+                            Дополнительное задание.
+                            Оптическая иллюзия
+                        </h3>
+
+                        <ol>
+                            <li>
+                                Нарисуй ряд одинаковых чёрных
+                                и белых прямоугольников.
+                            </li>
+
+                            <li>
+                                Скопируй ряд несколько раз,
+                                оставляя между рядами тонкие
+                                серые полосы.
+                            </li>
+
+                            <li>
+                                Смести соседние ряды
+                                относительно друг друга.
+                            </li>
+
+                            <li>
+                                Измени цвет разделительных полос
+                                и сравни эффект. Кажутся ли линии
+                                наклонными, хотя они горизонтальны?
+                            </li>
+
+                            <li>
+                                Сделай вывод о влиянии цвета
+                                и расположения объектов
+                                на восприятие изображения.
+                            </li>
+                        </ol>
+
+                    </div>
+
+                    <div class="demo">
+
+                        <div class="illusion"
+                             role="img"
+                             aria-label="Оптическая иллюзия: смещённые ряды чёрных и белых кирпичиков, разделённые горизонтальными серыми линиями">
+
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+
+                        </div>
+
+                        <p>
+                            Горизонтальные линии могут
+                            казаться наклонными.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <div class="note">
+
+                    <strong>Перед завершением:</strong>
+
+                    проверь, что башня и лестница построены
+                    из копий кубика, фигуры различимы,
+                    а оба файла сохранены в своей папке.
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Вопросы для закрепления -->
+
+        <section id="questions">
+            <div class="wrap">
+
+                <h2>Вопросы для закрепления</h2>
+
+                <p class="lead">
+                    Если работаешь без компьютера,
+                    запиши ответы на все 12 вопросов в тетради.
+                </p>
+
+                <div class="panel">
+
+                    <ol class="questions">
+
+                        <li>
+                            Что называют понятием?
+                        </li>
+
+                        <li>
+                            Какие признаки объекта называют
+                            существенными?
+                        </li>
+
+                        <li>
+                            Какие признаки называются
+                            несущественными?
+                        </li>
+
+                        <li>
+                            Назови существенные признаки квадрата.
+                        </li>
+
+                        <li>
+                            Почему красный и синий квадраты
+                            относятся к одному понятию?
+                        </li>
+
+                        <li>
+                            Что такое анализ? Приведи пример.
+                        </li>
+
+                        <li>
+                            Что такое синтез? Приведи пример.
+                        </li>
+
+                        <li>
+                            Чем сравнение отличается от обобщения?
+                        </li>
+
+                        <li>
+                            Что называется абстрагированием?
+                        </li>
+
+                        <li>
+                            Как можно создать сложное изображение
+                            из простых фигур?
+                        </li>
+
+                        <li>
+                            Какие инструменты Paint пригодятся
+                            для построения композиции из кубиков?
+                        </li>
+
+                        <li>
+                            Почему изображение может восприниматься
+                            иначе, чем оно устроено на самом деле?
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <!-- Домашнее задание -->
+
+                <div class="home">
+
+                    <h3>Домашнее задание</h3>
+
+                    <p>
+                        Повтори определения. Выбери три объекта
+                        окружающего мира и укажи их существенные
+                        и несущественные признаки.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+
+    <footer>
+        <div class="wrap">
+
+            <p>
+                Учебная основа:
+                Л. Л. Босова, А. Ю. Босова.
+                «Информатика. 6 класс», § 8
+                и компьютерный практикум, работа № 7.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
