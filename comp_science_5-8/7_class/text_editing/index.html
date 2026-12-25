@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Редактирование текста — урок информатики для 7 класса с заданиями в Блокноте.">
+
+    <title>Текстовая мастерская | Информатика, 7 класс</title>
+
+    <style>
+        :root {
+            --ink: #20253e;
+            --muted: #505b75;
+            --bg: #f5f6fc;
+            --blue: #403b9d;
+            --lav: #e4e1fc;
+            --accent: #ffc56e;
+            --line: #d9dbea;
+            --dark: #1b2035;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.65 system-ui, "Segoe UI", Arial, sans-serif;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+            letter-spacing: -0.05em;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: clamp(1.65rem, 3vw, 2.4rem);
+            letter-spacing: -0.035em;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #e99429;
+            outline-offset: 5px;
+        }
+
+        li + li {
+            margin-top: 7px;
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* Шапка сайта */
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--line);
+        }
+
+        header .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 17px 0;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Главный экран */
+
+        .hero {
+            padding: 60px 0;
+            background: linear-gradient(
+                135deg,
+                #f0eeff,
+                #e2e7fc 70%,
+                #f0f3fc
+            );
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .label {
+            font-size: 14px;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--blue);
+            margin-bottom: 14px;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 680px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+
+        .button:hover {
+            background: #302978;
+        }
+
+        /* Иллюстрация текстового документа */
+
+        .sheet {
+            background: #ffffff;
+            border: 1px solid #c8c6e1;
+            border-radius: 15px;
+            box-shadow: 8px 8px 0 #b9b4e4;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sheet .heading {
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .sheet p {
+            font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+            margin: 12px 0;
+        }
+
+        .sheet .bad {
+            text-decoration: line-through;
+            color: #a62c3f;
+        }
+
+        .sheet .good {
+            color: #176447;
+            background: #e2f5eb;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .sheet .caption {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .sheet hr {
+            border: 0;
+            border-top: 1px dashed var(--line);
+            margin: 14px 0;
+        }
+
+        /* Теоретическая часть */
+
+        section {
+            padding: 48px 0;
+        }
+
+        .definition {
+            padding: 20px 22px;
+            background: var(--lav);
+            border-left: 5px solid var(--blue);
+            border-radius: 9px;
+            font-size: 1.12rem;
+        }
+
+        .compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 21px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Операции редактирования */
+
+        .operations {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .op {
+            display: block;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--blue);
+            margin-bottom: 6px;
+        }
+
+        .example {
+            font-family: ui-monospace, Consolas, monospace;
+            background: #f2f2fa;
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: block;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .example del {
+            color: #9d344a;
+        }
+
+        .example ins {
+            color: #176447;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Клавиатурные сочетания */
+
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .keyline {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        kbd {
+            display: inline-block;
+            background: #e9eaf3;
+            color: #25284b;
+            border: 1px solid #c8cadd;
+            border-bottom: 3px solid #afb3cf;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font: 700 13px/1.2 ui-monospace, Consolas, monospace;
+            white-space: nowrap;
+        }
+
+        .keyline span {
+            font-size: 15px;
+        }
+
+        .note {
+            border-radius: 12px;
+            padding: 18px 20px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            margin-top: 20px;
+        }
+
+        .note p:last-child {
+            margin: 0;
+        }
+
+        /* Практическая часть */
+
+        .practice {
+            background: var(--dark);
+            color: #f4f4fc;
+        }
+
+        .practice .label {
+            color: var(--accent);
+        }
+
+        .practice .lead {
+            color: #c9cde4;
+        }
+
+        .task {
+            padding: 24px;
+            background: #282e49;
+            border: 1px solid #454c6b;
+            border-radius: 16px;
+            margin-top: 18px;
+        }
+
+        .task h3 {
+            color: var(--accent);
+            font-size: 1.35rem;
+        }
+
+        .task ol {
+            padding-left: 25px;
+            margin-bottom: 14px;
+        }
+
+        .source {
+            background: #f6f5ff;
+            color: #262740;
+            border-radius: 10px;
+            padding: 17px 20px;
+            margin: 12px 0 16px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            user-select: text;
+            border-left: 4px solid #9b91ef;
+            line-height: 1.7;
+        }
+
+        .source-label {
+            font-size: 14px;
+            color: #d3d6ec;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .file {
+            color: #dedcf9;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .file code {
+            color: #ffd28e;
+            font-family: ui-monospace, Consolas, monospace;
+            overflow-wrap: anywhere;
+        }
+
+        .practice .note {
+            background: #303753;
+            border-color: #505878;
+        }
+
+        .practice kbd {
+            background: #e8e7f7;
+        }
+
+        /* Вопросы для закрепления */
+
+        .question-list {
+            columns: 2;
+            column-gap: 40px;
+            margin: 0;
+            padding-left: 26px;
+        }
+
+        .question-list li {
+            break-inside: avoid;
+            margin: 0 0 14px;
+            padding-left: 3px;
+        }
+
+        .question-list li::marker {
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        /* Домашнее задание */
+
+        .homework {
+            background: #e9e4fd;
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .homework p:last-child {
+            margin: 0;
+        }
+
+        /* Подвал сайта */
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 22px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .skip {
+            position: absolute;
+            left: -10000px;
+        }
+
+        .skip:focus {
+            left: 10px;
+            top: 10px;
+            background: white;
+            padding: 10px;
+            z-index: 2;
+        }
+
+        /* Адаптивность сайта */
+
+        @media (max-width: 850px) {
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+
+            .operations,
+            .keys {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                padding: 38px 0;
+            }
+
+            .question-list {
+                columns: 1;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            .wrap {
+                width: calc(100% - 28px);
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            section {
+                padding: 34px 0;
+            }
+
+            .operations,
+            .keys,
+            .compare {
+                grid-template-columns: 1fr;
+            }
+
+            .task,
+            .card,
+            .sheet {
+                padding: 17px;
+            }
+
+            .sheet {
+                box-shadow: 4px 4px 0 #b9b4e4;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+
+        /* Версия для печати */
+
+        @media print {
+
+            body,
+            .hero,
+            .practice,
+            .task,
+            .practice .note {
+                background: white;
+                color: black;
+            }
+
+            .practice .label,
+            .practice .lead,
+            .task h3,
+            .source-label,
+            .file,
+            .file code {
+                color: black;
+            }
+
+            nav,
+            .button,
+            .skip {
+                display: none;
+            }
+
+            .card,
+            .task {
+                break-inside: avoid;
+                border: 1px solid #aaaaaa;
+            }
+
+            .sheet {
+                box-shadow: none;
+            }
+
+            .wrap {
+                width: 100%;
+            }
+
+            section {
+                padding: 18px 0;
+            }
+
+            .question-list {
+                columns: 1;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip" href="#theory">
+        К учебному материалу
+    </a>
+
+    <!-- Шапка сайта -->
+
+    <header>
+        <div class="wrap">
+
+            <a class="brand" href="#start">
+                Текстовая мастерская
+            </a>
+
+            <nav aria-label="Навигация по уроку">
+                <a href="#theory">Теория</a>
+                <a href="#keyboard">Клавиши</a>
+                <a href="#practice">Практика</a>
+                <a href="#questions">Вопросы</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="start">
+
+        <!-- Главный экран -->
+
+        <div class="hero">
+            <div class="wrap hero-grid">
+
+                <div>
+
+                    <p class="label">
+                        Информатика · 7 класс · Практическая работа
+                    </p>
+
+                    <h1>Редактирование текста</h1>
+
+                    <p class="lead">
+                        Научись исправлять ошибки, перемещать
+                        фрагменты и быстро находить нужные
+                        слова в текстовом документе.
+                    </p>
+
+                    <a class="button" href="#theory">
+                        Начать урок
+                    </a>
+
+                </div>
+
+                <div class="sheet">
+
+                    <p class="heading">
+                        Пример исправления текста
+                    </p>
+
+                    <p class="caption">
+                        До редактирования
+                    </p>
+
+                    <p>
+                        Я изучаю
+                        <span class="bad">инфарматику</span>.
+                    </p>
+
+                    <hr>
+
+                    <p class="caption">
+                        После редактирования
+                    </p>
+
+                    <p>
+                        Я изучаю
+                        <span class="good">информатику</span>.
+                    </p>
+
+                    <p class="caption">
+                        Исправлена ошибка в слове.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Теоретическая часть -->
+
+        <section id="theory">
+            <div class="wrap">
+
+                <h2>Что такое редактирование?</h2>
+
+                <p class="definition">
+                    <strong>Редактирование текста</strong> —
+                    изменение содержания и структуры
+                    текстового документа.
+                </p>
+
+                <div class="compare">
+
+                    <article class="card">
+
+                        <h3>Редактирование</h3>
+
+                        <p>
+                            Изменяем сам текст: исправляем буквы,
+                            добавляем слова, убираем лишние
+                            предложения.
+                        </p>
+
+                    </article>
+
+                    <article class="card">
+
+                        <h3>Форматирование</h3>
+
+                        <p>
+                            Изменяем оформление: шрифт, размер
+                            букв, цвет, выравнивание.
+                            Содержание остаётся прежним.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Операции редактирования -->
+
+        <section style="padding-top: 0;">
+            <div class="wrap">
+
+                <h2>Операции редактирования</h2>
+
+                <div class="operations">
+
+                    <article class="card">
+
+                        <b class="op">Вставка</b>
+
+                        <p>
+                            Добавление символов или фрагментов.
+                        </p>
+
+                        <span class="example">
+                            Привет<ins>, друг</ins>!
+                        </span>
+
+                    </article>
+
+                    <article class="card">
+
+                        <b class="op">Удаление</b>
+
+                        <p>
+                            Убираем лишний символ или фрагмент.
+                        </p>
+
+                        <span class="example">
+                            при<del>и</del>вет
+                        </span>
+
+                    </article>
+
+                    <article class="card">
+
+                        <b class="op">Замена</b>
+
+                        <p>
+                            Один фрагмент заменяем другим.
+                        </p>
+
+                        <span class="example">
+                            Лето — <del>осень</del>
+                            <ins>сезон</ins>.
+                        </span>
+
+                    </article>
+
+                    <article class="card">
+
+                        <b class="op">Копирование</b>
+
+                        <p>
+                            Создаём копию выделенного текста.
+                        </p>
+
+                        <span class="example">
+                            Слово → Слово Слово
+                        </span>
+
+                    </article>
+
+                    <article class="card">
+
+                        <b class="op">Перемещение</b>
+
+                        <p>
+                            Вырезаем фрагмент и вставляем
+                            в другое место.
+                        </p>
+
+                        <span class="example">
+                            А Б В → В А Б
+                        </span>
+
+                    </article>
+
+                    <article class="card">
+
+                        <b class="op">Поиск</b>
+
+                        <p>
+                            Находим нужный текст в документе.
+                        </p>
+
+                        <span class="example">
+                            Я люблю <mark>книги</mark>.
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Клавиатурные сочетания -->
+
+        <section id="keyboard" style="padding-top: 0;">
+            <div class="wrap">
+
+                <h2>Клавиши-помощники</h2>
+
+                <div class="keys">
+
+                    <div class="keyline">
+                        <kbd>Backspace</kbd>
+                        <span>Удалить символ слева</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Delete</kbd>
+                        <span>Удалить символ справа</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Enter</kbd>
+                        <span>Новая строка / абзац</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Home</kbd>
+                        <span>В начало строки</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>End</kbd>
+                        <span>В конец строки</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + A</kbd>
+                        <span>Выделить всё</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + C</kbd>
+                        <span>Копировать</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + X</kbd>
+                        <span>Вырезать</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + V</kbd>
+                        <span>Вставить</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + Z</kbd>
+                        <span>Отменить действие</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + F</kbd>
+                        <span>Найти</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + H</kbd>
+                        <span>Найти и заменить</span>
+                    </div>
+
+                    <div class="keyline">
+                        <kbd>Ctrl + S</kbd>
+                        <span>Сохранить</span>
+                    </div>
+
+                </div>
+
+                <div class="note">
+
+                    <h3>Буфер обмена</h3>
+
+                    <p>
+                        Место для временного хранения
+                        скопированной или вырезанной информации.
+
+                        Чтобы переместить текст, выдели его,
+                        нажми <kbd>Ctrl + X</kbd>,
+                        поставь курсор в нужное место
+                        и нажми <kbd>Ctrl + V</kbd>.
+
+                        При копировании исходный фрагмент
+                        остаётся на месте.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Практическая часть -->
+
+        <section id="practice" class="practice">
+            <div class="wrap">
+
+                <p class="label">
+                    Работа за компьютером · Блокнот
+                </p>
+
+                <h2>Практическая работа</h2>
+
+                <p class="lead">
+                    Открой Блокнот, вспомни правила безопасной
+                    работы за компьютером и выполни три задания.
+                    Сохраняй каждый результат отдельным файлом
+                    в своей папке.
+                </p>
+
+                <!-- Задание № 1 -->
+
+                <article class="task">
+
+                    <h3>Задание 1. Исправление ошибок</h3>
+
+                    <p>
+                        Введи в новый документ текст с ошибками:
+                    </p>
+
+                    <p class="source">Компютер — это электронное устроиство. Он предназначен для хронения, обработки и передачи информацыи. С помощю компьютера человек может решать различные задачи.</p>
+
+                    <ol>
+
+                        <li>
+                            Найди и исправь орфографические
+                            ошибки, используя курсор,
+                            Backspace и Delete.
+                        </li>
+
+                        <li>
+                            Проверь пробелы и знаки препинания.
+                        </li>
+
+                        <li>
+                            Перечитай текст и сохрани документ.
+                        </li>
+
+                    </ol>
+
+                    <p class="file">
+                        Имя файла:
+                        <code>Исправленный текст.txt</code>
+                    </p>
+
+                </article>
+
+                <!-- Задание № 2 -->
+
+                <article class="task">
+
+                    <h3>
+                        Задание 2. Работа с фрагментами текста
+                    </h3>
+
+                    <p>
+                        Создай новый документ и введи четыре строки:
+                    </p>
+
+                    <div class="source">Монитор выводит информацию.
+Принтер печатает документы.
+Клавиатура предназначена для ввода текста.
+Мышь используется для управления указателем.</div>
+
+                    <ol>
+
+                        <li>
+                            Перемести предложение о клавиатуре
+                            в начало текста, используя
+                            вырезание и вставку.
+                        </li>
+
+                        <li>
+                            Скопируй предложение о мониторе
+                            и вставь копию в конец документа.
+                        </li>
+
+                        <li>
+                            Удали предложение о принтере
+                            и лишнюю пустую строку,
+                            если она появилась.
+                        </li>
+
+                        <li>
+                            Добавь предложение о назначении
+                            сканера.
+                        </li>
+
+                        <li>
+                            Сохрани документ.
+                        </li>
+
+                    </ol>
+
+                    <p class="file">
+                        Имя файла:
+                        <code>Устройства.txt</code>
+                    </p>
+
+                </article>
+
+                <!-- Задание № 3 -->
+
+                <article class="task">
+
+                    <h3>Задание 3. Поиск и замена</h3>
+
+                    <p>
+                        Создай ещё один документ:
+                    </p>
+
+                    <div class="source">Ученик изучает компьютер. Компьютер помогает ученику получать новые знания. Ученик использует компьютер для выполнения заданий.</div>
+
+                    <ol>
+
+                        <li>
+                            Нажми <kbd>Ctrl + F</kbd>
+                            и найди слово «компьютер».
+                        </li>
+
+                        <li>
+                            Открой окно замены сочетанием
+                            <kbd>Ctrl + H</kbd>.
+                        </li>
+
+                        <li>
+                            Замени «компьютер» на «персональный
+                            компьютер». Проверь, чтобы в начале
+                            предложения сохранилась заглавная
+                            буква: «Персональный компьютер».
+
+                            Можно выполнить замену по одному
+                            совпадению или отдельно обработать
+                            оба регистра.
+                        </li>
+
+                        <li>
+                            Проверь весь текст и сохрани его.
+                        </li>
+
+                    </ol>
+
+                    <p class="file">
+                        Имя файла:
+                        <code>Поиск и замена.txt</code>
+                    </p>
+
+                </article>
+
+                <div class="note">
+
+                    <strong>Перед сдачей:</strong>
+
+                    проверь, что ошибки исправлены,
+                    строки расположены в нужном порядке,
+                    все три вхождения слова заменены правильно,
+                    а три файла сохранены в твоей папке.
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Вопросы для закрепления -->
+
+        <section id="questions">
+            <div class="wrap">
+
+                <h2>Вопросы для закрепления</h2>
+
+                <p class="lead">
+                    Если работаешь без компьютера,
+                    запиши ответы на все 12 вопросов в тетради.
+                </p>
+
+                <div class="card">
+
+                    <ol class="question-list">
+
+                        <li>
+                            Что называется редактированием текста?
+                        </li>
+
+                        <li>
+                            Чем редактирование отличается
+                            от форматирования?
+                        </li>
+
+                        <li>
+                            Назови шесть основных операций
+                            редактирования.
+                        </li>
+
+                        <li>
+                            В чём разница между Backspace
+                            и Delete?
+                        </li>
+
+                        <li>
+                            Для чего предназначен текстовый курсор?
+                        </li>
+
+                        <li>
+                            Что такое буфер обмена?
+                        </li>
+
+                        <li>
+                            Чем копирование отличается
+                            от перемещения?
+                        </li>
+
+                        <li>
+                            Какие сочетания клавиш используются
+                            для копирования, вырезания и вставки?
+                        </li>
+
+                        <li>
+                            Как выделить всё содержимое документа?
+                        </li>
+
+                        <li>
+                            Как отменить последнее действие?
+                        </li>
+
+                        <li>
+                            Какие сочетания клавиш открывают
+                            поиск и замену текста?
+                        </li>
+
+                        <li>
+                            Как исправить повторяющуюся ошибку
+                            во всём документе и проверить результат?
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <!-- Домашнее задание -->
+
+                <div class="homework">
+
+                    <h3>Домашнее задание</h3>
+
+                    <p>
+                        Повтори основные операции редактирования
+                        и изученные сочетания клавиш.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+
+    <footer>
+        <div class="wrap">
+
+            <p>
+                Учебная основа: Л. Л. Босова, А. Ю. Босова.
+                «Информатика. 7 класс» и «Практикум по
+                информатике. 7 класс» — создание и редактирование
+                текстовых документов.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
